@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design service | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="design">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Design service</span></nav>
+    <div class="phead" style="grid-template-columns:1fr"><div><h1>Start your own style.</h1><p>Choose what you want to make. Upload what you have, or let us develop it. Every own-style order is reviewed by us before it is quoted.</p></div></div>
+    <div class="offers" style="margin-bottom:28px">
+      <article class="offer"><h3>Decorate a ready style</h3><p>Print or embroider your design on a style from the range, with your choice of colours, fabric, weight and sizes.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--ink" href="studio.html">Open the design studio</a><a class="btn btn--paper" href="category.html?cat=tees">Browse ready styles</a></div></article>
+      <article class="offer offer--dash"><h3>Develop a new style</h3><p>Send a concept, a cutting pattern or a tech pack, or have the design service develop the style from a brief. Details of the service and terms are confirmed in your quote.</p></article>
+    </div>
+    <h2 style="font-size:clamp(30px,4vw,52px);margin:48px 0 20px">Pick a category for your own style</h2>
+    <ul class="index" id="cats" style="margin-bottom:80px"></ul>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+  var D = window.THR, F = window.Flats, A = window.ThrUI.arrow;
+  document.getElementById("cats").innerHTML = D.categories.map(function (c) {
+    return '<li style="--dye:' + c.dye + '"><a href="custom.html?cat=' + c.id + '">' + window.ThrUI.leadSvg(c) + '<div><h3>Your own ' + c.name.toLowerCase() + '</h3><p>Upload your design, pattern or tech pack, or brief the design service.</p></div><span class="go">Start ' + A + '</span></a></li>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

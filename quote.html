@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your quote | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="quote">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Your quote</span></nav>
+    <div class="phead" style="grid-template-columns:1fr"><div><h1>Your quote.</h1><p>Review what you chose, tell us where to send the quote, and send it. Prices are agreed in writing after we review your spec.</p></div></div>
+    <div id="view"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="config.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+  var D = window.THR, F = window.Flats, Q = window.ThrQuote, esc = window.ThrConfig.esc;
+  var view = document.getElementById("view");
+  var MARKETS = ["USA", "UK", "EU", "Middle East", "Other"];
+
+  var U = window.ThrUI;
+  function plNames(l, cat) { return l.placements.map(function (id) { var p = cat.placements.filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }); }
+  function labelText(l, one) { return (l.label === "own" ? "Your own label" : "Plain " + (one ? "main" : "neck") + " label") + ", " + (l.pack === "poly" ? "poly bag each" : (one ? "packed in cartons" : "folded, cartons")); }
+  function artText(l) {
+    var a = l.artworks || { layers: (l.design && l.design.stats && l.design.stats.layers) || 0, files: (l.files || []).filter(function (f) { return f.kind === "art"; }).length };
+    var parts = [];
+    if (a.layers) parts.push(a.layers + (a.layers === 1 ? " design layer" : " design layers"));
+    if (a.files) parts.push(a.files + (a.files === 1 ? " production file" : " production files"));
+    return parts.join(", ") || "no artwork yet";
+  }
+  /* what each garment colour gets: its own design (with the ink or thread colours), the same as another colour, or blanks */
+  function colourDeco(l) {
+    var d = l.design, Art = window.ThrArt; if (!d || !d.cwSummary || l.deco === "none" || !Art) return "";
+    var parts = [], same = {}, th = l.deco === "embroidery";
+    d.cwSummary.forEach(function (s) {
+      var n = U.colourInfo(s.colour).name;
+      if (s.state === "own") {
+        var L = Art.inkLists((d.cw && d.cw[s.colour] || {}).items), seen = {}, ink = [];
+        Object.keys(L).forEach(function (v) { L[v].inks.forEach(function (i) { if (!seen[i.key]) { seen[i.key] = 1; ink.push(i.name + (i.pms && i.pms !== i.name ? " " + i.pms : "")); } }); });
+        parts.push(n + ": own design" + (ink.length && (l.deco === "screen" || th) ? ", " + (th ? "threads " : "inks ") + ink.join(", ") : ""));
+      } else if (s.state === "same") (same[s.same] = same[s.same] || []).push(n);
+      else parts.push(n + ": blanks");
+    });
+    Object.keys(same).forEach(function (k) { var a = same[k]; parts.push((a.length > 4 ? a.length + " other colours" : a.join(", ")) + ": same as " + U.colourInfo(k).name); });
+    if (d.pmsNote) parts.push("Pantone match note: " + d.pmsNote);
+    return parts.length ? '<p class="mist">' + esc(parts.join(". ")) + '.</p>' : "";
+  }
+  function lineHTML(l) {
+    var col = l.colours.map(U.colourHtml).join("; ");
+    var f = D.fabrics[l.fabric], dec = D.decorations.filter(function (d) { return d.id === l.deco; })[0];
+    var d = l.design && l.design.previews && l.design.previews.length ? l.design : null, c0 = D.cat(l.cat) || D.categories[0], one = c0.sizes.length === 1;
+    var thumbs = d ? '<div class="qthumbs" aria-label="Design preview">' + d.previews.map(function (p) { return '<figure><div>' + p.svg + '</div><figcaption>' + esc(p.name) + '</figcaption></figure>'; }).join("") + '</div>' : "";
+    var shown = U.colourInfo(l.shown && l.colours.indexOf(l.shown) > -1 ? l.shown : l.colours[0]).hex;
+    var decLine = l.deco === "none" ? "No decoration (blanks)" : esc(dec.name) + ' on ' + esc(plNames(l, c0).join(", ")) + '. Artwork: ' + esc(artText(l));
+    return '<li class="qline" style="--dye:' + c0.dye + '"><div>' + F.svg(l.kind, { fill: shown, label: l.name, sku: l.sku }) + '</div><div><h3>' + esc(l.name) + '</h3>' + (d ? '<p><span class="tag tag--dye">Designed in the studio</span></p>' : "") + thumbs +
+      '<p>' + (l.mode === "sample" ? "Sample" : "Bulk") + ', ' + l.total + ' pcs' + (one ? ', ' + c0.sizes[0].toLowerCase() : '') + '. ' + col + '. ' + esc(f.name) + ', ' + l.gsm + ' GSM.</p>' +
+      '<p>' + decLine + '. ' + (l.quoteType === "review" ? "Needs review by us." : "Standard spec.") + '</p>' + colourDeco(l) +
+      '<p>' + esc(labelText(l, one)) + '.' + (l.notes && !l.custom ? ' Notes: ' + esc(l.notes.length > 90 ? l.notes.slice(0, 90) + "..." : l.notes) : "") + '</p>' +
+      '<p><a class="qlink" href="techpack.html?sku=' + encodeURIComponent(l.sku) + '&line=' + encodeURIComponent(l.id) + '" target="_blank" rel="noopener">Open tech pack</a></p></div>' +
+      '<button type="button" class="rm" data-rm="' + l.id + '" aria-label="Remove ' + esc(l.name) + '">Remove</button></li>';
+  }
+
+  function render() {
+    var lines = Q.all();
+    if (!lines.length) {
+      view.innerHTML = '<div class="empty"><h2 style="font-size:30px">Your quote is empty.</h2><p class="mist">Pick a style and add it, or start your own.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="category.html?cat=tees">Browse styles</a><a class="btn btn--ghost" href="design.html">Start your own style</a></div></div><div style="height:80px"></div>';
+      return;
+    }
+    view.innerHTML = '<div class="two"><div><ul class="qlines" style="list-style:none;margin:0;padding:0">' + lines.map(lineHTML).join("") + '</ul>' +
+      '<p style="margin-top:16px"><a class="btn btn--ghost btn--sm" href="category.html?cat=tees">Add another style</a></p></div>' +
+      '<form class="panel" id="f" novalidate><h2>Where should we send it?</h2><p class="help">We reply by email with your written quote.</p>' +
+      '<div class="field"><label for="name">Your name <span class="req" aria-hidden="true">*</span></label><input class="input" id="name" autocomplete="name" required><span class="err" id="e-name"></span></div>' +
+      '<div class="field" style="margin-top:12px"><label for="email">Work email <span class="req" aria-hidden="true">*</span></label><input class="input" id="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>' +
+      '<div class="row2" style="margin-top:12px"><div class="field"><label for="company">Company</label><input class="input" id="company" autocomplete="organization"></div><div class="field"><label for="phone">Phone or WhatsApp</label><input class="input" id="phone" type="tel" autocomplete="tel"></div></div>' +
+      '<div class="row2" style="margin-top:12px"><div class="field"><label for="market">Where will it ship?</label><select class="input" id="market">' + MARKETS.map(function (m) { return "<option>" + m + "</option>"; }).join("") + '</select></div><div class="field"><label for="date">Target date</label><input class="input" id="date" type="date"></div></div>' +
+      '<div class="field" style="margin-top:12px"><label for="msg">Anything else?</label><textarea class="input" id="msg" rows="3"></textarea></div>' +
+      '<p class="preview-note" style="margin:14px 0">Test mode: sending saves your request in this browser only. Nothing reaches us yet.</p>' +
+      '<button class="btn" type="submit" style="width:100%;justify-content:center">Send for a quote</button></form></div>';
+    view.querySelector("form").addEventListener("submit", submit);
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    var f = e.target, ok = true, nm = f.name || f.querySelector("#name");
+    var name = f.querySelector("#name"), email = f.querySelector("#email");
+    function bad(el, id, msg) { el.setAttribute("aria-invalid", "true"); document.getElementById(id).textContent = msg; ok = false; }
+    [name, email].forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    document.getElementById("e-name").textContent = ""; document.getElementById("e-email").textContent = "";
+    if (!name.value.trim()) bad(name, "e-name", "Enter your name.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) bad(email, "e-email", "Enter a work email, like name@company.com.");
+    if (!ok) { (f.querySelector('[aria-invalid="true"]') || name).focus(); return; }
+    var rec = {
+      ref: "THR-" + Date.now().toString(36).toUpperCase().slice(-6),
+      when: new Date().toISOString(),
+      contact: { name: name.value.trim(), email: email.value.trim(), company: f.querySelector("#company").value.trim(), phone: f.querySelector("#phone").value.trim(), market: f.querySelector("#market").value, date: f.querySelector("#date").value, msg: f.querySelector("#msg").value.trim() },
+      lines: Q.all()
+    };
+    window.ThrSent.add(rec); Q.clear();
+    done(rec);
+  }
+
+  function sheetHTML(rec) {
+    var rows = rec.lines.map(function (l) {
+      var f = D.fabrics[l.fabric], dec = D.decorations.filter(function (d) { return d.id === l.deco; })[0], cat = D.cat(l.cat) || D.categories[0];
+      var pl = l.deco === "none" ? "None" : l.placements.map(function (id) { var p = cat.placements.filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }).join(", ");
+      var one = cat.sizes.length === 1;
+      var sizes = l.colours.map(function (cid) {
+        var r = l.sizes[cid] || {}, parts = Object.keys(r).filter(function (k) { return r[k] > 0; }).map(function (k) { return one ? r[k] : k + " " + r[k]; });
+        return U.colourText(cid) + ": " + (parts.join(", ") || "none");
+      }).join("<br>");
+      return '<section><h2>' + esc(l.name) + ' <small>' + esc(l.sku) + '</small></h2><table>' +
+        '<tr><th>Order</th><td>' + (l.mode === "sample" ? "Sample" : "Bulk") + ', ' + l.total + ' pcs</td></tr>' +
+        '<tr><th>Fabric</th><td>' + esc(f.name) + ' (' + esc(f.comp) + '), ' + l.gsm + ' GSM</td></tr>' +
+        '<tr><th>' + (one ? "Quantity" : "Sizes") + '</th><td>' + sizes + (one ? '<br>' + esc(cat.sizes[0]) : "") + '</td></tr>' +
+        '<tr><th>Colours</th><td>' + l.colours.map(function (c) { return esc(U.colourText(c)); }).join("<br>") + '</td></tr>' +
+        '<tr><th>Decoration</th><td>' + (l.deco === "none" ? "No decoration (blanks)" : esc(dec.name) + '. Placement: ' + esc(pl) + '. Artwork: ' + esc(artText(l))) + '</td></tr>' +
+        '<tr><th>By colour</th><td>' + (colourDeco(l).replace(/<[^>]+>/g, "") || "Not applicable") + '</td></tr>' +
+        '<tr><th>Files</th><td>' + ((l.files || []).map(function (x) { return esc(x.name); }).join(", ") || "None listed") + '</td></tr>' +
+        '<tr><th>Label, packing</th><td>' + esc(labelText(l, one)) + '</td></tr>' +
+        (l.custom ? '<tr><th>Own style</th><td>' + esc((D.routes.filter(function (r) { return r.id === l.route; })[0] || {}).name || "") + '</td></tr>' : "") +
+        '<tr><th>Notes</th><td>' + esc(l.notes || "None") + '</td></tr>' +
+        '<tr><th>Quote type</th><td>' + (l.quoteType === "review" ? "Needs review by Threadora" : "Standard spec") + '</td></tr></table>' +
+        (l.design && l.design.previews ? '<div class="g">' + l.design.previews.map(function (p) { return '<figure><div>' + p.svg + '</div><figcaption>' + esc(p.name) + '</figcaption></figure>'; }).join("") + '</div>' : "") + '</section>';
+    }).join("");
+    var c = rec.contact;
+    return '<!doctype html><html lang="en"><meta charset="utf-8"><title>Spec sheet ' + rec.ref + '</title><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bricolage+Grotesque:wght@800&family=Bungee&family=Caveat:wght@700&family=Fredoka:wght@600&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Righteous&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet"><style>body{font:15px/1.5 "Space Grotesk",system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#14142B}h1{font:800 38px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}h2{font:800 24px "Bricolage Grotesque",sans-serif;margin:28px 0 8px}small{color:#5A5A70;font:13px monospace}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:2px dashed #14142B33;vertical-align:top}th{width:150px;color:#5A5A70;font-weight:500}.p{color:#5A5A70}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}figure{margin:0;background:#FFC62E;border:2px solid #14142B;border-radius:16px;padding:8px;text-align:center}figure svg{width:100%;height:auto;max-height:260px}.flat .o{fill:var(--fill);stroke:#14142B;stroke-width:2.4;stroke-linejoin:round}.flat .d{fill:none;stroke:#14142B;stroke-width:1.5;stroke-linecap:round}.flat .s{fill:none;stroke:#14142B;stroke-dasharray:4 3;opacity:.65}.flat .sh{fill:rgba(0,0,0,.1)}</style>' +
+      '<h1>Threadora spec sheet</h1><p class="p">Reference ' + rec.ref + '. Prices are agreed in your written quote.</p>' +
+      '<p><b>' + esc(c.name) + '</b>, ' + esc(c.email) + (c.company ? ', ' + esc(c.company) : "") + '<br>Ships to: ' + esc(c.market) + (c.date ? ', target ' + esc(c.date) : "") + '</p>' + rows;
+  }
+
+  function done(rec) {
+    view.innerHTML = '<div class="two"><div class="panel" style="display:grid;gap:14px"><h2 style="font-size:34px">Your request is saved.</h2><p>Reference</p><div class="ref">' + rec.ref + '</div>' +
+      '<p class="mist">Test mode: this request is saved in this browser only. Once the site is live, it goes to our team and we reply by email.</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="dl" type="button">Download your spec sheet</button><a class="btn btn--ghost" href="index.html">Back to home</a></div></div><div></div></div><div style="height:60px"></div>';
+    document.getElementById("dl").addEventListener("click", function () {
+      var blob = new Blob([sheetHTML(rec)], { type: "text/html" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "threadora-spec-" + rec.ref + ".html"; document.body.appendChild(a); a.click(); a.remove();
+    });
+    window.scrollTo({ top: 0 });
+  }
+
+  view.addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (b) { Q.remove(b.getAttribute("data-rm")); render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

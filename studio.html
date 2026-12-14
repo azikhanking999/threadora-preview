@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design studio | Threadora</title>
+<meta name="description" content="Place your text, shapes and artwork on a Threadora style, see the front, back and sleeves, then send it as a quote.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Bungee&family=Caveat:wght@500;600;700&family=Dancing+Script:wght@700&family=Fredoka:wght@600&family=IBM+Plex+Mono:wght@400;500;600&family=Lilita+One&family=Lobster&family=Montserrat:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body data-page="studio" class="sx-page">
+<a class="skip" href="#board">Skip to the drawing</a>
+<div class="sx" id="sx">
+  <header class="sx-top">
+    <a class="logo" href="index.html" aria-label="Threadora home">threadora<i>.</i></a>
+    <span class="sx-name" id="sx-name"></span>
+    <ol class="sx-steps" id="stepper" aria-label="Steps"></ol>
+    <div class="sx-acts">
+      <button class="sx-btn" type="button" id="save"><span class="sx-ico" id="save-i"></span><span class="sx-lab">Save</span></button>
+      <a class="sx-btn" id="tp" href="techpack.html" target="_blank" rel="noopener"><span class="sx-ico" id="tp-i"></span><span class="sx-lab">Preview tech pack</span></a>
+      <button class="btn btn--sm sx-go" type="button" id="next">Save and continue</button>
+    </div>
+  </header>
+  <div class="sx-work" id="work">
+    <nav class="sx-rail" id="rail" role="tablist" aria-orientation="vertical" aria-label="Studio tools"></nav>
+    <section class="sx-panel" id="panel" role="tabpanel" tabindex="-1">
+      <div class="sx-panel__in" id="p-in" data-lenis-prevent></div>
+    </section>
+    <main class="sx-main" id="main">
+      <div class="sx-col">
+        <div class="sx-board" id="stagewrap">
+          <svg class="board" id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garment with your design" aria-describedby="board-desc"></svg>
+          <div class="sx-tl">
+            <button class="sx-colbtn" type="button" id="colbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="colpop"><span class="cs" id="colsw"></span><span class="sx-colt"><b id="colname">Colour</b><i id="colpms"></i></span><span class="sx-colc" id="colcount"></span></button>
+          </div>
+          <div class="sx-pill" role="toolbar" aria-label="Undo, redo, start over and zoom">
+            <button class="sx-ib" type="button" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+            <button class="sx-ib" type="button" id="redo" aria-label="Redo" title="Redo (Ctrl+Y)"></button>
+            <button class="sx-ib" type="button" id="fresh" aria-label="Start over" title="Start over"></button>
+            <span class="sx-sep" aria-hidden="true"></span>
+            <button class="sx-ib" type="button" id="zout" aria-label="Zoom out"></button>
+            <button class="sx-zv" type="button" id="zfit" aria-label="Fit to view">100%</button>
+            <button class="sx-ib" type="button" id="zin" aria-label="Zoom in"></button>
+          </div>
+          <div class="sx-bar" id="bar" role="toolbar" aria-label="Selected item" hidden></div>
+          <div class="sx-offer" id="offer" role="region" aria-label="Apply this design" hidden></div>
+          <div class="sx-pop" id="colpop" role="dialog" aria-label="Colours and designs" hidden>
+            <div class="sx-pop__h"><b>Colours and designs</b><button class="sx-ib" type="button" id="colx" aria-label="Close"></button></div>
+            <div class="sx-pop__b" data-lenis-prevent><div id="colshown"></div><div id="colbody"></div></div>
+          </div>
+          <div class="sr" id="board-desc"></div>
+        </div>
+        <p class="sx-status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="sx-views" aria-label="Views"><div id="views" role="tablist" aria-label="Views of the garment"></div></aside>
+    </main>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="config.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

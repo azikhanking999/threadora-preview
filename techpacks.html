@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech packs | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="techpack.css">
+</head>
+<body data-page="techpacks">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Tech packs</span></nav>
+    <div class="tp-head"><div><h1>Tech packs</h1><p>Every ready style has its own tech pack: measurements for every size, construction and stitching, materials, colours, decoration areas, labels by market, packing, a quality plan, and sample stages with sign-off. Open one, print it or save it as a PDF, and use it to brief your sample.</p></div></div>
+    <div id="list"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+  var D = window.THR, F = window.Flats, U = window.ThrUI;
+  var all = document.getElementById("list");
+  var cur = U.param("cat") && D.cat(U.param("cat")) ? U.param("cat") : "";
+  function chips() {
+    return '<div class="tpf" role="group" aria-label="Filter by category"><button type="button" data-cat="" aria-pressed="' + (!cur) + '">All <i>' + D.styles.length + '</i></button>' +
+      D.categories.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (cur === c.id) + '">' + c.name + ' <i>' + D.styles.filter(function (s) { return s.cat === c.id; }).length + '</i></button>'; }).join("") + '</div>';
+  }
+  function sections() {
+    return D.categories.filter(function (c) { return !cur || c.id === cur; }).map(function (c) {
+      var mine = D.styles.filter(function (s) { return s.cat === c.id; });
+      var items = mine.map(function (s) {
+        var fab = D.fabrics[s.fabric];
+        return '<a class="tpc" href="techpack.html?sku=' + s.sku + '&standard=1"><div class="tpc__art">' + F.svg(s.kind, { fill: "#fff", label: s.name, sku: s.sku }) + '</div><div><b>' + s.name + '</b><small>' + s.sku + '</small><span>' + fab.name + ', ' + s.gsm + ' GSM</span><em>Open the tech pack</em></div></a>';
+      }).join("");
+      return '<section class="tpl" id="' + c.id + '"><h2>' + c.name + ' <small>' + mine.length + (mine.length === 1 ? ' style' : ' styles') + ', ' + (U.oneSize(c) ? 'one size' : 'sizes ' + U.sizesText(c)) + '</small></h2><div class="tpl__grid">' + items + '</div></section>';
+    }).join("");
+  }
+  function draw() { all.innerHTML = chips() + sections(); }
+  all.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cat]"); if (!b) return;
+    cur = b.getAttribute("data-cat");
+    try { history.replaceState(null, "", cur ? "?cat=" + cur : location.pathname); } catch (x) { }
+    draw();
+  });
+  draw();
+})();
+</script>
+<style>
+.tpl { padding: 10px 0 26px; }
+.tpl h2 { font: 700 26px var(--display); letter-spacing: -.02em; margin: 0 0 14px; }
+.tpl h2 small { font: 500 13px var(--mono); color: var(--mist); letter-spacing: 0; margin-left: 8px; }
+.tpf { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+.tpf button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 99px; background: var(--card); font: 500 14px var(--sans); color: var(--ink); display: inline-flex; gap: 8px; align-items: center; }
+.tpf button i { font: 600 11.5px var(--mono); font-style: normal; color: var(--mist); }
+.tpf button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tpf button[aria-pressed="true"] i { color: #fff; }
+.tpf button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tpl__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.tpc { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .3s, transform .4s var(--spring); }
+.tpc:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tpc__art { background: #F6F7F9; border-radius: 8px; padding: 8px; }
+.tpc b { display: block; font: 600 16px var(--sans); }
+.tpc small { display: block; font: 500 12px var(--mono); color: var(--mist); margin: 2px 0 6px; }
+.tpc span { display: block; font-size: 13px; color: var(--ink-2); }
+.tpc em { display: block; margin-top: 8px; font: 500 12.5px var(--mono); font-style: normal; color: var(--accent-text); }
+</style>
+</body>
+</html>

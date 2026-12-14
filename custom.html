@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own style | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="custom">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a id="crumb-cat" href="#"></a> / <span>Your own style</span></nav>
+    <div class="phead" style="grid-template-columns:1fr"><div><h1 id="h1"></h1><p>Send your design, cutting pattern or tech pack, or have us develop the style. We review it before it is quoted.</p></div></div>
+    <ol class="stepper" id="stepper" aria-label="Steps">
+      <li><b>1</b>What you have</li><li><b>2</b>Your files</li><li><b>3</b>The spec</li>
+    </ol>
+    <div class="cfg">
+      <div class="cfg__main">
+        <div id="controls"></div>
+        <div class="nav-row"><button type="button" class="btn btn--ghost" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+      </div>
+      <aside class="cfg__stage" aria-label="Your spec">
+        <div id="stage"></div>
+        <div id="summary"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="techdata.js"></script>
+<script src="config.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+  var D = window.THR, c = D.cat(window.ThrUI.param("cat")) || D.categories[0];
+  document.title = "Your own " + c.name.toLowerCase() + " | Threadora";
+  document.getElementById("h1").textContent = "Your own " + c.name.toLowerCase();
+  window.Motion.accent(c.dye, c.dyeText);
+  document.getElementById("crumb-cat").textContent = c.name;
+  document.getElementById("crumb-cat").href = "category.html?cat=" + c.id;
+  var summary = document.getElementById("summary"), step = 0, groups = ["route", "files", "spec"];
+  var cfg = window.ThrConfig.create({
+    cat: c, custom: true, root: document.getElementById("controls"), summary: summary, stage: document.getElementById("stage"),
+    onChange: function () { show(); }
+  });
+  function show() {
+    groups.forEach(function (g, i) {
+      var el = cfg.groups(g); if (el) el.hidden = i !== step;
+    });
+    [].forEach.call(document.querySelectorAll("#stepper li"), function (li, i) {
+      li.classList.toggle("done", i < step);
+      if (i === step) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    document.getElementById("back").style.visibility = step === 0 ? "hidden" : "visible";
+    document.getElementById("next").hidden = step === groups.length - 1;
+  }
+  document.getElementById("back").addEventListener("click", function () { step = Math.max(0, step - 1); show(); window.scrollTo({ top: 0 }); });
+  document.getElementById("next").addEventListener("click", function () { step = Math.min(groups.length - 1, step + 1); show(); window.scrollTo({ top: 0 }); });
+  show();
+})();
+</script>
+</body>
+</html>
