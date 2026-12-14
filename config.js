@@ -432,7 +432,12 @@ window.ThrConfig = (function () {
       var pl = st.deco === "none" ? "None" : (st.placements.map(function (id) { return plName(cat, id); }).join(", ") || "Not chosen");
       var colours = st.colours.map(function (c) { return U.colourHtml ? U.colourHtml(c) : esc(cinfo(c).name); }).join("<br>") || "None";
       var pct = st.mode === "bulk" ? Math.min(100, Math.round(v.total / R.moq * 100)) : 0, s = stats();
-      var label = st.custom ? "Add to quote for review" : st.mode === "sample" ? "Add sample to quote" : "Add bulk order to quote";
+      var G = window.ThrGate, P = D.pricing, gs = G ? G.draftStatus(st, designRec().design) : null;
+      var label = gs && gs.state === "ok" ? (st.mode === "sample" ? "Add sample to cart" : "Add bulk order to cart") : (G ? "Review tech pack and add to cart" : (st.custom ? "Add to quote for review" : st.mode === "sample" ? "Add sample to quote" : "Add bulk order to quote"));
+      var gateNote = !G ? "" : gs.state === "ok" ? '<p class="gate-state gate-state--ok" role="status">' + esc(gs.label) + '. It matches what you chose now.</p>' :
+        gs.state === "changed" ? '<p class="gate-state gate-state--changed" role="status"><b>Tech pack changed, review again.</b> Your choices differ from the tech pack you approved.</p>' :
+        '<p class="gate-state">Before the cart, you review the tech pack built from these choices.</p>';
+      var priceHtml = P && P.enabled && U.priceBox ? U.priceBox(P.price(Object.assign({}, st, { design: st.deco !== "none" ? designRec().design : null, destination: P.destination() })), { id: "dest-spec" }) : "";
       var blocked = v.errors.length > 0, artN = artFiles().length;
       if (sum) {
         var keep = sum.querySelector(".note--ok"), keepHtml = keep ? keep.outerHTML : "";
@@ -443,7 +448,7 @@ window.ThrConfig = (function () {
           '<dt>Label</dt><dd>' + (st.label === "own" ? "Your own" : "Plain") + '</dd><dt>Packing</dt><dd>' + (st.pack === "poly" ? "Poly bag each" : (one ? "Cartons" : "Folded, cartons")) + '</dd></dl>' +
           (st.mode === "bulk" ? '<div class="bar' + (v.total >= R.moq ? " ok" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + R.moq + '" aria-valuenow="' + Math.min(v.total, R.moq) + '" aria-label="Progress to the ' + R.moq + ' pcs minimum"><i style="width:' + pct + '%"></i></div>' : "") +
           '<div class="spec__total"><span>Total pieces</span><span>' + v.total + '</span></div>' +
-          '<div class="spec__price"><b>Price:</b> agreed in your written quote. <b>Quote type:</b> ' + (v.type === "review" ? "needs review by us" : "standard spec") + '.</div>' +
+          (priceHtml ? priceHtml + '<div class="spec__price"><b>Quote type:</b> ' + (v.type === "review" ? "needs review by us" : "standard spec") + '. The price is confirmed in your written quote.</div>' : '<div class="spec__price"><b>Price:</b> agreed in your written quote. <b>Quote type:</b> ' + (v.type === "review" ? "needs review by us" : "standard spec") + '.</div>') + gateNote +
           '<div class="note" data-warns aria-live="polite"></div>' +
           '<p class="spec__why" role="alert">' + esc(v.errors[0] || "") + '</p>' +
           '<button type="button" class="btn" id="add"' + (blocked ? ' aria-disabled="true"' : "") + '>' + label + '</button>' +
@@ -587,19 +592,34 @@ window.ThrConfig = (function () {
       }
       return line;
     }
+    /* the gate: nothing is added until the buyer has seen the tech pack built from these exact selections and approved it.
+       An approval is valid only for the fingerprint it was given on (gate.js). Returns false when blocked, true when added now,
+       "review" when the tech pack dialog opened (the line is added when the buyer approves). */
     function addToQuote() {
       var v = validate(st), w = sum && sum.querySelector(".spec__why");
       if (v.errors.length) { if (w) w.textContent = v.errors[0]; return false; }
       persist(true);
-      var line = buildLine(v);
+      var line = buildLine(v), G = window.ThrGate;
+      if (!G || o.gate === false) return finish(line);
+      var ds = G.draftStatus(st, designRec().design);
+      if (ds.state === "ok") { line.approval = G.last(st.sku); return finish(line); }
+      G.review({
+        line: line, techUrl: techUrl(), prepare: function () { persist(true); if (o.beforeReview) o.beforeReview(); },
+        onApprove: function (ap) { line.approval = ap; finish(line); }
+      });
+      return "review";
+    }
+    function finish(line) {
       if (o.onAdd) { o.onAdd(line); return true; }
-      var r = Q.addSafe(line), box = sum && sum.querySelector(".spec");
+      var r = Q.addSafe(line); drawSummary();
+      var box = sum && sum.querySelector(".spec");
       if (box) {
         box.querySelectorAll(".note--ok").forEach(function (n) { n.remove(); });
-        box.insertAdjacentHTML("beforeend", '<div class="note note--ok" role="status"><b>' + (r.saved ? "Added to your quote." : "Your browser has no room to keep this line.") + '</b> ' + (r.stripped ? "Your browser had little room, so the quote keeps the layout but not the pictures. " : "") + (st.custom ? "We review custom styles before quoting." : "You can add more styles, or review and send it.") + '<div class="hbtns" style="margin-top:10px"><a class="btn btn--sm" href="quote.html">View your quote</a>' +
+        box.insertAdjacentHTML("beforeend", '<div class="note note--ok" role="status"><b>' + (r.saved ? "Added to your cart." : "Your browser has no room to keep this line.") + '</b> ' + (r.stripped ? "Your browser had little room, so the cart keeps the layout but not the pictures. " : "") + (st.custom ? "We review custom styles before we confirm the price." : "You can add more styles, or go to your cart and check out.") + '<div class="hbtns" style="margin-top:10px"><a class="btn btn--sm" href="quote.html">View your cart</a>' +
           (st.custom ? "" : '<a class="btn btn--sm btn--ghost" href="category.html?cat=' + cat.id + '">Add another style</a>') + '<a class="btn btn--sm btn--ghost" href="' + techUrl(r.line && r.line.id) + '" target="_blank" rel="noopener">Open tech pack</a></div></div>');
         var a = box.querySelector("#add"); if (a) a.setAttribute("aria-disabled", "true");
       }
+      if (o.afterAdd) o.afterAdd(r.line);
       return true;
     }
     if (sum) sum.addEventListener("click", function (e) {
@@ -607,6 +627,7 @@ window.ThrConfig = (function () {
       if (e.target.closest('[data-act="reset"]')) { clearTimeout(saveT); saveT = 0; if (Draft) Draft.clear(st.sku); location.reload(); }
     });
 
+    window.addEventListener("thr:dest", function () { if (!sum) return; drawSummary(); var d = sum.querySelector("#dest-spec"); if (d) d.focus(); });
     if (o.root) layout(o.root);
     else update();
     return {

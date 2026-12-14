@@ -21,12 +21,13 @@
     </div>
     <style>.phead > div:first-child{min-width:0}.cat-facts{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:22px 0 0;max-width:760px}.cat-facts div{border-top:1px solid var(--line);padding-top:8px}.cat-facts dt{font:500 12px var(--mono);color:var(--mist);text-transform:uppercase;letter-spacing:.04em}.cat-facts dd{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}</style>
     <div class="styles" id="styles"></div>
-    <p class="preview-note" style="margin:30px 0 72px">Every style takes a sample or a bulk order from 100 pcs. Prices are agreed in your written quote.</p>
+    <p class="preview-note" style="margin:30px 0 72px">Every style takes a sample or a bulk order from 100 pcs. Prices are placeholders for preview. Real rates are confirmed before launch, and every order is confirmed in writing.</p>
   </div>
 </main>
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="data.js"></script>
+<script src="pricing.js"></script>
 <script src="style-photos.js"></script>
 <script src="flats.js"></script>
 <script src="site.js"></script>
@@ -40,10 +41,14 @@
   document.getElementById("h1").textContent = c.name;
   document.getElementById("blurb").textContent = c.blurb;
   document.getElementById("head-flat").innerHTML = window.ThrUI.leadSvg(c);
+  function fromFact(c) {
+    var P = D.pricing, f = P && P.enabled ? P.fromPrice(c.id) : null; if (!f) return [];
+    return [["Price", "From " + P.fmt(f.perPiece) + " per piece at " + f.qty.toLocaleString("en-US") + "+ " + window.ThrUI.priceTag() + "<br><span class='mist'>" + P.banner + "</span>"]];
+  }
   var mine = D.styles.filter(function (s) { return s.cat === c.id; });
-  document.getElementById("facts").innerHTML = [["Styles", mine.length + (mine.length === 1 ? " ready style" : " ready styles")], ["Fabrics", window.ThrUI.fabricNames(c).join("; ")], ["Sizes", window.ThrUI.sizesText(c) + (window.ThrUI.oneSize(c) ? ", one quantity per colour" : "")], ["Good for", c.uses]].map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
+  document.getElementById("facts").innerHTML = [["Styles", mine.length + (mine.length === 1 ? " ready style" : " ready styles")], ["Fabrics", window.ThrUI.fabricNames(c).join("; ")], ["Sizes", window.ThrUI.sizesText(c) + (window.ThrUI.oneSize(c) ? ", one quantity per colour" : "")], ["Good for", c.uses]].concat(fromFact(c)).map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
   document.querySelector(".phead").style.setProperty("--dye", c.dye); window.Motion.accent(c.dye, c.dyeText);
-  var html = D.styles.filter(function (s) { return s.cat === c.id; }).map(function (s) { return window.ThrUI.styleCard(s); }).join("");
+  var html = D.styles.filter(function (s) { return s.cat === c.id; }).map(function (s) { return window.ThrUI.styleCard(s, { price: true }); }).join("");
   html += '<a class="card card--own" style="--dye:' + c.dye + '" href="custom.html?cat=' + c.id + '"><div class="card__art"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></div>' +
     '<div class="card__body"><span class="tag tag--dye">Your own style</span><h3>Your own ' + c.name.toLowerCase() + '</h3><p>Upload your design, cutting pattern or tech pack, or have us develop the style from a brief.</p>' +
     '<div class="card__meta"><span>Reviewed before it is quoted</span></div></div></a>';

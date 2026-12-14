@@ -1,0 +1,55 @@
+/* checkout, orders and rates pages (test mode, placeholder prices). Uses the shared tokens in site.css. */
+.tmode { margin: 0 0 22px; padding: 12px 16px; border: 1px dashed var(--warn-ink); border-radius: 12px; background: var(--warn-bg); color: var(--warn-ink); font-size: 15px; }
+.tmode b { color: #fff; }
+.stepper li.done { color: var(--ink-2); }
+.stepper li.done b { background: color-mix(in srgb, var(--accent) 60%, var(--card)); color: #fff; }
+#step { outline: none; min-width: 0; }
+#step .panel > h2 { margin-bottom: 8px; }
+.ckl { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.ckl__i { border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; background: var(--paper); min-width: 0; }
+.ckl__h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ckl__h h3 { font: 600 22px/1.1 var(--display); letter-spacing: -.02em; margin: 0; }
+.ckl__i p { margin: 0; font-size: 14.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ckbtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 20px; }
+.ckform { display: grid; gap: 16px; }
+.ckform .help { margin: 0; }
+.addr { border: 1px solid var(--line-2); border-radius: 14px; padding: 14px 16px 16px; display: grid; gap: 12px; margin: 0; min-width: 0; }
+.addr legend { font: 600 16px var(--sans); padding: 0 8px; }
+.ckchk { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font: 500 15.5px/1.4 var(--sans); }
+.ckchk input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.terms { border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 18px; max-height: 360px; overflow: auto; background: var(--paper); font-size: 14.5px; margin: 8px 0 16px; }
+.terms ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.terms__tag { margin: 4px 0 0; }
+.paystub { border: 1px dashed var(--warn-ink); border-radius: 14px; padding: 14px 16px; background: var(--warn-bg); display: grid; gap: 8px; margin: 10px 0 18px; }
+.paystub p { margin: 0; } .paystub b { color: #fff; }
+.paytbc { margin: 14px 0; padding: 10px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line-2); font-size: 14.5px; }
+.ckh { font: 600 18px var(--display); margin: 18px 0 6px; letter-spacing: -.01em; }
+.flow { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
+.sidel { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 8px; }
+.sidel li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 14.5px; }
+.sidel small { display: block; color: var(--mist); font-size: 12.5px; }
+.sidel b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ord-sum .ref { font-size: 24px; }
+.ord-sum .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 22px; }
+.ord-sum p { overflow-wrap: anywhere; }
+.ck--done { grid-template-columns: minmax(0, 1fr); }
+/* orders and rates */
+.otable { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.otable th, .otable td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.otable th { color: var(--mist); font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.otable td.n, .otable th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+.rsec { display: grid; gap: 10px; margin-bottom: 26px; }
+.rsec h2 { font: 600 24px var(--display); letter-spacing: -.02em; margin: 0; }
+.ocard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; align-items: center; background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 20px; }
+.ocard h3 { font: 600 20px var(--mono); margin: 0; overflow-wrap: anywhere; }
+.ocard p { margin: 2px 0 0; color: var(--mist); font-size: 14.5px; }
+@media (max-width: 720px) { .ocard { grid-template-columns: 1fr; } .ckbtns .btn { flex: 1 1 100%; } .tmode { font-size: 14px; } }
+@media print {
+  .testbar, .hdr, #menu, .ftr, .crumbs, .stepper, .tmode, .noprint, .skip, #side, .phead p { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .panel, .ckl__i { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; }
+  .panel *, .ckl__i * { color: #111 !important; }
+  .ref { background: #fff !important; border-color: #666 !important; }
+  .phead h1 { font-size: 28px !important; color: #111 !important; }
+}

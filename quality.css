@@ -1,0 +1,52 @@
+/* Home page: Quality section (see quality.js). Pinned stage, scenes drawn by scroll. */
+.qual { background: var(--paper); border-top: 1px solid var(--line); }
+.qual__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
+.qual__head h2 { max-width: 14ch; }
+.qual__head p { font-size: 18px; color: var(--mist); max-width: 44ch; }
+.qual__stamp { margin-top: 14px; display: inline-block; font: 500 12px/1.4 var(--mono); color: var(--mist); border: 1px dashed var(--line-2); border-radius: 10px; padding: 8px 12px; max-width: 58ch; }
+
+.qual__pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 4vw, 52px); }
+.qpil { background: var(--card); border: 1px solid var(--line-2); border-radius: 24px; padding: 26px 26px 28px; display: grid; gap: 12px; align-content: start; }
+.qpil svg { width: 56px; height: 56px; color: var(--ink); }
+.qpil svg .r { stroke: var(--accent-hi); }
+.qpil h3 { font: 600 clamp(20px, 1.8vw, 25px)/1.15 var(--display); letter-spacing: -.02em; }
+.qpil p { font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+
+.qual__track { position: relative; height: 560vh; margin-top: 0; }
+.qual__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: 64px; }
+.qual__scene { position: relative; height: min(460px, 62vh); }
+.qstep { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; opacity: 0; transform: translateY(16px); transition: opacity .45s var(--out), transform .6s var(--out); pointer-events: none; }
+.qstep.on { opacity: 1; transform: none; pointer-events: auto; }
+.qs { display: grid; gap: 14px; align-content: center; }
+.qs__n { font: 800 clamp(40px, 4.4vw, 64px)/1 var(--display); color: var(--accent-hi); letter-spacing: -.04em; font-variation-settings: "wdth" 90; }
+.qs h3 { font: 600 clamp(26px, 2.8vw, 40px)/1.08 var(--display); letter-spacing: -.03em; max-width: 16ch; }
+.qs p { font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 46ch; }
+.qs__c { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.qs__c li { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px var(--mono); color: var(--ink); border: 1px solid var(--line-2); background: var(--card); border-radius: 999px; padding: 6px 12px 6px 9px; }
+.qs__c li svg { color: var(--accent-hi); flex: none; }
+.qa { aspect-ratio: 4 / 3; max-height: 100%; width: 100%; justify-self: end; }
+.qa svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.qual__rail-wrap { display: grid; gap: 12px; }
+.qual__bar { height: 3px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
+.qual__bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.qual__rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.qual__rail li { display: flex; align-items: center; gap: 9px; font: 500 12.5px var(--mono); color: var(--mist); }
+.qual__rail li i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); flex: none; transition: background .3s; }
+.qual__rail li.on { color: var(--ink); }
+.qual__rail li.on i, .qual__rail li.done i { background: var(--accent); }
+
+/* static: narrow screens, short windows and reduce motion. Every scene is shown finished, one after another. */
+@media (max-width: 900px) {
+  .qual__head, .qual__pillars { grid-template-columns: 1fr; }
+}
+.qual__track.is-static { height: auto; }
+.qual__track.is-static .qual__pin { position: static; height: auto; padding-top: 0; gap: 0; }
+.qual__track.is-static .qual__scene { height: auto; display: grid; gap: 18px; }
+.qual__track.is-static .qstep { position: static; opacity: 1; transform: none; pointer-events: auto; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); background: var(--card); border: 1px solid var(--line-2); border-radius: 24px; padding: 26px; }
+.qual__track.is-static .qual__rail-wrap { display: none; }
+@media (max-width: 900px) {
+  .qual__track.is-static .qstep { grid-template-columns: 1fr; padding: 20px; }
+  .qual__track.is-static .qa { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { .qstep { transition: none; } }

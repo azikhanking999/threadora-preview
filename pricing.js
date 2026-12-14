@@ -291,7 +291,7 @@
     if (!cat) return blockedResult("This style is not in the catalogue.", q, tier);
     var chk = check(L, q);
     if (chk.errors.length) return blockedResult(chk.errors[0], q, tier, chk.warnings);
-    var r = compute(L, q), lines = r.lines, warnings = chk.warnings.concat(r.warnings);
+    var r = compute(L, q), lines = r.lines, warnings = r.warnings.slice(); /* the rule warnings (fabric, artwork) are shown by the order page itself */
     var setup = 0, goods = 0, total = 0;
     lines.forEach(function (l) { total += l.total; if (l.kind === "setup") setup += l.total; else goods += l.total; });
     total = money(total); setup = money(setup); goods = money(goods);

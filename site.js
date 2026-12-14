@@ -395,7 +395,7 @@
       '<div class="menu on-ink" id="menu" aria-label="Menu" role="dialog" aria-modal="true"><div class="wrap"><div class="menu__top"><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><button class="menu__x" type="button" aria-label="Close menu">' + closeIco + '</button></div>' +
       '<ul>' + D.categories.map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
       '<li><a href="studio.html" style="--c:#FFC62E;--i:' + D.categories.length + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#2FD6A0;--i:' + (D.categories.length + 1) + '"><i></i>Your own style</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (D.categories.length + 2) + '"><i></i>Your quote</a></li></ul>' +
-      '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices agreed in your written quote.</p></div></div>';
+      '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices shown as you order, confirmed in your written quote.</p></div></div>';
   }
 
   function footer() {
@@ -406,7 +406,7 @@
       '<div><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><p style="margin-top:14px;max-width:36ch">Pakistan\'s apparel manufacturing network. Made with partner factories in Lahore and Faisalabad, checked by us before it ships.</p></div>' +
       '<div><h4>Products</h4><ul>' + links + '</ul></div>' +
       '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="techpacks.html">Tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
-      '<div><h4>Good to know</h4><ul><li>Minimum order: ' + D.rules.moq + ' pcs</li><li>Samples before bulk</li><li>Prices agreed in your written quote</li></ul></div>' +
+      '<div><h4>Good to know</h4><ul><li>Minimum order: ' + D.rules.moq + ' pcs</li><li>Samples before bulk</li><li>Prices shown as you order, confirmed in your written quote</li></ul></div>' +
       '</div><div class="ftr__base"><span>© Threadora. Preview prototype.</span><span>Company details are added before launch.</span></div></div></footer>';
   }
 
@@ -443,6 +443,12 @@
     return '<img class="card__photo" loading="lazy" referrerpolicy="no-referrer" alt="' + s.name + '" src="' + p + '"><span class="card__ref">Reference photo</span>';
   }
 
+  /* "From $X per piece at 1,000 and more": the lowest tier of the placeholder rate table, blanks, one colour */
+  function fromLine(s) {
+    var P = D.pricing; if (!P || !P.enabled) return "";
+    var tiers = P.rates.tiers, top = tiers[tiers.length - 1].min, v = P.stylePrice(s, top); if (v == null) return "";
+    return '<p class="pfrom">From <b>' + P.fmt(v) + '</b> per piece at ' + top.toLocaleString("en-US") + '+ ' + priceTag() + '</p>';
+  }
   /* one style card, used by the category page and the home page */
   function styleCard(s, o) {
     o = o || {};
@@ -450,7 +456,7 @@
     var dots = s.colours.map(function (id) { return '<i style="background:' + D.colour(id).hex + '" title="' + esc(colourText(id)) + '"></i>'; }).join("");
     return '<a class="card" style="--dye:' + c.dye + '" href="product.html?sku=' + s.sku + '"><div class="card__art">' + (o.rank ? '<span class="rank" aria-label="Sample rank ' + o.rank + '">' + o.rank + '</span>' : "") + art(s) + '</div>' +
       '<div class="card__body"><span class="tag tag--dye">Sample or bulk</span><h3>' + s.name + '</h3><p>' + s.desc + '</p>' +
-      '<div class="card__meta"><span>' + fab.name + ', ' + s.gsm + ' GSM</span><span class="dots" aria-label="Colours">' + dots + '</span></div></div></a>';
+      '<div class="card__meta"><span>' + fab.name + ', ' + s.gsm + ' GSM</span><span class="dots" aria-label="Colours">' + dots + '</span></div>' + (o.price ? fromLine(s) : "") + '</div></a>';
   }
 
   /* ---------- price box: one small component used by the order page, the studio, the cart and the gate ----------

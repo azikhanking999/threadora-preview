@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="quality.css">
 <noscript><style>.reveal,.words .w>span{opacity:1!important;transform:none!important}.scrub .sw{color:inherit!important}</style></noscript>
 </head>
 <body data-page="home">
@@ -74,13 +75,13 @@
       <figure class="svc__art reveal" style="--rd:.15s"><div id="pieces"></div><figcaption>From the tech pack to the pattern pieces.</figcaption></figure>
     </div>
     <ol class="svc__steps">
-      <li class="reveal"><span class="n">1</span><h3>Share your idea</h3><p>A sketch, a photo, a reference or an existing tech pack. Tell us the style and the category.</p></li>
-      <li class="reveal svc__core" style="--rd:.08s"><span class="n">2</span><h3>We build the tech pack with you</h3><p>Measurements, construction, fabric, trims, labels and artwork placement, written up and checked with you.</p></li>
-      <li class="reveal" style="--rd:.16s"><span class="n">3</span><h3>Sample, fit and fixes</h3><p>You check fit, fabric and finish. We make the fixes before bulk.</p></li>
-      <li class="reveal" style="--rd:.24s"><span class="n">4</span><h3>Bulk production</h3><p>Partner factories in Lahore and Faisalabad produce from 100 pcs. We check the goods, then ship.</p></li>
+      <li class="reveal"><span class="n">1</span><h3>Share your idea</h3><p>A sketch, a photo, a reference or an existing tech pack. Tell us the style and the category.</p><span class="svc__out"><i>You get</i>A clear brief</span></li>
+      <li class="reveal svc__core" style="--rd:.08s"><span class="n">2</span><h3>We build the tech pack with you</h3><p>Measurements, construction, fabric, trims, labels and artwork placement, written up and checked with you.</p><span class="svc__out"><i>You get</i>Your tech pack</span></li>
+      <li class="reveal" style="--rd:.16s"><span class="n">3</span><h3>Sample, fit and fixes</h3><p>You check fit, fabric and finish. We make the fixes before bulk.</p><span class="svc__out"><i>You get</i>An approved sample</span></li>
+      <li class="reveal" style="--rd:.24s"><span class="n">4</span><h3>Bulk production</h3><p>Partner factories in Lahore and Faisalabad produce from 100 pcs. We check the goods, then ship.</p><span class="svc__out"><i>You get</i>A checked bulk order</span></li>
     </ol>
     <p class="svc__std">Every ready style also has its own tech pack, so you can see the standard. <a href="techpacks.html">Browse the tech packs</a></p>
-    <p class="svc__note">Scope, terms and prices are confirmed in your written quote.</p>
+    <p class="svc__note">Scope, terms and final prices are confirmed in your written quote.</p>
   </div>
 </section>
 
@@ -110,6 +111,27 @@
   </div>
 </section>
 
+<!-- ============ QUALITY: factories, standards, materials, process (scroll-drawn) ============ -->
+<section class="sec qual" id="quality" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="qual__head">
+      <div><span class="tag">Quality</span><h2 id="q-h" class="words" style="margin-top:18px">Made properly, then checked.</h2></div>
+      <div><p class="reveal">Partner factories sew your style. We hold every step to the tech pack, from the fabric roll to the carton.</p><span class="qual__stamp reveal">Preview wording. The checks and standards below are confirmed with each partner factory before launch.</span></div>
+    </div>
+    <div class="qual__pillars">
+      <article class="qpil reveal"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="18" cy="32" rx="8" ry="20"/><ellipse cx="18" cy="32" rx="3" ry="8" class="r"/><path d="M18 12H50C54 12 54 52 50 52H18"/><path d="M30 22H46M30 32H46M30 42H46" opacity=".5"/></svg><h3>Fabric you can name</h3><p>Every style lists its fabric, weight and colour. We check the roll against that list before anything is cut.</p></article>
+      <article class="qpil reveal" style="--rd:.08s"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="38" height="48" rx="5"/><path d="M18 22l4 4 7-8M18 38l4 4 7-8" class="r"/><path d="M36 22H42M36 38H42" opacity=".6"/><path d="M52 18V50M48 22L52 18L56 22M48 46L52 50L56 46" opacity=".6"/></svg><h3>One standard for every style</h3><p>Each ready style has its own tech pack with measurements, construction and print placement. Bulk goods are measured against it.</p></article>
+      <article class="qpil reveal" style="--rd:.16s"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 54V28l14 8V28l14 8V28l14 8V12h6v42Z"/><path d="M8 54H56"/><path d="M42 46V54M48 46V54" class="r"/><path d="M16 46H30" opacity=".5"/></svg><h3>Partner factories, checked by us</h3><p>Factories in Lahore and Faisalabad make the garments. We do the quality checks, then pack and ship.</p></article>
+    </div>
+    <div class="qual__track" id="q-track">
+      <div class="qual__pin">
+        <div class="qual__scene" id="q-scene"></div>
+        <div class="qual__rail-wrap"><div class="qual__bar"><i id="q-bar"></i></div><ol class="qual__rail" id="q-rail" aria-label="Quality steps"></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TOP SELLERS ============ -->
 <section class="sec top" id="top" style="padding-top:0">
   <div class="wrap">
@@ -127,6 +149,7 @@
       <h2 class="words">From spec to shipment.</h2>
       <p>The same path for a ready style or one of your own.</p>
       <ol class="rail" id="rail" aria-label="Steps"></ol>
+      <div class="how__cta"><a class="btn" href="category.html?cat=tees">Start with a ready style</a><a class="btn btn--paper" href="design.html">Design your own</a></div>
     </div>
     <ol class="stack" id="steps" data-stack></ol>
   </div>
@@ -170,6 +193,7 @@
 <script src="flats.js"></script>
 <script src="site.js"></script>
 <script src="motion.js"></script>
+<script src="quality.js"></script>
 <script>
 (function () {
   var D = window.THR, F = window.Flats, A = window.ThrUI.arrow, M = window.Motion;
@@ -228,11 +252,46 @@
       '<div class="mkc__foot"><p>' + esc(c.blurb || c.what) + '</p><span class="mkc__go">' + n + ' ready ' + (n === 1 ? "style" : "styles") + ' ' + A + '</span></div></a>';
   }).join("");
 
-  /* ---------- design service: pattern pieces ---------- */
-  $("pieces").innerHTML = '<svg viewBox="0 0 420 270" fill="none" stroke="#C9CDD6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Cutting pattern pieces: front, sleeve and collar">' +
-    '<g transform="translate(20 22)"><path d="M60 20C76 38 104 38 120 20L158 36L172 92L152 100L150 196L30 196L28 100L8 92L22 36Z" stroke-dasharray="7 6"/><path d="M90 70V168M84 80L90 70L96 80" stroke-width="1.6"/><path d="M28 100h-6M150 100h6" stroke="#E5322D" stroke-width="2.4"/><text x="90" y="218" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">front, cut 1</text></g>' +
-    '<g transform="translate(236 28)"><path d="M10 20L74 0L96 74L64 128L0 104Z" stroke-dasharray="7 6"/><path d="M40 40L56 92M34 50L40 40L46 48" stroke-width="1.6"/><path d="M10 20l-5 -3" stroke="#E5322D" stroke-width="2.4"/><text x="52" y="152" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">sleeve, cut 2</text></g>' +
-    '<g transform="translate(250 190)"><path d="M0 8C30 -6 90 -6 120 8L116 30C90 20 30 20 4 30Z" stroke-dasharray="7 6"/><path d="M60 -3v-4" stroke="#E5322D" stroke-width="2.4"/><text x="60" y="52" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">collar, cut 1</text></g></svg>';
+  /* ---------- design service: three drawings (tech pack, pattern, sample), tabs + one run-through when it scrolls into view ---------- */
+  (function () {
+    var host = $("pieces"), R = "#E5322D", I = "#C9CDD6", M = "#8F97A6", F1 = "#1B1F27", F2 = "#2A2F3B";
+    var TEEP = "M158 56C170 80 230 80 242 56L308 82L374 152L338 192L302 162L302 402L98 402L98 162L62 192L26 152L92 82Z";
+    function tx(x, y, t, a) { return '<text x="' + x + '" y="' + y + '" font-family="IBM Plex Mono" font-size="11.5" fill="' + (a || M) + '" stroke="none">' + t + "</text>"; }
+    function sv(label, inner) { return '<svg viewBox="0 0 420 270" fill="none" stroke="' + I + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="' + label + '">' + inner + "</svg>"; }
+    var sheetRows = [["A", "Chest"], ["B", "Length"], ["C", "Sleeve"], ["", "Fabric"], ["", "Trims"], ["", "Print"]];
+    var rows = sheetRows.map(function (r, i) {
+      var y = 74 + i * 27;
+      return (r[0] ? '<circle cx="270" cy="' + (y - 4) + '" r="8" stroke="' + R + '" stroke-width="1.6"/>' + tx(266.5, y, r[0], R) : '<circle cx="270" cy="' + (y - 4) + '" r="3" fill="' + M + '" stroke="none"/>') + tx(286, y, r[1], I) + '<rect x="338" y="' + (y - 9) + '" width="46" height="8" rx="4" fill="' + M + '" stroke="none" opacity=".45"/>';
+    }).join("");
+    var pTech = sv("Tech pack: a tee with measurement points A, B and C, and a spec sheet",
+      '<g transform="translate(34 30) scale(.5) translate(-26 -56)"><path d="' + TEEP + '" fill="' + F2 + '" stroke-width="4"/><path d="M160 58C172 94 228 94 240 58" stroke-width="3.4"/></g>' +
+      '<g class="dim" stroke="' + R + '" stroke-width="2"><path d="M70 150H172M70 144V156M172 144V156"/><path d="M228 32V205M222 32H234M222 205H234"/><path d="M186 52L218 86M181 58L188 49M212 92L221 83" /></g>' +
+      tx(110, 172, "A", R) + tx(236, 122, "B", R) + tx(206, 62, "C", R) + tx(40, 236, "tech pack, measurement points", M) +
+      '<rect x="252" y="30" width="148" height="206" rx="10" fill="' + F1 + '"/><rect x="266" y="44" width="52" height="8" rx="3" fill="' + I + '" stroke="none"/><rect x="354" y="42" width="32" height="12" rx="6" stroke="' + R + '" stroke-width="1.6"/>' + rows);
+    var pPattern = sv("Cutting pattern pieces: front, sleeve and collar", '<g transform="translate(30 22)"><path d="M60 20C76 38 104 38 120 20L158 36L172 92L152 100L150 196L30 196L28 100L8 92L22 36Z" stroke-dasharray="7 6"/><path d="M90 70V168M84 80L90 70L96 80" stroke-width="1.6"/><path d="M28 100h-6M150 100h6" stroke="#E5322D" stroke-width="2.4"/><text x="90" y="218" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">front, cut 1</text></g>' +
+      '<g transform="translate(246 28)"><path d="M10 20L74 0L96 74L64 128L0 104Z" stroke-dasharray="7 6"/><path d="M40 40L56 92M34 50L40 40L46 48" stroke-width="1.6"/><path d="M10 20l-5 -3" stroke="#E5322D" stroke-width="2.4"/><text x="52" y="152" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">sleeve, cut 2</text></g>' +
+      '<g transform="translate(260 190)"><path d="M0 8C30 -6 90 -6 120 8L116 30C90 20 30 20 4 30Z" stroke-dasharray="7 6"/><path d="M60 -3v-4" stroke="#E5322D" stroke-width="2.4"/><text x="60" y="52" font-family="IBM Plex Mono" font-size="13" fill="#C9CDD6" stroke="none" text-anchor="middle">collar, cut 1</text></g>');
+    var tick = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="10" stroke="' + R + '" stroke-width="1.8"/><path d="M' + (x - 4.5) + " " + y + "l3.4 3.6l6-7.4\" stroke=\"" + R + '\" stroke-width=\"2.2\"/>'; };
+    var pSample = sv("Sample: a garment on a hanger with a swing tag, and a fit, fabric and finish check",
+      '<g transform="translate(120 70) scale(.52) translate(-200 -56)"><path d="' + TEEP + '" fill="' + F2 + '" stroke-width="3.6"/><path d="M160 58C172 94 228 94 240 58" stroke-width="3"/></g>' +
+      '<path d="M120 62V50C120 38 136 35 138 46" stroke-width="2"/><path d="M120 62L74 78C69 80 70 86 75 86H165C170 86 171 80 166 78Z" fill="' + F1 + '"/>' +
+      '<path d="M168 150C182 150 188 140 192 128" opacity=".7"/><g transform="rotate(10 202 138)"><path d="M190 124H214L218 130V160H190Z" fill="' + F1 + '"/><circle cx="203" cy="130" r="2.2" stroke-width="1.5"/><path d="M196 146h14M196 152h9" opacity=".55" stroke-width="1.6"/></g>' +
+      '<rect x="252" y="30" width="148" height="206" rx="10" fill="' + F1 + '"/>' +
+      tick(276, 76) + tx(296, 80, "Fit", I) + tick(276, 116) + tx(296, 120, "Fabric", I) + tick(276, 156) + tx(296, 160, "Finish", I) +
+      '<rect x="268" y="188" width="118" height="30" rx="15" stroke="' + R + '" stroke-width="1.8"/>' + tx(327, 207, "fixes first", R).replace('<text ', '<text text-anchor="middle" '));
+    var TABS = [["Tech pack", pTech, "From your idea to the tech pack."], ["Pattern", pPattern, "From the tech pack to the pattern pieces."], ["Sample", pSample, "From the pattern to a sample you can check."]];
+    host.innerHTML = '<div class="svc__tabs" role="tablist" aria-label="Design service stages">' + TABS.map(function (t, i) { return '<button type="button" role="tab" id="svt' + i + '" aria-controls="svp' + i + '" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + t[0] + "</button>"; }).join("") + "</div>" +
+      TABS.map(function (t, i) { return '<div class="svc__pane' + (i === 0 ? " is-on" : "") + '" role="tabpanel" id="svp' + i + '" aria-labelledby="svt' + i + '"' + (i ? " hidden" : "") + ">" + t[1] + "</div>"; }).join("");
+    var cap = host.parentNode.querySelector("figcaption"), tabs = [].slice.call(host.querySelectorAll("[role=tab]")), panes = [].slice.call(host.querySelectorAll(".svc__pane")), timer = 0, k = 0;
+    function show(i) { k = i; tabs.forEach(function (b, j) { b.setAttribute("aria-selected", j === i); }); panes.forEach(function (p, j) { p.hidden = j !== i; p.classList.toggle("is-on", j === i); }); cap.textContent = TABS[i][2]; }
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+    host.addEventListener("click", function (e) { var b = e.target.closest("[role=tab]"); if (b) { stop(); show(+b.getAttribute("data-i")); } });
+    host.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; stop(); var n = (k + (e.key === "ArrowRight" ? 1 : 2)) % 3; show(n); tabs[n].focus(); });
+    cap.textContent = TABS[0][2];
+    if (!(window.Motion && Motion.reduce) && "IntersectionObserver" in window) {
+      var seen = false, io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; io.disconnect(); timer = setInterval(function () { if (k >= 2) return stop(); show(k + 1); }, 2800); } }, { threshold: .6 }); io.observe(host);
+    }
+  })();
 
   /* ---------- design studio: a small mock of the tool ---------- */
   var tee = F.svg("tee", { fill: "#DDE3EE", label: "T-shirt with artwork" });
@@ -292,10 +351,21 @@
       '<path d="M234 65.5L162 99.5" stroke="' + RED + '" stroke-width="9" opacity=".9"/><path d="M209 131.5L247.8 113.1V136.9L209 155.3Z" fill="#242935" stroke-width="1.6"/><path d="M214.7 137.2L243.5 123.6M214.7 144.2L243.5 130.6" stroke-width="1.4" opacity=".7"/>')
   ];
   var steps = D.process;
+  /* what the buyer does, what Threadora does, and what comes out of each step. Plain wording, no durations or prices. */
+  var HOW = [
+    { you: "Pick a ready style, or send a sketch, a photo, a cutting pattern or a tech pack.", we: "We read it and tell you what is still needed.", out: "Your brief" },
+    { you: "Choose colours, fabric, weight, sizes, print or embroidery.", we: "We write every choice into one tech pack, in one place.", out: "Tech pack" },
+    { you: "Check the quote and ask for changes.", we: "We send the terms in writing.", out: "Written quote" },
+    { you: "Approve the sample, or ask for changes.", we: "A partner factory makes it and we send it to you.", out: "Pre-production sample" },
+    { you: "Place the bulk order, 100 pcs per style and up.", we: "The partner factory produces. We check the goods and ship.", out: "Checked bulk order" }
+  ];
+  var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   $("steps").innerHTML = steps.map(function (p, i) {
-    var n = i + 1, dots = ""; for (var d = 1; d <= steps.length; d++) dots += '<i' + (d <= n ? ' class="on"' : '') + '></i>';
-    return '<li class="stp" style="--i:' + i + '"><div class="stp__head"><span class="stp__n">' + (n < 10 ? "0" + n : n) + '</span><h3>' + esc(p.t) + '</h3></div>' +
-      '<div class="stp__body"><div class="stp__text"><p>' + esc(p.p) + '</p><div class="stp__prog" role="img" aria-label="Step ' + n + ' of ' + steps.length + '">' + dots + '<span>Step ' + n + ' of ' + steps.length + '</span></div></div>' +
+    var n = i + 1, dots = "", h = HOW[i]; for (var d = 1; d <= steps.length; d++) dots += '<i' + (d <= n ? ' class="on"' : '') + '></i>';
+    return '<li class="stp" style="--i:' + i + '"><div class="stp__head"><span class="stp__n">' + (n < 10 ? "0" + n : n) + '</span><h3>' + esc(p.t) + '</h3>' + (h ? '<span class="stp__chip">' + TICK + esc(h.out) + '</span>' : '') + '</div>' +
+      '<div class="stp__body"><div class="stp__text">' + (h ? "" : '<p>' + esc(p.p) + '</p>') +
+      (h ? '<dl class="stp__who"><div><dt>You</dt><dd>' + esc(h.you) + '</dd></div><div><dt class="we">Threadora</dt><dd>' + esc(h.we) + '</dd></div></dl>' : '') +
+      '<div class="stp__prog" role="img" aria-label="Step ' + n + ' of ' + steps.length + '">' + dots + '<span>Step ' + n + ' of ' + steps.length + '</span></div></div>' +
       '<div class="stp__art">' + (ART[i] || "") + '</div></div></li>';
   }).join("");
   $("rail").innerHTML = steps.map(function (p, i) { return '<li><span>' + (i + 1) + '</span>' + esc(p.t) + '</li>'; }).join("");

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate table (preview) | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body data-page="rates">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Rate table</span></nav>
+    <div class="phead" style="grid-template-columns:1fr"><div><h1>Rate table.</h1><p>Internal preview page. It shows every number the price engine uses. All of them are placeholders.</p></div></div>
+    <div class="tmode" role="note"><b>Placeholder prices for preview. Real rates are confirmed before launch.</b> None of these numbers is a quote, a factory price or market data. Only the minimum of 100 pieces per style is confirmed.</div>
+    <section class="panel" style="margin-bottom:26px"><h2>How to replace them</h2>
+      <ol class="flow" style="margin-top:10px"><li>Open <code class="mono">prototype/pricing.js</code>. The table is the object called <code class="mono">RATES</code> at the top. Every number on this page comes from it.</li>
+      <li>Change the numbers. Keep the same shape: one price per tier in each list, one entry for each category and fabric id.</li>
+      <li>Check this page and the tests at <code class="mono">tests/pricing.test.html</code>.</li>
+      <li>When the rates are real, set <code class="mono">placeholder: false</code> in <code class="mono">THR.pricing</code>. The placeholder tags and banners go away.</li></ol>
+      <p class="mist" style="margin-top:10px;font-size:14px">A style can have its own override in <code class="mono">styleOverride</code>. It is empty now.</p></section>
+    <div id="out"></div>
+    <div style="height:80px"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="pricing.js"></script>
+<script src="flats.js"></script>
+<script src="site.js"></script>
+<script src="motion.js"></script>
+<script>
+(function () {
+  var D = window.THR, R = D.pricing.rates, f = D.pricing.fmt, out = document.getElementById("out"), h = "";
+  function table(head, rows, note) {
+    return '<div class="tscroll"><table class="otable"><thead><tr>' + head.map(function (x, i) { return '<th class="' + (i ? "n" : "") + '" scope="col">' + x + '</th>'; }).join("") + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i ? '<td class="n">' + c + '</td>' : '<th scope="row" style="font:500 14.5px var(--sans);color:var(--ink);text-transform:none;letter-spacing:0">' + c + '</th>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' + (note ? '<p class="mist" style="font-size:14px;margin:0">' + note + '</p>' : "");
+  }
+  function sec(t, body) { h += '<section class="rsec"><h2>' + t + '</h2>' + body + '</section>'; }
+  var tl = R.tiers.map(function (t) { return t.label + " pcs"; });
+  sec("Make price per piece, by category and quantity", table(["Category"].concat(tl), D.categories.map(function (c) { return [c.name].concat(R.make[c.id].map(f)); }), "Cut, sew and trims. Samples use the first tier times the sample markup."));
+  var fabRows = Object.keys(D.fabrics).map(function (id) { var fb = D.fabrics[id]; return [fb.name + ' <span class="mono mist">' + id + '</span>', fb.gsm.join(", "), f(R.fabric[id])]; });
+  sec("Fabric, per tee-sized piece at the lowest GSM", table(["Fabric", "GSM options", "Price"], fabRows, "Each 20 GSM above the lowest adds " + f(R.gsmStep.add) + " for a tee-sized piece. Multiplied by how much cloth the category uses:"));
+  sec("Cloth use by category (times a tee)", table(["Category", "Cloth use", "Grams per piece (shipping)"], D.categories.map(function (c) { return [c.name, R.fabricUse[c.id] + " x", R.gramsPerPiece[c.id] + " g"]; })));
+  sec("Sample rule", table(["Item", "Value"], [["Sample size", "1 to " + D.rules.sampleMax + " pieces"], ["Markup on make and fabric", R.sample.markup + " x"], ["Handling fee per sample order", f(R.sample.handlingFee)]]));
+  sec("Decoration", table(["Method and item", "Small", "Medium", "Large"], [
+    ["Screen print, per ink colour, per piece", f(R.screen.perInk.small), f(R.screen.perInk.medium), f(R.screen.perInk.large)],
+    ["Embroidery, per place, per piece", f(R.embroidery.run.small), f(R.embroidery.run.medium), f(R.embroidery.run.large)],
+    ["DTF transfer, per place, per piece", f(R.dtf.run.small), f(R.dtf.run.medium), f(R.dtf.run.large)],
+    ["Sublimation, per place, per piece", f(R.sublimation.run.small), f(R.sublimation.run.medium), f(R.sublimation.run.large)],
+    ["Blanks", f(0), f(0), f(0)]], "Size bands from the box around the artwork: small up to " + R.bands.smallMaxCm2 + " cm2, medium up to " + R.bands.mediumMaxCm2 + " cm2, large above.") +
+    table(["One-off set-up", "Fee"], [["Screen, per ink colour per place", f(R.screen.screenFee)], ["Embroidery digitising, per place and design", f(R.embroidery.digitising)], ["DTF and sublimation", f(0)]], "A picture counts as " + R.screen.pictureInks + " ink colours in screen print. Identical copied designs share one set of set-up fees.") +
+    table(["Quantity tier"].concat(tl), [["Run cost multiplier"].concat(R.decoTierMult.map(function (m) { return m + " x"; }))]));
+  sec("Colours", table(["Item", "Bulk", "Sample"], [["Handling for each colour after the first, one-off", f(R.extraColour.bulk), f(R.extraColour.sample)], ["Lab dip for each of the buyer's own Pantone colours, one-off", f(R.labDip), f(R.labDip)]], "No minimum per colour is added. The minimum of " + D.rules.moq + " pieces counts for the whole style."));
+  sec("Label and packing, per piece", table(["Option", "Per piece"], D.labels.map(function (l) { return ["Label: " + l.name, f(R.label[l.id])]; }).concat(D.packs.map(function (p) { return ["Packing: " + p.name, f(R.pack[p.id])]; }))));
+  sec("Shipping and duties estimate, by region", table(["Region", "Per kg", "Minimum", "Sample minimum", "Duties and taxes"], Object.keys(R.regions).map(function (k) { var r = R.regions[k]; return [k, f(r.perKg), f(r.min), f(r.sampleMin), r.dutyPct + "% of goods"]; }), "Weight includes a " + R.packagingFactor + " packaging factor. The percentage is a placeholder, not a tariff rate. Shown apart from the goods price and labelled \"" + D.pricing.estimateText + "\". " + R.otherRegionText));
+  sec("Lead time", '<p>' + R.leadTime + '</p>');
+  out.innerHTML = h;
+})();
+</script>
+</body>
+</html>

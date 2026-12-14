@@ -354,14 +354,14 @@
     var desc = views().map(function (w) { var l = list(w.id); return w.name + ": " + (l.length ? l.map(function (x) { return Art.layerName(x, IMG); }).join(", ") : "no layers"); }).join(". ");
     $("#board-desc").textContent = "Layers on the garment, " + colourName(cur()) + ". " + desc + ".";
   }
-  var STEPS = ["Design", "Sizes", "Preview", "Quote"], NEXT = ["Next: sizes", "Next: preview", "Next: quote", "Add to quote"];
+  var STEPS = ["Design", "Sizes", "Preview", "Quote"], NEXT = ["Next: sizes", "Next: preview", "Next: price and cart", "Review tech pack and add"];
   function chrome() {
     if (!cfg) return;
     $("#undo").disabled = at <= 0; $("#redo").disabled = at >= hist.length - 1;
     $("#stepper").innerHTML = STEPS.map(function (n, i) { return '<li><button type="button" data-step="' + (i + 1) + '"' + (st.step === i + 1 ? ' aria-current="step"' : "") + (st.step > i + 1 ? ' class="done"' : "") + '><b>' + (i + 1) + '</b><span>' + n + '</span></button></li>'; }).join("");
     $("#sx-name").textContent = cfg.state.name;
     var go = $("#next"), ord = st.from === "order" && st.step === 1;
-    go.innerHTML = '<span class="sx-long">' + (ord ? "Save and continue" : NEXT[st.step - 1]) + '</span><span class="sx-short">' + (ord ? "Continue" : st.step === 4 ? "Add" : "Next") + '</span>';
+    go.innerHTML = '<span class="sx-long">' + (ord ? "Save and continue" : NEXT[st.step - 1]) + '</span><span class="sx-short">' + (ord ? "Continue" : st.step === 4 ? "Review" : "Next") + '</span>';
     $("#tp").href = cfg.techUrl();
     var cn = U.colourInfo(cur() === "_" ? "" : cur()), n = cfg.state.colours.length;
     $("#colsw").style.setProperty("--c", cn.hex); $("#colsw").classList.toggle("cs--none", !!cn.noHex);
@@ -385,11 +385,22 @@
     var b = st.back; if (/^[a-z\-]+\.html(\?[A-Za-z0-9_=&%.\-]*)?$/i.test(b)) return b;
     return cfg.state.custom ? "custom.html?cat=" + cfg.state.cat : "product.html?sku=" + encodeURIComponent(cfg.state.sku);
   }
+  /* the order goes through the tech pack gate (config.js addToQuote): the dialog opens, and afterAdd runs when the buyer approves */
   function addToQuote() {
     save(); var v = cfg.validate(); if (v.errors.length) { toast(v.errors[0]); return; }
-    if (!cfg.addToQuote()) { toast(cfg.validate().errors[0] || "We could not add this to your quote."); return; }
-    st.added = true; toast("Added to your quote."); if (st.step === 4) drawPanel();
+    if (!cfg.addToQuote()) toast(cfg.validate().errors[0] || "We could not add this to your cart.");
   }
+  function afterAdd() { st.added = true; toast("Added to your cart."); if (st.step === 4) drawPanel(); }
+  /* PRICE display only: placeholder prices from pricing.js, live on the Sizes, Preview and Quote steps */
+  function priceBoxHtml(compact) {
+    var P = D.pricing; if (!P || !P.enabled || !U.priceBox) return "";
+    var s = cfg.state, line = Object.assign({}, s, { design: s.deco !== "none" ? { cw: st.cw, imgs: IMG } : null, destination: P.destination() });
+    return U.priceBox(P.price(line), compact ? { compact: true, ship: false } : { id: "dest-studio" });
+  }
+  function drawPrice() {
+    var a = $("#m-price"), b = $("#pv-price"); if (a) a.innerHTML = priceBoxHtml(false); if (b) b.innerHTML = priceBoxHtml(true);
+  }
+  window.addEventListener("thr:dest", function () { drawPrice(); var d = $("#dest-studio"); if (d) d.focus(); });
   $("#next").addEventListener("click", function () {
     save();
     if (st.from === "order" && st.step === 1) { location.href = backUrl(); return; }
@@ -691,8 +702,8 @@
 
   /* ---------- steps 2 to 4 ---------- */
   function sizesPanel(p) {
-    p.innerHTML = '<h2>Sizes</h2><p class="help">Quantities for each colour. Bulk starts at ' + D.rules.moq + ' pieces in total. The same choices as the order page.</p><div class="sx-sec" id="m-mode"></div><div class="sx-sec" id="m-siz"></div><div class="sx-sec" id="m-fab"></div>';
-    cfg.mount("mode", $("#m-mode")); cfg.mount("sizes", $("#m-siz")); cfg.mount("fabric", $("#m-fab"));
+    p.innerHTML = '<h2>Sizes</h2><p class="help">Quantities for each colour. Bulk starts at ' + D.rules.moq + ' pieces in total. The same choices as the order page.</p><div class="sx-sec" id="m-mode"></div><div class="sx-sec" id="m-siz"></div><div class="sx-sec" id="m-price" aria-live="polite"></div><div class="sx-sec" id="m-fab"></div>';
+    cfg.mount("mode", $("#m-mode")); cfg.mount("sizes", $("#m-siz")); cfg.mount("fabric", $("#m-fab")); drawPrice();
   }
   function previewCw() { var cs = cfg.state.colours.length ? cfg.state.colours : ["_"]; if (cs.indexOf(st.pc) < 0) st.pc = cs.indexOf(cur()) > -1 ? cur() : cs[0]; return st.pc; }
   function previewPanel(p) {
@@ -705,6 +716,7 @@
     else h += '<div class="previews">' + vs.map(function (v) { var n = list(v.id, pc).length; return '<div class="pv">' + Art.viewSvg(kind(), dsku(), v.id, hexOf(pc), list(v.id, pc), IMG) + "<span>" + esc(v.name) + " (" + n + ")</span></div>"; }).join("") + "</div>";
     var over = views().filter(function (v) { return overflows(v.id, pc); }).map(function (v) { return v.name; });
     if (over.length) h += '<div class="note note--bad" role="alert">Artwork goes outside the print area on: ' + esc(over.join(", ")) + ". Go back to Design to fit it.</div>";
+    h += '<div id="pv-price" aria-live="polite">' + priceBoxHtml(true) + '</div>';
     if (allArt()) h += '<fieldset class="appr"><legend>Check before you continue</legend>' + [["spelling", "Spelling is right"], ["colours", "Colours are right"], ["placement", "Placement and size are right"]].map(function (x) { return '<label class="chk"><input type="checkbox" data-ok="' + x[0] + '"' + (st.ok[x[0]] ? " checked" : "") + '><span>' + x[1] + "</span></label>"; }).join("") + "</fieldset>";
     h += '<div class="row"><button class="btn btn--sm btn--paper" type="button" id="dl-png">Download preview</button><a class="btn btn--sm btn--ghost" href="' + cfg.techUrl() + '" target="_blank" rel="noopener">Preview tech pack</a></div><p class="mist" id="dl-msg" role="status" style="font-size:13.5px"></p>';
     p.innerHTML = h;
@@ -712,7 +724,7 @@
   function quotePanel(p) {
     syncPlacements(); save();
     var s = cfg.state, v = cfg.validate(), cs = s.colours;
-    var h = '<h2>Quote</h2><p class="help">Everything you chose. We confirm the price in writing after we review it. Payment is arranged then.</p>';
+    var h = '<h2>Price and cart</h2><p class="help">Everything you chose, with the price. Prices here are placeholders for preview. Before it goes in your cart you review the tech pack built from these choices.</p>';
     h += '<ul class="cwq" aria-label="Decoration for each colour">' + cs.map(function (id) {
       var i = U.colourInfo(id), w = cwState(id), t;
       if (s.deco === "none" || w.s === "blank") t = s.deco === "none" ? "Blanks (no decoration)" : "Blanks (no artwork)";
@@ -721,7 +733,7 @@
       return '<li><span class="cs' + (i.noHex ? " cs--none" : "") + '" style="--c:' + i.hex + '"></span><span><b>' + esc(i.name) + "</b>" + (i.pms && i.pms !== i.name ? ' <small class="mono">' + esc(i.pms) + "</small>" : "") + "<em>" + t + "</em></span></li>";
     }).join("") + "</ul>";
     if (v.errors.length) h += '<div class="note note--bad" role="alert">' + v.errors.map(esc).join("<br>") + "</div>";
-    h += '<div id="m-sum"></div><div class="row"><button class="btn btn--sm" type="button" id="add-q">' + (st.added ? "Add again" : "Add to quote") + '</button>' + (st.added ? '<a class="btn btn--sm btn--paper" href="quote.html">Open your quote</a>' : "") + '<a class="btn btn--sm btn--ghost" href="' + cfg.techUrl() + '" target="_blank" rel="noopener">Preview tech pack</a></div>';
+    h += '<div id="m-sum"></div><div class="row"><button class="btn btn--sm" type="button" id="add-q">' + (st.added ? "Add again" : "Review tech pack and add to cart") + '</button>' + (st.added ? '<a class="btn btn--sm btn--paper" href="quote.html">Open your cart</a>' : "") + '<a class="btn btn--sm btn--ghost" href="' + cfg.techUrl() + '" target="_blank" rel="noopener">Preview tech pack</a></div>';
     p.innerHTML = h; $("#m-sum").appendChild(sumEl); cfg.update();
   }
 
@@ -899,13 +911,13 @@
   function onCfg(s, what, extra) {
     if (what === "colour") { syncCw(); st.offerOff = false; refreshCw(); }
     if (what === "deco" && s.deco === "none" && allArt()) toast("Decoration is off. Your artwork is kept and comes back when you turn decoration on.");
-    commit(); drawViews(); renderStage(); drawOffer();
+    commit(); drawViews(); renderStage(); drawOffer(); drawPrice();
     if (what === "deco") { refreshDx(true); if (st.step === 1 && ["text", "upload", "art"].indexOf(st.tool) > -1) drawPanel(); }
   }
   function open(sku) {
     ctx = U.resolve(sku) || U.resolve("THR-H01"); sku = ctx.custom ? "THR-CUSTOM-" + ctx.cat.id.toUpperCase() : ctx.style.sku;
     sumEl = document.createElement("div"); sumEl.className = "sx-sum";
-    cfg = C.create({ cat: ctx.cat, style: ctx.style, custom: ctx.custom, summary: sumEl, onChange: onCfg });
+    cfg = C.create({ cat: ctx.cat, style: ctx.style, custom: ctx.custom, summary: sumEl, onChange: onCfg, afterAdd: afterAdd });
     st.sku = cfg.state.sku;
     var rec = Draft.get(st.sku), d = rec && rec.design, cs = cfg.state.colours.length ? cfg.state.colours : ["_"];
     IMG = d && d.imgs ? d.imgs : {}; st.cw = {};
