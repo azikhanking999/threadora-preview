@@ -9,28 +9,41 @@
 .on-ink { color: #F3EADB; }
 .on-ink .sec__head p, .on-ink .mist { color: #BBA78F; }
 
-/* ---------- hero ---------- */
-.hero { padding: clamp(24px, 3vw, 44px) 0 clamp(40px, 5vw, 68px); position: relative; }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
-.hero h1 { font-size: clamp(44px, 5.6vw, 84px); font-weight: 700; margin-top: 18px; line-height: .98; letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
+/* ---------- hero: dark billboard (pitch and garments in one espresso panel, what we are and do under it) ---------- */
+.hero { padding: 10px 0 clamp(36px, 4.5vw, 60px); position: relative; }
+/* --gx/--gy/--gw/--gh place the warm glow behind the photos; it moves with them when the layout stacks */
+.hero__panel { --gx: 79%; --gy: 50%; --gw: 56%; --gh: 68%; position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(22px, 2.4vw, 34px); padding: clamp(22px, 2.3vw, 34px) clamp(20px, 3.4vw, 48px) clamp(12px, 1.1vw, 14px); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 50px 90px -60px rgba(43, 27, 17, .85);
+  background: radial-gradient(var(--gw) var(--gh) at var(--gx) var(--gy), rgba(169, 104, 58, .44), rgba(169, 104, 58, 0) 72%), repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px), #2B1B11; }
+.hero h1 { font-size: clamp(44px, 7.2vw, 104px); font-weight: 700; margin-top: 12px; line-height: .98; letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
 .hero h1 .mark { background: none; color: var(--accent-hi); padding: 0; margin: 0; }
-.hero__lead { margin-top: 20px; max-width: 54ch; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: clamp(28px, 5vw, 76px); margin-top: clamp(18px, 1.9vw, 26px); }
+.hero__copy { display: flex; flex-direction: column; min-width: 0; }
+.hero__lead { max-width: 50ch; font-size: clamp(17px, 1.45vw, 21px); color: var(--ink-2); }
 .hero__lead b { color: var(--ink); font-weight: 600; }
-.hero__what { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; max-width: 640px; }
-.hero__what > div { padding: 14px 0 0; border-top: 1px solid var(--line-2); }
-.hero__what dt { font: 500 12.5px/1.6 var(--mono); color: var(--accent-text); margin-bottom: 4px; }
-.hero__what dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.hero__cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.hero__cta { margin: 26px 0 clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.hero__panel .btn { --bg: #E0B27A; --fg: #2B1B11; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 26px -16px rgba(0, 0, 0, .9); }
+.hero__panel .btn:hover { --bg: #EDC896; }
+.hero__panel .btn--ghost { --bg: transparent; --fg: var(--ink); border-color: var(--line-2); box-shadow: none; }
+.hero__panel .btn--ghost:hover { --bg: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .4); box-shadow: none; }
 .textlink { display: inline-flex; align-items: center; gap: 8px; font: 500 16px var(--sans); text-decoration: none; padding: 12px 6px; border-bottom: 1px solid transparent; }
 .textlink:hover { color: var(--accent-text); }
 .textlink svg { width: 18px; transition: transform .4s var(--out); }
 .textlink:hover svg { transform: translateX(4px); }
-.facts-strip { margin-top: clamp(22px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.facts-strip { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
 .facts-strip > div { padding: 14px 14px 0 0; }
 .facts-strip > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .facts-strip b { display: block; font: 600 clamp(26px, 2.5vw, 36px)/1 var(--display); letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
 .facts-strip b small { font: 500 .42em/1 var(--sans); letter-spacing: 0; color: var(--mist); }
 .facts-strip span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--mist); line-height: 1.4; }
+.hero__what { margin: clamp(22px, 2.6vw, 34px) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(28px, 4vw, 60px); }
+.hero__what > div { padding: 14px 0 0; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
+.hero__what dt { font: 500 12.5px/1.6 var(--mono); color: var(--accent-text); }
+.hero__what dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 58ch; }
+/* short laptop screens: a smaller headline and stage, so the buttons and the garments stay on the first screen */
+@media (min-width: 1081px) and (max-height: 820px) {
+  .hero h1 { font-size: clamp(44px, 5.5vw, 80px); }
+  .hero__grid { margin-top: 16px; }
+}
 
 .stage { position: relative; display: grid; gap: 12px; }
 .stage__bg { position: relative; aspect-ratio: 1 / .8; background: var(--dye, var(--paper-2)); border-radius: 24px; border: 1px solid var(--line); overflow: hidden; transition: background .8s var(--out); }
@@ -272,6 +285,7 @@ a.mkc--cta:hover { border-color: var(--ink); }
 }
 @media (max-width: 1080px) {
   .hero__grid, .svc__top, .stu__panel, .how__grid, .faq__grid { grid-template-columns: 1fr; }
+  .hero__panel { --gx: 30%; --gy: 72%; --gw: 46%; --gh: 26%; }
   .how__side { position: static; }
   .rail { display: none; }
   .mkc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -290,7 +304,8 @@ a.mkc--cta:hover { border-color: var(--ink); }
   .facts-strip { grid-template-columns: repeat(2, 1fr); }
   .facts-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts-strip > div:nth-child(n+3) { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); }
-  .hero__what { grid-template-columns: 1fr; }
+  .hero__what, .hero__what > div { grid-template-columns: 1fr; }
+  .hero__panel { --gx: 50%; --gy: 71%; --gw: 80%; --gh: 15%; }
   .hero h1 { font-size: clamp(40px, 11.5vw, 62px); }
   .tabs { width: 100%; }
   .stack { gap: 16px; }

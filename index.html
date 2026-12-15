@@ -20,45 +20,56 @@
 <div id="site-header"></div>
 <main id="main">
 
-<!-- ============ HERO: what we are, what we do ============ -->
+<!-- ============ HERO: dark billboard. Pitch and garments in one panel, what we are and do under it ============ -->
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <div class="hero__grid">
-      <div>
+    <div class="hero__panel">
+      <div class="hero__top">
         <span class="eyebrow reveal">Apparel design and manufacturing, from Pakistan</span>
         <h1 id="h1" class="words">Bring a new style <span class="mark">to the world.</span></h1>
         <svg class="hero__stitch" viewBox="0 0 470 14" aria-hidden="true" focusable="false"><path class="run" d="M2 7H466"/><g class="needle" style="--sx:430px"><path d="M4 7H30"/><ellipse cx="9" cy="7" rx="2.6" ry="1.4"/></g></svg>
-        <p class="hero__lead reveal" style="--rd:.25s"><b id="position"></b> From a first label to a global name, we help you launch new styles the way top fashion brands do.</p>
-        <div class="hero__cta reveal" style="--rd:.3s">
-          <a class="btn" href="design.html">Design a new style</a>
-          <a class="btn btn--paper" href="#make">Browse ready styles</a>
-          <a class="textlink" href="quote.html">Start a quote <span id="ar1"></span></a>
-        </div>
-        <dl class="hero__what reveal" style="--rd:.4s">
-          <div><dt>What we are</dt><dd>A merchant exporter. Partner factories in Lahore, Faisalabad and Multan make the garments. We make them for brands in the USA, UK, EU and the Middle East.</dd></div>
-          <div><dt>What we do</dt><dd>We build and look after the tech pack with you, make the pattern and sample, produce at the partner factories, check the goods and ship.</dd></div>
-        </dl>
-        <div class="facts-strip reveal" style="--rd:.5s" aria-label="Facts">
-          <div><b>100<small> pcs</small></b><span>minimum for a bulk order</span></div>
-          <div><b id="f-styles">&nbsp;</b><span id="f-lines">&nbsp;</span></div>
-          <div><b>3<small> cities</small></b><span>Lahore, Faisalabad and Multan</span></div>
-          <div><b>4<small> markets</small></b><span>USA, UK, EU and the Middle East</span></div>
-        </div>
       </div>
-      <div class="pstage reveal" id="pstage" style="--rd:.2s" role="group" aria-roledescription="carousel" aria-label="Ready styles in random order, front and back. Arrow keys change the style.">
-        <div class="pstage__bg">
-          <span class="pstage__tag"><i></i>Style preview, front and back</span>
-          <button type="button" class="pstage__nav pstage__nav--prev" id="ps-prev" aria-label="Previous style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
-          <button type="button" class="pstage__nav pstage__nav--next" id="ps-next" aria-label="Next style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
-          <div class="pstage__pair">
-            <figure class="pstage__slot"><img id="ps-f0" alt="" width="720" height="900" decoding="async" fetchpriority="high" style="opacity:0"><img id="ps-f1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Front</span></figure>
-            <figure class="pstage__slot"><img id="ps-b0" alt="" width="720" height="900" decoding="async" style="opacity:0"><img id="ps-b1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Back</span></figure>
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__lead reveal" style="--rd:.25s"><b id="position"></b> From a first label to a global name, we help you launch new styles the way top fashion brands do.</p>
+          <div class="hero__cta reveal" style="--rd:.3s">
+            <a class="btn" href="design.html">Design a new style</a>
+            <a class="btn btn--ghost" href="#make">Browse ready styles</a>
+            <a class="textlink" href="quote.html">Start a quote <span id="ar1"></span></a>
+          </div>
+          <div class="facts-strip reveal" style="--rd:.4s" aria-label="Facts">
+            <div><b>100<small> pcs</small></b><span>minimum for a bulk order</span></div>
+            <div><b id="f-styles">&nbsp;</b><span id="f-lines">&nbsp;</span></div>
+            <div><b>3<small> cities</small></b><span>Lahore, Faisalabad and Multan</span></div>
+            <div><b>4<small> markets</small></b><span>USA, UK, EU and the Middle East</span></div>
           </div>
         </div>
-        <div class="pstage__cap"><div><small id="ps-count">Ready styles</small><b id="ps-name">Ready styles</b><p id="ps-sub" aria-live="polite">&nbsp;</p></div><a class="btn btn--sm btn--paper" id="ps-go" href="collection.html?g=jackets">See all styles</a></div>
+        <div class="pstage reveal" id="pstage" style="--rd:.2s" role="group" aria-roledescription="carousel" aria-label="Ready styles in random order, front and back. Arrow keys change the style.">
+          <div class="pstage__bg">
+            <span class="pstage__tag"><i></i>Style preview</span>
+            <div class="pstage__pair">
+              <figure class="pstage__slot"><img id="ps-f0" alt="" width="720" height="900" decoding="async" fetchpriority="high" style="opacity:0"><img id="ps-f1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Front</span></figure>
+              <figure class="pstage__slot"><img id="ps-b0" alt="" width="720" height="900" decoding="async" style="opacity:0"><img id="ps-b1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Back</span></figure>
+            </div>
+          </div>
+          <div class="pstage__cap">
+            <div><small id="ps-count">Ready styles</small><b id="ps-name">Ready styles</b><p id="ps-sub" aria-live="polite">&nbsp;</p></div>
+            <div class="pstage__ctl">
+              <button type="button" class="pstage__nav" id="ps-prev" aria-label="Previous style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+              <button type="button" class="pstage__nav" id="ps-next" aria-label="Next style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__rail">
         <div class="pstage__strip" id="ps-strip" role="group" aria-label="Choose a style to preview"></div>
+        <a class="btn btn--sm btn--ghost" id="ps-go" href="category.html?cat=jackets">See all styles</a>
       </div>
     </div>
+    <dl class="hero__what reveal" style="--rd:.2s">
+      <div><dt>What we are</dt><dd>A merchant exporter. Partner factories in Lahore, Faisalabad and Multan make the garments. We make them for brands in the USA, UK, EU and the Middle East.</dd></div>
+      <div><dt>What we do</dt><dd>We build and look after the tech pack with you, make the pattern and sample, produce at the partner factories, check the goods and ship.</dd></div>
+    </dl>
   </div>
 </section>
 

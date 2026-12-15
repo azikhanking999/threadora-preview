@@ -44,7 +44,7 @@
   --hard: var(--soft);
 }
 /* espresso scope: surfaces that stay dark on the beige page re-define the tokens, so every rule inside them keeps working */
-.testbar, .ftr, .menu, .brands, .rib, .svc__art, .stp__art, .lvl__ico, .net__fig, .mkc--dk, .mkc--accent {
+.testbar, .ftr, .menu, .brands, .rib, .svc__art, .stp__art, .lvl__ico, .net__fig, .mkc--dk, .mkc--accent, .hero__panel {
   --paper: #2B1B11; --paper-2: #3A281B; --card: #3A281B; --card-2: #47301F;
   --ink: #F3EADB; --ink-2: #D9CBB5; --mist: #BBA78F; --on-ink: #2B1B11; --draw: #F3EADB;
   --line: rgba(255, 255, 255, .1); --line-2: rgba(255, 255, 255, .22);

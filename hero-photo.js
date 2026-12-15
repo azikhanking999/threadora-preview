@@ -96,11 +96,14 @@
   if (prevB) prevB.addEventListener("click", function () { halt(); show(cur - 1); });
   if (nextB) nextB.addEventListener("click", function () { halt(); show(cur + 1); });
   strip.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; halt(); show(+b.getAttribute("data-i")); });
-  root.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var d = e.key === "ArrowRight" ? 1 : -1; halt(); show(cur + d); var b = btns[cur]; if (b) b.focus(); } });
-  root.addEventListener("pointerenter", function () { paused = true; strip.classList.remove("is-auto"); });
-  root.addEventListener("pointerleave", function () { paused = false; if (!stopped) tickStart(); });
-  root.addEventListener("focusin", function () { paused = true; });
-  root.addEventListener("focusout", function () { paused = false; if (!stopped) tickStart(); });
+  // the thumbnail strip sits outside the stage (along the bottom of the hero panel), so it gets the same handling
+  (root.contains(strip) ? [root] : [root, strip]).forEach(function (zone) {
+    zone.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var d = e.key === "ArrowRight" ? 1 : -1; halt(); show(cur + d); var b = btns[cur]; if (b) b.focus(); } });
+    zone.addEventListener("pointerenter", function () { paused = true; strip.classList.remove("is-auto"); });
+    zone.addEventListener("pointerleave", function () { paused = false; if (!stopped) tickStart(); });
+    zone.addEventListener("focusin", function () { paused = true; });
+    zone.addEventListener("focusout", function () { paused = false; if (!stopped) tickStart(); });
+  });
 
   // first picture is already in the page markup; start the picture in slot 0, then the loop
   show(0, true);
