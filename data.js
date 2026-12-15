@@ -319,12 +319,12 @@ window.THR = (function () {
     { t: "Set the spec", p: "Colours, fabric, weight, sizes, print or embroidery. One place for every choice." },
     { t: "Get your written quote", p: "You see a placeholder price as you build the order. The final price follows your quantity and spec, and is confirmed in writing." },
     { t: "Approve a sample", p: "Check fit, fabric and decoration on a real piece before you commit." },
-    { t: "Bulk, checked and shipped", p: "Production runs at our partner factories in Lahore and Faisalabad. We check the goods, then ship." }
+    { t: "Bulk, checked and shipped", p: "Production runs at our partner factories in Lahore, Faisalabad and Multan. We check the goods, then ship." }
   ];
 
   var faq = [
     { q: "What is the minimum order?", a: "Bulk orders start at 100 pcs. Samples come first, in small quantities, so you can check fit and fabric before you commit." },
-    { q: "Do you own the factories?", a: "No. Threadora is a network. We work with partner factories in Lahore and Faisalabad, manage the sampling and checks, and ship the order." },
+    { q: "Do you own the factories?", a: "No. Threadora is a network. We work with partner factories in Lahore, Faisalabad and Multan, manage the sampling and checks, and ship the order." },
     { q: "What does it cost?", a: "Prices follow your quantity, colours, fabric, weight, sizes and decoration. The order page shows a price as you build it (placeholder rates in this preview). The final price for your exact spec is confirmed in a written quote." },
     { q: "Can I add my own print or embroidery?", a: "Yes. Screen print, embroidery, DTF transfer and sublimation are available, depending on the fabric. Use the studio to place your design, or upload artwork on the style page." },
     { q: "Can you make a style I designed myself?", a: "Yes. Upload a concept, a cutting pattern or a tech pack on the own-style listing for each category. We review it before we quote. Or have our design service develop it from your brief." },

@@ -403,7 +403,7 @@
     var cols = D.categories.map(function (c) { return c.dye; });
     var big = "threadora".split("").map(function (ch, i) { return '<span style="--c:' + cols[i % cols.length] + '">' + ch + '</span>'; }).join("");
     return '<footer class="ftr on-ink"><div class="wrap"><div class="ftr__big" aria-hidden="true">' + big + '</div><div class="ftr__grid">' +
-      '<div><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><p style="margin-top:14px;max-width:36ch">Pakistan\'s apparel manufacturing network. Made with partner factories in Lahore and Faisalabad, checked by us before it ships.</p></div>' +
+      '<div><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><p style="margin-top:14px;max-width:36ch">Pakistan\'s apparel manufacturing network. Made with partner factories in Lahore, Faisalabad and Multan, checked by us before it ships.</p></div>' +
       '<div><h4>Products</h4><ul>' + links + '</ul></div>' +
       '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="techpacks.html">Tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
       '<div><h4>Good to know</h4><ul><li>Minimum order: ' + D.rules.moq + ' pcs</li><li>Samples before bulk</li><li>Prices shown as you order, confirmed in your written quote</li></ul></div>' +

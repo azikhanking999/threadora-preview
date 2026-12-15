@@ -167,7 +167,7 @@
       ["Size range", SZ.list.join(", ")], ["Sample size", SZ.list.length === 1 ? SZ.list[0] : SZ.list[SZ.base] + " (graded up and down from here)"]];
     if (!std) rows = rows.concat([["Order type", sel.mode === "sample" ? "Sample" : "Bulk"], ["Total quantity", M.total ? M.total + " pcs" : "Not entered yet"],
       ["Decoration", esc(decoLine())], ["Label and packing", esc(labelLine())], ["Quote type", M.type === "review" ? "Needs review by Threadora" : "Standard spec"]]);
-    rows = rows.concat([["Made at", "Partner factories in Lahore and Faisalabad"], ["Country of origin", "Pakistan, where the " + THING + " is cut and sewn. Confirmed per order."],
+    rows = rows.concat([["Made at", "Partner factories in Lahore, Faisalabad and Multan"], ["Country of origin", "Pakistan, where the " + THING + " is cut and sewn. Confirmed per order."],
       ["Pattern", "Threadora block, set at the sample. Any pattern file travels as a separate DXF."], ["Sample stages", "Proto, fit, size set, pre-production (PP), top of production (TOP)"],
       ["Order", (std ? "Sample first. " : "") + "Bulk from " + D.rules.moq + " pcs. Whether the minimum counts per style or per colour is confirmed in your quote."]]);
     var info = kv(rows);

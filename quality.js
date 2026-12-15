@@ -100,7 +100,7 @@
   var STEPS = [
     { t: "Fabric comes first", p: "The fabric, weight and colour are written in your tech pack. The roll is checked against that list before anything is cut.", c: ["Fabric and weight", "Shade and colour", "Shrinkage target"], art: s1 },
     { t: "Cut to the pattern", p: "The cutting pattern follows the measurements in the tech pack. Pieces are cut with the grain and marked so they sew up the same way every time.", c: ["Pattern matches the tech pack", "Grain direction", "Size and notch marks"], art: s2 },
-    { t: "Sewn at the partner factory", p: "Partner factories in Lahore and Faisalabad sew each style to the approved sample. Stitch type and seam details are set in the tech pack.", c: ["Stitch and seam spec", "Trims and labels", "Approved sample as the reference"], art: s3 },
+    { t: "Sewn at the partner factory", p: "Partner factories in Lahore, Faisalabad and Multan sew each style to the approved sample. Stitch type and seam details are set in the tech pack.", c: ["Stitch and seam spec", "Trims and labels", "Approved sample as the reference"], art: s3 },
     { t: "Measured and inspected", p: "Finished garments are measured against the tech pack and inspected before they are packed. We look at the results before the goods leave.", c: ["Size measurements", "Look and finish", "Print or embroidery position"], art: s4 },
     { t: "Packed and shipped", p: "Garments are folded, bagged and packed the way you chose. Then they ship to the USA, the UK, the EU or the Middle East.", c: ["Labels and packing as chosen", "Carton marks", "Shipped to your destination"], art: s5 }
   ];
