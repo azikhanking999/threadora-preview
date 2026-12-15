@@ -84,7 +84,7 @@
   function render() {
     var lines = Q.open();
     if (!lines.length) {
-      view.innerHTML = '<div class="empty"><h2 style="font-size:30px">Your quote is empty.</h2><p class="mist">Pick a style and add it, or start your own.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="category.html?cat=tees">Browse styles</a><a class="btn btn--ghost" href="design.html">Start your own style</a></div></div><div style="height:80px"></div>';
+      view.innerHTML = '<div class="empty"><h2 style="font-size:30px">Your cart is empty.</h2><p class="mist">Pick a style and add it, or start your own.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="category.html?cat=tees">Browse styles</a><a class="btn btn--ghost" href="design.html">Start your own style</a></div></div><div style="height:80px"></div>';
       return;
     }
     view.innerHTML = '<div class="two"><div><ul class="qlines" style="list-style:none;margin:0;padding:0">' + lines.map(lineHTML).join("") + '</ul>' +

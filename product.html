@@ -15,7 +15,7 @@
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a id="crumb-cat" href="#"></a> / <span id="crumb"></span></nav>
-    <div class="phead" style="grid-template-columns:1fr auto;align-items:start"><div><h1 id="h1"></h1><p id="desc"></p><div style="margin-top:20px"><a class="btn btn--ghost btn--sm" id="tp-link" href="techpack.html">Open the tech pack</a></div></div><div id="ph"></div></div>
+    <div class="phead phead--prod"><div><h1 id="h1"></h1><p id="desc"></p><div style="margin-top:20px"><a class="btn btn--ghost btn--sm" id="tp-link" href="techpack.html">Open the tech pack</a></div></div><figure class="phead__fig" id="ph" hidden></figure></div>
     <div class="cfg">
       <div class="cfg__main" id="controls"></div>
       <aside class="cfg__stage" aria-label="Your spec">
@@ -50,7 +50,9 @@
   document.getElementById("tp-link").textContent = "See the standard tech pack";
   window.Motion.accent(c.dye, c.dyeText);
   document.getElementById("desc").textContent = s.desc + (c.sizes.length === 1 ? " One size." : "") + " Order a sample, or place a bulk order from " + D.rules.moq + " pcs. Prices are placeholders for preview.";
-  var ph = window.ThrUI.photo(s); if (ph) document.getElementById("ph").innerHTML = '<img class="phead__photo" referrerpolicy="no-referrer" alt="' + s.name + '" src="' + ph + '"><small>Reference photo</small>';
+  var ph = window.ThrUI.photo(s); var phEl = document.getElementById("ph");
+  if (ph) { phEl.hidden = false; phEl.innerHTML = '<img referrerpolicy="no-referrer" alt="' + s.name + '" src="' + ph + '"><figcaption>Reference photo</figcaption>'; }
+  else phEl.parentNode.classList.add("is-plain");
   var summary = document.getElementById("summary");
   window.ThrConfig.create({ cat: c, style: s, root: document.getElementById("controls"), summary: summary, stage: document.getElementById("stage") });
 })();

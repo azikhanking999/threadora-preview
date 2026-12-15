@@ -20,12 +20,15 @@
       <div><h1 id="h1"></h1><p id="blurb"></p><dl class="cat-facts" id="facts"></dl></div>
       <div class="phead__art" id="head-flat" aria-hidden="true"></div>
     </div>
-    <style>.phead > div:first-child{min-width:0}.cat-facts{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:22px 0 0;max-width:760px}.cat-facts div{border-top:1px solid var(--line);padding-top:8px}.cat-facts dt{font:500 12px var(--mono);color:var(--mist);text-transform:uppercase;letter-spacing:.04em}.cat-facts dd{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}</style>
-    <div class="styles" id="styles"></div>
+    <style>.phead > div:first-child{min-width:0}.cat-facts{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin:26px 0 0;max-width:820px}@media (min-width:721px){.cat-facts{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}.cat-facts div{border-top:1px solid var(--line-2);padding-top:12px}.cat-facts dt{font:500 12.5px/1.6 var(--mono);color:var(--accent-text)}.cat-facts dd{margin:3px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}.cat-facts dd .mist{display:block;margin-top:6px;font-size:13.5px}.cat-facts dd br{display:none}</style>
     <section class="prev" id="previews" hidden>
       <div class="prev__head"><h2>Style previews</h2><p id="prev-p"></p></div>
       <div class="styles" id="prev-grid"></div>
       <div class="coll-more" id="more"></div>
+    </section>
+    <section class="rdy" id="ready">
+      <div class="prev__head" id="ready-head" hidden><h2>Ready styles</h2><p id="ready-p"></p></div>
+      <div class="styles" id="styles"></div>
     </section>
     <p class="preview-note" id="note" style="margin:30px 0 72px"></p>
   </div>
@@ -93,7 +96,13 @@
   /* the found styles that belong to this category */
   if (g) {
     var sec = document.getElementById("previews"); sec.hidden = false;
-    document.getElementById("prev-p").textContent = (extra ? c.name : "More " + c.name.toLowerCase()) + " we can make, shown from the front and the back. Look and fabric are confirmed on the sample, and the tech pack is built with you.";
+    /* the previews come first, so the ready styles below get their own heading */
+    document.getElementById("prev-p").textContent = (extra ? c.name + " we can make" : "Newly added styles") + ", shown from the front and the back. Look and fabric are confirmed on the sample, and the tech pack is built with you.";
+    if (!extra) {
+      document.getElementById("ready").classList.add("rdy--after");
+      document.getElementById("ready-head").hidden = false;
+      document.getElementById("ready-p").textContent = "Each one has its own tech pack. Order a sample, or bulk from " + D.rules.moq + " pcs.";
+    }
     var grid = document.getElementById("prev-grid");
     grid.innerHTML = g.items.map(function (it) { return window.THR_PREVIEW_CARD(it, c.dye); }).join("");
     window.THR_BIND_PREVIEWS(grid);

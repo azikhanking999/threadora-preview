@@ -70,7 +70,7 @@
     swap(imgB, j.backM, j.name + ", back view", instant);
     front = front ? 0 : 1;
     nm.textContent = j.name; sub.textContent = j.colour + ". Look and fabric are confirmed on the sample.";
-    cnt.textContent = names[j.gid] || j.group;
+    cnt.textContent = (names[j.gid] || j.group) + ", " + (i + 1) + " of " + J.length;
     if (go) { go.href = "category.html?cat=" + encodeURIComponent(j.gid) + "#" + j.id; go.textContent = "See all " + j.group; }
     btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     var on = btns[i];
@@ -92,6 +92,9 @@
   }
   function halt() { stopped = true; clearInterval(timer); timer = 0; strip.classList.remove("is-auto"); }
 
+  var prevB = document.getElementById("ps-prev"), nextB = document.getElementById("ps-next");
+  if (prevB) prevB.addEventListener("click", function () { halt(); show(cur - 1); });
+  if (nextB) nextB.addEventListener("click", function () { halt(); show(cur + 1); });
   strip.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; halt(); show(+b.getAttribute("data-i")); });
   root.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var d = e.key === "ArrowRight" ? 1 : -1; halt(); show(cur + d); var b = btns[cur]; if (b) b.focus(); } });
   root.addEventListener("pointerenter", function () { paused = true; strip.classList.remove("is-auto"); });

@@ -10,27 +10,27 @@
 .on-ink .sec__head p, .on-ink .mist { color: #BBA78F; }
 
 /* ---------- hero ---------- */
-.hero { padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 6vw, 80px); position: relative; }
+.hero { padding: clamp(24px, 3vw, 44px) 0 clamp(40px, 5vw, 68px); position: relative; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
-.hero h1 { font-size: clamp(44px, 6vw, 88px); font-weight: 700; margin-top: 22px; line-height: .98; letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
+.hero h1 { font-size: clamp(44px, 5.6vw, 84px); font-weight: 700; margin-top: 18px; line-height: .98; letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
 .hero h1 .mark { background: none; color: var(--accent-hi); padding: 0; margin: 0; }
-.hero__lead { margin-top: 24px; max-width: 54ch; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); }
+.hero__lead { margin-top: 20px; max-width: 54ch; font-size: clamp(17px, 1.4vw, 20px); color: var(--ink-2); }
 .hero__lead b { color: var(--ink); font-weight: 600; }
-.hero__what { margin: 24px 0 0; display: grid; gap: 0; max-width: 58ch; }
-.hero__what > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid var(--line-2); }
-.hero__what > div:last-child { border-bottom: 1px solid var(--line-2); }
-.hero__what dt { font: 500 13px/1.6 var(--mono); color: var(--accent-text); }
-.hero__what dd { margin: 0; font-size: 16.5px; color: var(--ink-2); }
-.hero__cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.hero__what { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; max-width: 640px; }
+.hero__what > div { padding: 14px 0 0; border-top: 1px solid var(--line-2); }
+.hero__what dt { font: 500 12.5px/1.6 var(--mono); color: var(--accent-text); margin-bottom: 4px; }
+.hero__what dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.hero__cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
 .textlink { display: inline-flex; align-items: center; gap: 8px; font: 500 16px var(--sans); text-decoration: none; padding: 12px 6px; border-bottom: 1px solid transparent; }
 .textlink:hover { color: var(--accent-text); }
 .textlink svg { width: 18px; transition: transform .4s var(--out); }
 .textlink:hover svg { transform: translateX(4px); }
-.facts-strip { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
-.facts-strip > div { padding: 18px 14px 0 0; }
+.facts-strip { margin-top: clamp(22px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.facts-strip > div { padding: 14px 14px 0 0; }
 .facts-strip > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
-.facts-strip b { display: block; font: 600 clamp(17px, 1.45vw, 21px)/1.15 var(--display); letter-spacing: -.03em; }
-.facts-strip span { display: block; margin-top: 6px; font-size: 14px; color: var(--mist); line-height: 1.4; }
+.facts-strip b { display: block; font: 600 clamp(26px, 2.5vw, 36px)/1 var(--display); letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
+.facts-strip b small { font: 500 .42em/1 var(--sans); letter-spacing: 0; color: var(--mist); }
+.facts-strip span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--mist); line-height: 1.4; }
 
 .stage { position: relative; display: grid; gap: 12px; }
 .stage__bg { position: relative; aspect-ratio: 1 / .8; background: var(--dye, var(--paper-2)); border-radius: 24px; border: 1px solid var(--line); overflow: hidden; transition: background .8s var(--out); }
@@ -290,7 +290,7 @@ a.mkc--cta:hover { border-color: var(--ink); }
   .facts-strip { grid-template-columns: repeat(2, 1fr); }
   .facts-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .facts-strip > div:nth-child(n+3) { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); }
-  .hero__what > div { grid-template-columns: 1fr; gap: 2px; }
+  .hero__what { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(40px, 11.5vw, 62px); }
   .tabs { width: 100%; }
   .stack { gap: 16px; }

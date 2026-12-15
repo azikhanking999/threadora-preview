@@ -72,6 +72,10 @@
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -10% 0px", threshold: .08 });
       all.forEach(function (e) { io.observe(e); });
+      /* the observer holds back the bottom 10% of the screen; whatever is already in view at load (the hero buttons) must not wait for a scroll */
+      requestAnimationFrame(function () {
+        all.forEach(function (e) { if (e.getBoundingClientRect().top < window.innerHeight) { e.classList.add("in"); io.unobserve(e); } });
+      });
     }
 
     /* words that light up as you scroll (dark when read) */
