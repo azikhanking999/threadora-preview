@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="quality.css">
 <link rel="stylesheet" href="home-plus.css">
+<link rel="stylesheet" href="hero-photo.css">
 <noscript><style>.reveal,.words .w>span{opacity:1!important;transform:none!important}.scrub .sw{color:inherit!important}</style></noscript>
 </head>
 <body data-page="home">
@@ -44,10 +45,16 @@
           <div><b>USA, UK, EU</b><span>and the Middle East</span></div>
         </div>
       </div>
-      <div class="stage reveal" style="--rd:.2s" aria-label="Garment preview">
-        <div class="stage__bg" id="stagebg"><span class="stage__tag"><i></i>Technical flat, drawn to spec</span><div class="garments" id="garments"><div class="g" id="ga"></div><div class="g" id="gb"></div></div></div>
-        <div class="stage__cap"><div><small id="t-sku">THR-H01</small><b id="t-name">Pullover hoodie</b><p id="t-fab">Brushed fleece, 320 GSM</p></div><a class="btn btn--sm btn--paper" id="t-go" href="product.html?sku=THR-H01">View style</a></div>
-        <div class="tabs" id="dyes" role="group" aria-label="Choose a product to preview"></div>
+      <div class="pstage reveal" id="pstage" style="--rd:.2s" role="group" aria-roledescription="carousel" aria-label="Jackets and coats, front and back. Arrow keys change the style.">
+        <div class="pstage__bg">
+          <span class="pstage__tag"><i></i>Style preview, front and back</span>
+          <div class="pstage__pair">
+            <figure class="pstage__slot"><img id="ps-f0" alt="" width="720" height="900" decoding="async" fetchpriority="high" style="opacity:0"><img id="ps-f1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Front</span></figure>
+            <figure class="pstage__slot"><img id="ps-b0" alt="" width="720" height="900" decoding="async" style="opacity:0"><img id="ps-b1" alt="" width="720" height="900" decoding="async" style="opacity:0"><span class="pstage__side">Back</span></figure>
+          </div>
+        </div>
+        <div class="pstage__cap"><div><small id="ps-count">Jackets and coats</small><b id="ps-name">Jackets and coats</b><p id="ps-sub" aria-live="polite">&nbsp;</p></div><a class="btn btn--sm btn--paper" href="design.html">Design a style</a></div>
+        <div class="pstage__strip" id="ps-strip" role="group" aria-label="Choose a jacket or coat to preview"></div>
       </div>
     </div>
   </div>
@@ -272,30 +279,6 @@
   $("f-styles").textContent = D.styles.length + " ready styles";
   $("f-lines").textContent = "in " + cats.length + " product lines";
 
-  /* ---------- hero: garment switch ---------- */
-  var cur = -1, front = "ga", timer = 0, start = Math.min(1, cats.length - 1);
-  var tabs = $("dyes");
-  tabs.innerHTML = cats.map(function (c, i) { return '<button type="button" aria-pressed="false" data-i="' + i + '">' + esc(c.name) + '</button>'; }).join("");
-  function show(i, instant) {
-    if (i === cur) return; var c = cats[i], s = stylesOf(c)[0], f = D.fabrics[s.fabric];
-    var inc = $(front === "ga" ? "gb" : "ga"), out = $(front);
-    /* hero shows the item illustration (tech drawing), not photos */
-    inc.innerHTML = F.svg(s.kind || c.kind, { fill: "#fff", dims: true, animate: !instant, label: s.name, sku: s.sku });
-    $("stagebg").classList.remove("is-photo");
-    $("stagebg").style.setProperty("--dye", c.dye);
-    [].forEach.call(tabs.children, function (b, k) { b.setAttribute("aria-pressed", k === i); });
-    $("t-sku").textContent = s.sku; $("t-name").textContent = s.name; $("t-fab").textContent = f.name + ", " + s.gsm + " GSM"; $("t-go").href = "product.html?sku=" + s.sku;
-    if (!M.reduce && !instant && inc.animate) {
-      inc.style.zIndex = 2; out.style.zIndex = 1;
-      inc.animate([{ opacity: 0, transform: "translateY(18px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 800, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
-      out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
-    } else { inc.style.opacity = 1; out.style.opacity = 0; }
-    front = front === "ga" ? "gb" : "ga"; cur = i;
-  }
-  tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; clearInterval(timer); tabs.classList.remove("is-auto"); show(+b.getAttribute("data-i")); });
-  show(start, true);
-  if (!M.reduce && cats.length > 1) { tabs.classList.add("is-auto"); timer = setInterval(function () { if (document.hidden) return; var n = (cur + 1) % cats.length; if (n === start) { clearInterval(timer); tabs.classList.remove("is-auto"); return; } show(n); }, 3600); }
-
   /* ---------- what we make: illustration cards ----------
      Each card is a dark surface with the lead style's drawing, big and cropped by the corner. */
   var TONES = [["#14171C", "#222831"], ["#171B21", "#262D37"], ["#191D24", "#29313C"], ["#1B2028", "#2D3541"]], REDCARD = ["#D82C27", "#B1221E"];
@@ -464,6 +447,9 @@
   });
 })();
 </script>
+<script src="jackets-data.js"></script>
+<script src="hoodies-data.js"></script>
+<script src="hero-photo.js"></script>
 <script src="home-plus.js"></script>
 </body>
 </html>
