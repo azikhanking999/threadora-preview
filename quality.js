@@ -1,8 +1,8 @@
-/* Home page: "Quality" section. A pinned stage where the drawings are scrubbed by scroll, down and up.
-   Five scenes (fabric, cutting, sewing, inspection, packing). Every drawing is our own line art.
-   Scroll progress sets a number q from 0 to 1 per scene; each element in a scene has data-a / data-b (the part of q in which it
-   draws or fades in) and data-k (d = draw the line, f = fade in, w = wipe a clip, m = move). Nothing is timed, so reversing the
-   scroll reverses the drawing. On narrow screens and with "reduce motion" the scenes show finished, one after another.
+/* Home page: "Quality" section. Five scenes (fabric, cutting, sewing, inspection, packing) in one panel with a row of tabs.
+   Every drawing is our own, built from the shared parts in illus.js (solid shapes and solid lines). A number q runs from 0 to 1 while a scene draws itself; each element in a scene has
+   data-a / data-b (the part of q in which it draws or fades in) and data-k (d = draw the line, f = fade in, w = wipe a clip,
+   m = move). The steps run through once when the panel scrolls into view, then the reader picks. With "reduce motion" every
+   scene shows finished and nothing moves by itself.
    The wording is preview wording: the checks and standards are confirmed with each partner factory before launch. */
 (function () {
   var host = document.getElementById("q-scene"); if (!host) return;
@@ -24,77 +24,102 @@
   function card() { return '<rect x="14" y="14" width="452" height="332" rx="20" fill="' + BG + '" stroke="#47301F" stroke-width="1.5"/>'; }
   function svg(inner) { return '<svg viewBox="0 0 480 360" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + card() + inner + "</svg>"; }
 
+  var A = window.ThrArt, AP = A.P, GOLD2 = AP.gold2, WAL = AP.wal, i;
+
   /* ---------- scene 1: the fabric ---------- */
-  var SHEET = "M150 96C210 78 300 118 410 98L410 246C300 266 210 226 150 246Z";
-  function grid(a, b) {
-    var s = "", i; for (i = 0; i < 6; i++) s += D("path", { d: "M150 " + (104 + i * 26) + "H420", opacity: .35, "stroke-width": 1.5 }, a + i * .02, a + .12 + i * .02);
-    for (i = 0; i < 11; i++) s += D("path", { d: "M" + (170 + i * 24) + " 70V270", opacity: .35, "stroke-width": 1.5 }, a + .04 + i * .015, a + .18 + i * .015);
-    return s;
-  }
-  var weave = ""; (function () { var i; for (i = 0; i < 6; i++) weave += '<path d="M290 ' + (130 + i * 15) + 'H400" stroke="' + INK + '" stroke-width="6" opacity=".85"/>'; for (i = 0; i < 6; i++) weave += '<path d="M' + (300 + i * 15) + ' 120V232" stroke="' + MUT + '" stroke-width="6" opacity=".9"/>'; })();
+  var SHEET = "M118 90C200 74 300 114 418 94L418 248C300 268 200 228 118 252Z";
+  var tex = "", weave = "";
+  for (i = 0; i < 14; i++) tex += "M110 " + (80 + i * 14) + "H424";
+  for (i = 0; i < 22; i++) tex += "M" + (124 + i * 14) + " 70V272";
+  for (i = 0; i < 7; i++) weave += '<path d="M276 ' + (128 + i * 15) + 'H392" stroke="' + AP.cream + '" stroke-width="7"/>';
+  for (i = 0; i < 7; i++) weave += '<path d="M' + (289 + i * 15) + ' 114V226" stroke="' + AP.rib + '" stroke-width="7"/>';
   var s1 = svg(
-    S("path", { d: SHEET }, F1, 0, .35) +
-    '<clipPath id="q1c"><path d="' + SHEET + '"/></clipPath><g clip-path="url(#q1c)">' + grid(.3, .6) + "</g>" +
-    S("ellipse", { cx: 128, cy: 171, rx: 32, ry: 80 }, F2, 0, .25) + D("ellipse", { cx: 128, cy: 171, rx: 21, ry: 52 }, .1, .3) + D("ellipse", { cx: 128, cy: 171, rx: 10, ry: 24 }, .2, .35) +
-    S("circle", { cx: 345, cy: 176, r: 52 }, BG, .55, .78, RED, 3) +
-    '<clipPath id="q1m"><circle cx="345" cy="176" r="48"/></clipPath>' + Fd('<g clip-path="url(#q1m)">' + weave + "</g>", .7, .9) +
-    D("path", { d: "M382 213L424 255", stroke: RED, "stroke-width": 8 }, .78, .95) +
-    D("rect", { x: 150, y: 292, width: 262, height: 22, rx: 4 }, .05, .45) +
-    D("path", { d: "M168 292v11M186 292v7M204 292v11M222 292v7M240 292v11M258 292v7M276 292v11M294 292v7M312 292v11M330 292v7M348 292v11M366 292v7M384 292v11", "stroke-width": 1.6 }, .4, .95) +
-    T(90, 306, "fabric roll", .6, .8) + T(345, 256, "weave and weight", .85, 1));
+    Fd(A.glow(250, 172, 215, 150), 0, .2) +
+    Fd('<path d="' + SHEET + '" fill="url(#ta-cream)" stroke="none"/><path d="M118 176C200 160 300 200 418 180L418 248C300 268 200 228 118 252Z" fill="#000" opacity=".05" stroke="none"/>', 0, .3) +
+    '<clipPath id="q1c"><path d="' + SHEET + '"/></clipPath>' + Fd('<g clip-path="url(#q1c)"><path d="' + tex + '" stroke="#BFA981" stroke-width="1" opacity=".5"/></g>', .22, .5) +
+    Fd('<ellipse cx="112" cy="171" rx="34" ry="84" fill="#E3D4B9" stroke="none"/><ellipse cx="112" cy="171" rx="26" ry="65" stroke="#B9A27D" stroke-width="1.3"/><ellipse cx="112" cy="171" rx="19" ry="47" stroke="#B9A27D" stroke-width="1.3"/><ellipse cx="112" cy="171" rx="12" ry="30" fill="' + AP.kR + '" stroke="none"/><ellipse cx="112" cy="171" rx="6" ry="15" fill="' + BG + '" stroke="none"/>', .05, .3) +
+    Fd('<circle cx="334" cy="170" r="52" fill="' + BG + '" stroke="none"/>', .5, .62) +
+    '<clipPath id="q1m"><circle cx="334" cy="170" r="50"/></clipPath>' + Fd('<g clip-path="url(#q1m)">' + weave + "</g>", .62, .85) +
+    D("circle", { cx: 334, cy: 170, r: 52, stroke: RED, "stroke-width": 4.5 }, .5, .74) +
+    D("path", { d: "M372 208L414 250", stroke: GOLD2, "stroke-width": 9 }, .74, .9) +
+    Fd('<g transform="rotate(6 408 64)">' + A.sheet(372, 40, 72, 48, { r: 6 }) + A.box(380, 49, 16, 30, 3, "#F1E7D5", AP.soft, 1) + A.box(400, 49, 16, 30, 3, "#D9C7A3") + A.box(420, 49, 16, 30, 3, AP.kL) + "</g>" + A.badge(446, 42, 9), .82, 1) +
+    Fd(A.box(150, 304, 262, 18, 4, "url(#ta-gold)"), .3, .5) +
+    D("path", { d: "M168 304v10M186 304v6M204 304v10M222 304v6M240 304v10M258 304v6M276 304v10M294 304v6M312 304v10M330 304v6M348 304v10M366 304v6M384 304v10M402 304v6", stroke: BG, "stroke-width": 1.5 }, .4, .9) +
+    T(112, 284, "fabric roll", .3, .5) + T(300, 290, "weave and weight", .85, 1));
 
   /* ---------- scene 2: pattern and cutting ---------- */
-  var BODY = "M205 92Q240 120 275 92L330 110L356 150L330 168L312 154L312 264L168 264L168 154L150 168L124 150L150 110Z";
+  var BODY = "M175 92Q210 120 245 92L300 110L326 150L300 168L282 154L282 264L138 264L138 154L120 168L94 150L120 110Z";
+  var mgrid = "";
+  for (i = 0; i < 13; i++) mgrid += "M" + (72 + i * 28) + " 40V320";
+  for (i = 0; i < 9; i++) mgrid += "M44 " + (68 + i * 28) + "H436";
+  function piece(d) { return '<path d="' + d + '" transform="translate(2 3)" fill="#000" opacity=".22" stroke="none"/><path d="' + d + '" fill="' + AP.kraft + '" stroke="' + AP.kraftE + '" stroke-width="1.2"/>'; }
+  var scissors = '<g transform="translate(124 58) rotate(28)"><path d="M5 3L46 14L42 17L4 6Z" fill="#5A4331" stroke="none"/><path d="M5 13L46 2L42 -1L4 10Z" fill="#3A281B" stroke="none"/><circle cx="0" cy="0" r="6" stroke="' + WAL + '" stroke-width="2.8"/><circle cx="0" cy="16" r="6" stroke="' + WAL + '" stroke-width="2.8"/><circle cx="24" cy="8" r="1.8" fill="' + AP.cream + '" stroke="none"/></g>';
   var s2 = svg(
-    S("rect", { x: 56, y: 48, width: 368, height: 262, rx: 10 }, F1, 0, .2) +
-    D("path", { d: "M92 82V276M86 92L92 82L98 92M86 266L92 276L98 266", stroke: MUT, "stroke-width": 1.8 }, .12, .32) + T(92, 296, "grain", .25, .4) +
-    S("path", { d: BODY }, F2, .25, .55) +
-    D("path", { d: "M206 94Q240 126 274 94", "stroke-width": 1.6, opacity: .6 }, .45, .6) +
-    S("path", { d: "M376 90L414 98L408 152L372 152Z" }, F2, .4, .6) + S("rect", { x: 376, y: 178, width: 34, height: 92, rx: 6 }, F2, .45, .65) +
-    D("path", { d: "M192 264l5-9l5 9M238 264l5-9l5 9M284 264l5-9l5 9", stroke: RED, "stroke-width": 1.8 }, .55, .7) +
-    D("path", { d: BODY, stroke: RED, "stroke-width": 3 }, .62, 1) +
-    Fd('<g stroke="' + RED + '" stroke-width="2.2"><path d="M188 66L212 96M212 66L188 96"/><circle cx="184" cy="102" r="6"/><circle cx="216" cy="102" r="6"/></g>', .85, 1) +
-    T(334, 292, "cut to the pattern", .7, .9, "end"));
+    Fd(A.box(44, 40, 392, 280, 14, AP.mat, "#5A4331", 1.2) + '<clipPath id="q2m"><rect x="44" y="40" width="392" height="280" rx="14"/></clipPath><path clip-path="url(#q2m)" d="' + mgrid + '" stroke="#fff" stroke-width="1" opacity=".05"/>', 0, .18) +
+    Fd(A.box(64, 58, 352, 228, 5, "url(#ta-cream)", "#C9B48E", 1), .08, .28) +
+    D("path", { d: "M80 84V262M74 94L80 84L86 94M74 252L80 262L86 252", stroke: WAL, "stroke-width": 1.8 }, .15, .35) +
+    Fd(piece(BODY) + '<path d="M176 94Q210 126 244 94" stroke="' + AP.kraftE + '" stroke-width="1.4"/>', .25, .5) +
+    Fd(piece("M340 80L392 88L386 158L334 154Z") + piece("M334 172L386 168L392 238L340 246Z") + piece("M398 80h10v168h-10Z"), .38, .6) +
+    Fd('<path d="M158 264l5 -8l5 8ZM205 264l5 -8l5 8ZM252 264l5 -8l5 8Z" fill="' + AP.ink + '" stroke="none"/>' + A.line("M210 152V236M204 162L210 152L216 162M204 226L210 236L216 226", AP.ink, 1.6), .5, .62) +
+    D("path", { d: BODY, stroke: "#6B3F1F", "stroke-width": 3 }, .6, 1) +
+    Fd(scissors, .85, 1) +
+    T(80, 308, "grain", .25, .4) + T(416, 308, "cut to the pattern", .7, .9, "end"));
 
-  /* ---------- scene 3: sewing ---------- */
+  /* ---------- scene 3: sewn to the approved sample ---------- */
   var s3 = svg(
-    S("rect", { x: 60, y: 104, width: 360, height: 156, rx: 10 }, F1, 0, .2) + S("rect", { x: 60, y: 104, width: 360, height: 76, rx: 10 }, F2, .05, .25) +
-    D("path", { d: "M60 180H420", stroke: MUT, "stroke-width": 1.6 }, .1, .3) +
-    '<clipPath id="q3c"><rect data-k="w" data-a=".1" data-b=".9" data-w="352" x="64" y="90" width="0" height="190"/></clipPath>' +
-    '<g clip-path="url(#q3c)" stroke="' + WH + '" stroke-width="3"><path d="M64 168H416" stroke-dasharray="9 6"/><path d="M64 194H416" stroke-dasharray="9 6"/></g>' +
-    '<g data-k="m" data-a=".1" data-b=".9" data-tx="344" data-ty="0"><g opacity="1"><path d="M68 112V164" stroke="' + RED + '" stroke-width="3.5"/><path d="M59 152L68 166L77 152" stroke="' + RED + '" stroke-width="3.5"/><rect x="56" y="104" width="24" height="12" rx="3" fill="' + RED + '" stroke="none"/></g></g>' +
-    D("path", { d: "M120 220H178M120 213V227M178 213V227", stroke: RED, "stroke-width": 1.8 }, .85, 1) + T(149, 244, "stitch length", .9, 1) +
-    T(240, 82, "stitched in the partner factory", .2, .45) +
-    S("rect", { x: 60, y: 284, width: 84, height: 30, rx: 6 }, F1, .5, .7) + D("path", { d: "M72 299H132", opacity: .6 }, .6, .8));
+    Fd(A.glow(240, 180, 215, 140), 0, .2) +
+    D("path", { d: "M40 86H204", stroke: GOLD2, "stroke-width": 3.5 }, 0, .16) +
+    Fd(A.hanger(122, 104, 1.15), .05, .2) + Fd(A.tee(122, 116, .42), .1, .32) +
+    Fd(A.badge(182, 134, 15), .3, .44) + T(122, 290, "approved sample", .3, .45) +
+    D("path", { d: "M214 190H256M246 180L256 190L246 200", "stroke-width": 2.2 }, .4, .55) + T(235, 168, "same spec", .45, .6) +
+    Fd(A.tee(374, 104, .42, { fill: "#CDBB9C", rib: "#B5A07A", sh: .1 }), .5, .64) + Fd(A.tee(358, 110, .42, { fill: "#DDCDB0", rib: "#C1AC86" }), .56, .7) + Fd(A.tee(342, 116, .42), .62, .8) +
+    Fd(A.box(303, 240, 17, 10, 2, WAL) + A.bar(306, 243.6, 9, 2.8, AP.paper, .9), .74, .84) +
+    T(350, 290, "bulk, sewn to the sample", .76, .9) +
+    Fd(A.box(284, 52, 142, 28, 14, F1, AP.edge, 1.2) + A.factory(304, 66, RED, 1) + A.tx(320, 70, "partner factory", "#D9CBB5", { s: 11 }), .84, 1));
 
   /* ---------- scene 4: measured and inspected ---------- */
-  var TEE = "M158 56C170 80 230 80 242 56L308 82L374 152L338 192L302 162L302 402L98 402L98 162L62 192L26 152L92 82Z";
-  var rows = ""; (function () { var i; for (i = 0; i < 3; i++) { var y = 98 + i * 62, a = .45 + i * .15;
-    rows += D("rect", { x: 292, y: y, width: 22, height: 22, rx: 4, "stroke-width": 1.8 }, a, a + .08) + Fd('<rect x="326" y="' + (y + 4) + '" width="' + (86 - i * 16) + '" height="5" rx="2.5" fill="' + MUT + '" stroke="none"/><rect x="326" y="' + (y + 14) + '" width="' + (56 - i * 8) + '" height="4" rx="2" fill="' + MUT + '" stroke="none" opacity=".6"/>', a, a + .1) +
-      D("path", { d: "M296 " + (y + 11) + "l6 6l11-13", stroke: RED, "stroke-width": 3 }, a + .08, a + .16); } })();
+  var ticks4 = "";
+  for (i = 0; i < 15; i++) ticks4 += "M" + (96 + i * 8) + " 114v" + (i % 2 ? 4 : 7);
+  var rows = "";
+  for (i = 0; i < 3; i++) {
+    var ry = 100 + i * 56, ra = .45 + i * .14;
+    rows += Fd(A.bar(328, ry + 3, 86 - i * 16, 6, AP.ink, .75) + A.bar(328, ry + 15, 56 - i * 8, 5, AP.soft) + (i < 2 ? A.line("M296 " + (ry + 38) + "H426", AP.soft, 1, .8) : ""), ra, ra + .1) +
+      Fd(A.badge(304, ry + 11, 12, { bg: WAL, fg: AP.paper }), ra + .06, ra + .16);
+  }
   var s4 = svg(
-    '<g transform="translate(150 50) scale(.55) translate(-200 -56)" stroke-width="3.6">' + S("path", { d: TEE }, F2, 0, .3) + D("path", { d: "M160 58C172 94 228 94 240 58", "stroke-width": 3 }, .1, .3) + "</g>" +
-    D("path", { d: "M94 196H206M94 188V204M206 188V204", stroke: RED, "stroke-width": 2 }, .25, .45) + T(150, 216, "A  chest", .35, .5) +
-    D("path", { d: "M236 64V240M228 64H244M228 240H244", stroke: RED, "stroke-width": 2 }, .3, .5) + T(246, 156, "B", .4, .55, "start") +
-    D("rect", { x: 118, y: 116, width: 64, height: 48, rx: 4, "stroke-dasharray": "4 4", "stroke-width": 1.6, opacity: .8 }, .4, .5) +
-    S("circle", { cx: 150, cy: 140, r: 44 }, "rgba(229,50,45,.06)", .5, .66, RED, 2.6) + D("path", { d: "M182 172L210 202", stroke: RED, "stroke-width": 6 }, .62, .72) + T(150, 262, "print position checked", .6, .78) +
-    S("rect", { x: 272, y: 42, width: 172, height: 276, rx: 14 }, F1, .05, .3) + S("rect", { x: 330, y: 32, width: 56, height: 20, rx: 6 }, BG, .1, .3) + rows +
-    Fd('<circle cx="358" cy="290" r="20" fill="none" stroke="' + RED + '" stroke-width="2.4"/><path d="M349 290l7 7l13-14" stroke="' + RED + '" stroke-width="3"/>', .92, 1));
+    Fd(A.glow(150, 150, 150, 132), 0, .2) + Fd(A.tee(150, 56, .54), 0, .3) +
+    Fd(A.box(88, 114, 124, 13, 3, "url(#ta-gold)", WAL, 1) + A.line(ticks4, BG, 1.2), .25, .42) + Fd(A.pin(224, 120.5, "A", 10, { bg: BG, fg: RED }), .36, .48) +
+    D("path", { d: "M40 56V243M34 56H46M34 243H46", stroke: RED, "stroke-width": 2 }, .3, .5) + Fd(A.pin(40, 150, "B", 10), .42, .54) +
+    Fd('<rect x="122" y="142" width="56" height="42" rx="4" fill="' + WAL + '" fill-opacity=".14" stroke="' + WAL + '" stroke-width="1.5"/>' + A.line("M150 148V178M128 163H172", WAL, 1.1, .7), .4, .52) +
+    Fd('<circle cx="150" cy="163" r="36" fill="#fff" fill-opacity=".2" stroke="none"/>', .5, .62) + D("circle", { cx: 150, cy: 163, r: 36, stroke: WAL, "stroke-width": 3.6 }, .5, .66) + D("path", { d: "M176 189L204 219", stroke: "#4A3322", "stroke-width": 7 }, .62, .72) +
+    T(150, 270, "print position checked", .6, .78) +
+    Fd(A.sheet(276, 44, 170, 270, { r: 12 }) + A.box(336, 34, 50, 20, 6, F2, RED, 1.6) + A.bar(296, 72, 70, 7, AP.ink), .05, .3) + rows +
+    Fd(A.box(300, 268, 122, 30, 15, "url(#ta-gold)") + A.line("M317 283.4l4.4 4.6l8 -9.4", BG, 2.4) + A.bar(338, 280, 66, 6, BG, .7), .9, 1));
 
   /* ---------- scene 5: packed and shipped ---------- */
+  function folded(x, y, w, h, sh) {
+    var cx = x + w / 2, k = w / 108;
+    function c(a, b) { return (cx + a * k) + " " + (y + b * k); }
+    return (sh ? '<rect x="' + (x + 3) + '" y="' + (y + 5) + '" width="' + w + '" height="' + h + '" rx="8" fill="#000" opacity=".3" stroke="none"/>' : "") +
+      A.box(x, y, w, h, 8, "url(#ta-cream)") +
+      '<rect x="' + (x + 2) + '" y="' + (y + 3) + '" width="' + (w * .1) + '" height="' + (h - 6) + '" rx="3" fill="#000" opacity=".06" stroke="none"/><rect x="' + (x + w * .9 - 2) + '" y="' + (y + 3) + '" width="' + (w * .1) + '" height="' + (h - 6) + '" rx="3" fill="#000" opacity=".06" stroke="none"/>' +
+      '<path d="M' + c(-17, 0) + "C" + c(-9, 15) + " " + c(9, 15) + " " + c(17, 0) + 'Z" fill="' + AP.back + '" stroke="none"/>' +
+      '<path d="M' + c(-17, 0) + "C" + c(-9, 15) + " " + c(9, 15) + " " + c(17, 0) + "L" + c(26, 0) + "C" + c(13, 26) + " " + c(-13, 26) + " " + c(-26, 0) + 'Z" fill="' + AP.rib + '" stroke="none"/>' +
+      A.line("M" + (x + 14) + " " + (y + h * .62) + "H" + (x + w - 14), AP.seam, 1, .55);
+  }
+  var bag = A.box(216, 104, 112, 132, 7, "rgba(255,255,255,.07)", "rgba(255,255,255,.55)", 1.5) + A.line("M216 122H328", "rgba(255,255,255,.4)", 1.2) + folded(236, 136, 72, 84, 0) +
+    A.line("M228 152L246 134M228 168L260 136", "#fff", 2, .3) + A.box(284, 204, 34, 22, 3, AP.paper, AP.soft, 1) + A.line("M290 211.5H312M290 218.5H305", AP.ink, 1.8, .6);
   var s5 = svg(
-    S("rect", { x: 46, y: 120, width: 100, height: 100, rx: 8 }, F2, 0, .2) + D("path", { d: "M46 153H146M46 187H146", opacity: .6, "stroke-width": 1.6 }, .1, .28) + D("path", { d: "M82 120C90 134 102 134 110 120", "stroke-width": 1.6 }, .12, .26) +
-    D("path", { d: "M156 170H210M200 160L210 170L200 180" }, .25, .4) +
-    S("path", { d: "M222 114H326V234H222Z" }, "rgba(201,205,214,.05)", .3, .5) + D("path", { d: "M222 130H326", opacity: .6, "stroke-width": 1.6 }, .4, .5) +
-    Fd('<rect x="244" y="156" width="60" height="60" rx="6" fill="' + F2 + '" stroke="' + INK + '" stroke-width="1.8"/>', .4, .52) + D("rect", { x: 258, y: 134, width: 32, height: 14, rx: 3, stroke: RED, "stroke-width": 1.6 }, .45, .55) +
-    D("path", { d: "M334 172H352M344 164L352 172L344 180" }, .5, .62) +
-    S("path", { d: "M405 128L452 150L405 172L358 150Z" }, "#47301F", .55, .78) + S("path", { d: "M358 150L405 172V226L358 204Z" }, F1, .55, .78) + S("path", { d: "M405 172L452 150V204L405 226Z" }, "#32211A", .55, .78) +
-    D("path", { d: "M428 139L381 161", stroke: RED, "stroke-width": 7 }, .75, .88) +
-    '<clipPath id="q5c"><rect data-k="w" data-a=".62" data-b="1" data-w="372" x="60" y="266" width="0" height="60"/></clipPath>' +
-    '<path d="M72 292H432" stroke="' + MUT + '" stroke-width="2.4" stroke-dasharray="2 9" clip-path="url(#q5c)"/>' +
-    Fd('<g fill="' + RED + '" stroke="none"><circle cx="82" cy="292" r="5"/><circle cx="196" cy="292" r="5"/><circle cx="310" cy="292" r="5"/><circle cx="424" cy="292" r="5"/></g>', .62, .8) +
-    T(82, 316, "Factory", .68, .85) + T(196, 316, "USA", .74, .9) + T(310, 316, "UK, EU", .8, .95) + T(424, 316, "Middle East", .86, 1) +
-    T(96, 244, "folded", .2, .35) + T(274, 256, "bagged", .5, .62) + T(405, 246, "packed", .78, .9));
+    Fd(A.glow(240, 170, 222, 124), 0, .2) +
+    Fd(folded(46, 112, 108, 112, 1), 0, .22) + T(100, 250, "folded", .2, .35) +
+    D("path", { d: "M166 170H204M195 161L204 170L195 179", "stroke-width": 2.2 }, .25, .4) +
+    Fd(bag, .3, .52) + T(272, 258, "bagged", .5, .62) +
+    D("path", { d: "M338 170H362M353 161L362 170L353 179", "stroke-width": 2.2 }, .5, .62) +
+    Fd(A.floor(410, 216, 52, 6) + A.carton(410, 160, .6), .55, .8) + T(410, 250, "packed", .78, .9) +
+    '<clipPath id="q5c"><rect data-k="w" data-a=".62" data-b="1" data-w="372" x="60" y="276" width="0" height="50"/></clipPath>' +
+    '<path d="M82 298H424" stroke="#6B513B" stroke-width="2.4" clip-path="url(#q5c)"/>' +
+    Fd('<g stroke="none">' + [82, 196, 310, 424].map(function (x) { return '<circle cx="' + x + '" cy="298" r="9" fill="' + RED + '" opacity=".22"/><circle cx="' + x + '" cy="298" r="5" fill="' + RED + '"/>'; }).join("") + "</g>", .62, .8) +
+    T(82, 322, "Factory", .68, .85) + T(196, 322, "USA", .74, .9) + T(310, 322, "UK, EU", .8, .95) + T(424, 322, "Middle East", .86, 1));
 
   /* ---------- text ---------- */
   var STEPS = [
@@ -107,15 +132,14 @@
   var N = STEPS.length;
   var TICK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   host.innerHTML = STEPS.map(function (s, i) {
-    return '<div class="qstep" data-i="' + i + '"><div class="qs"><span class="qs__n">' + (i < 9 ? "0" : "") + (i + 1) + '</span><h3>' + s.t + "</h3><p>" + s.p + '</p><ul class="qs__c">' + s.c.map(function (x) { return "<li>" + TICK + x + "</li>"; }).join("") + '</ul></div><div class="qa" role="img" aria-label="' + s.t + '">' + s.art + "</div></div>";
+    return '<div class="qstep" role="tabpanel" id="qp' + i + '" aria-labelledby="qt' + i + '"><div class="qs"><span class="qs__n">Step ' + (i + 1) + " of " + N + "</span><h3>" + s.t + "</h3><p>" + s.p + '</p><ul class="qs__c">' + s.c.map(function (x) { return "<li>" + TICK + x + "</li>"; }).join("") + '</ul></div><div class="qa" role="img" aria-label="' + s.t + '">' + s.art + "</div></div>";
   }).join("");
   var rail = document.getElementById("q-rail");
-  if (rail) rail.innerHTML = STEPS.map(function (s, i) { return '<li><i></i><span>' + s.t + "</span></li>"; }).join("");
+  rail.innerHTML = STEPS.map(function (s, i) { return '<button type="button" role="tab" id="qt' + i + '" aria-controls="qp' + i + '" aria-selected="false" tabindex="-1"><b>0' + (i + 1) + "</b><span>" + s.t + "</span><i></i></button>"; }).join("");
 
-  /* ---------- scrub ---------- */
-  var steps = [].slice.call(host.querySelectorAll(".qstep")), railLi = rail ? [].slice.call(rail.children) : [], track = document.getElementById("q-track");
+  /* ---------- one step at a time ---------- */
+  var steps = [].slice.call(host.querySelectorAll(".qstep")), tabs = [].slice.call(rail.children), stage = document.getElementById("q-track");
   var parts = steps.map(function (st) { return [].slice.call(st.querySelectorAll("[data-k]")); });
-  var live = false, cur = -1;
   function apply(els, q) {
     for (var i = 0; i < els.length; i++) {
       var el = els[i], a = +el.getAttribute("data-a"), b = +el.getAttribute("data-b"), l = clamp((q - a) / (b - a), 0, 1), k = el.getAttribute("data-k");
@@ -125,29 +149,41 @@
       else if (k === "m") el.setAttribute("transform", "translate(" + (l * (+el.getAttribute("data-tx"))) + " " + (l * (+(el.getAttribute("data-ty") || 0))) + ")");
     }
   }
-  function isStatic() { return reduce || window.innerWidth <= 900 || window.innerHeight < 620; }
-  var progress = document.getElementById("q-bar");
-  function update() {
-    var stat = isStatic();
-    track.classList.toggle("is-static", stat);
-    if (stat) {
-      /* narrow screens: each card is a block; its drawing is scrubbed by where the card sits in the window, down and up */
-      if (live) { live = false; steps.forEach(function (st) { st.classList.remove("on"); }); }
-      cur = -2;
-      steps.forEach(function (st, i) {
-        if (reduce) { apply(parts[i], 1); return; }
-        var qa = st.querySelector(".qa").getBoundingClientRect(), vh = window.innerHeight;
-        apply(parts[i], clamp((vh * .9 - qa.top) / (vh * .55), 0, 1));
-      });
-      return;
-    }
-    live = true;
-    var r = track.getBoundingClientRect(), total = Math.max(1, r.height - window.innerHeight), p = clamp(-r.top / total, 0, .9999), f = p * N, at = Math.floor(f);
-    if (progress) progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
-    steps.forEach(function (st, i) { st.classList.toggle("on", i === at); apply(parts[i], i < at ? 1 : i > at ? 0 : clamp((f - i) / .78, 0, 1)); });
-    if (at !== cur) { railLi.forEach(function (li, i) { li.classList.toggle("on", i === at); li.classList.toggle("done", i < at); }); cur = at; }
+  var DRAW = 1900, HOLD = 5000, cur = -1, frame = 0, done = 0, next = 0, auto = false;
+  /* the drawing draws itself once; a timer finishes it even where the browser pauses animation frames */
+  function draw(i) {
+    cancelAnimationFrame(frame); clearTimeout(done);
+    if (reduce) { apply(parts[i], 1); return; }
+    var t0 = 0; apply(parts[i], 0);
+    frame = requestAnimationFrame(function step(t) { if (!t0) t0 = t; var q = clamp((t - t0) / DRAW, 0, 1); apply(parts[i], q); if (q < 1) frame = requestAnimationFrame(step); });
+    done = setTimeout(function () { cancelAnimationFrame(frame); apply(parts[i], 1); }, DRAW + 400);
   }
-  /* the section is drawn once in its finished state so there is no flash before the first scroll tick */
+  function show(i, play) {
+    clearTimeout(next);
+    if (i !== cur) {
+      cur = i;
+      steps.forEach(function (st, j) { st.classList.toggle("on", j === i); });
+      tabs.forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; b.classList.toggle("done", j < i); });
+      draw(i);
+    }
+    auto = !!play && i < N - 1;
+    rail.classList.remove("is-auto");
+    if (auto) { void rail.offsetWidth; rail.classList.add("is-auto"); next = setTimeout(function () { show(cur + 1, true); }, HOLD); }
+  }
+  rail.style.setProperty("--qd", HOLD / 1000 + "s");
+  rail.addEventListener("click", function (e) { var b = e.target.closest("[role=tab]"); if (b) show(tabs.indexOf(b), false); });
+  rail.addEventListener("keydown", function (e) {
+    var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+    e.preventDefault(); var n = (cur + d + N) % N; show(n, false); tabs[n].focus();
+  });
+  /* drawn finished first, so nothing is blank before the section is seen; then one run-through when it scrolls into view */
   parts.forEach(function (p) { apply(p, 1); });
-  if (window.Motion && Motion.onScroll) Motion.onScroll(update); else { window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update); update(); }
+  cur = 0; steps[0].classList.add("on"); tabs[0].setAttribute("aria-selected", "true"); tabs[0].tabIndex = 0;
+  if (!reduce && "IntersectionObserver" in window) {
+    var seen = false, io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting || seen) return;
+      seen = true; io.disconnect(); cur = -1; show(0, true);
+    }, { threshold: .45 });
+    io.observe(stage);
+  }
 })();
