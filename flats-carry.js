@@ -383,9 +383,10 @@
     var inner = function (y) { return CX - hemIn * (y - yC) / (yH - yC); };
     var yTh = yC + 10, th = [inner(yTh) - g.G * R, yTh], hem = [inner(yH) - g.C * R, yH], iHem = [inner(yH), yH];
     var wl = CX - g.A * 2, wr = 400 - wl, hipX = CX - g.D * 2, yHip = yT + 72;
-    var pts = [[wl, yT], [hipX, yHip], th, hem];
-    var ox = function (y) { for (var i = 0; i < pts.length - 1; i++) if (y >= pts[i][1] && y <= pts[i + 1][1]) return pts[i][0] + (pts[i + 1][0] - pts[i][0]) * (y - pts[i][1]) / (pts[i + 1][1] - pts[i][1]); return pts[pts.length - 1][0]; };
-    var left = crOps(pts); left.push(["L", iHem[0], iHem[1]], ["L", CX, yC]);
+    /* same smooth seam as the long bottoms (flats.js bottomSeam): the thigh point never goes more than 2 cm past the hip */
+    th = [Math.max(th[0], hipX - 8), th[1]];
+    var seam = h.bottomSeam([wl, yT], th, [hem]), ox = seam.x;
+    var left = seam.ops; left.push(["L", iHem[0], iHem[1]], ["L", CX, yC]);
     var sil = silh(left, []), band = E("d", PD("M", wl - 1, yT + Jh, "H", wr + 1));
     var f = E("o", sil), b = E("o", sil), hy = yH - g.K * R, solve = function (p0, fn, len) { var lo = p0[1] + 4, hi = p0[1] + 220, m, i; for (i = 0; i < 50; i++) { m = (lo + hi) / 2; if (dist(p0, fn(m)) < len) lo = m; else hi = m; } return fn((lo + hi) / 2); };
     var legC = function (y) { return (ox(y) + inner(y)) / 2; }, pocketLen, hemStr = "";

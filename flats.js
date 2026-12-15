@@ -314,6 +314,9 @@ window.Flats = (function () {
     P.th = [P.inner(P.yTh) - g.G * R, P.yTh]; P.kn = [P.inner(P.yK) - g.H * R, P.yK];
     P.hem = [P.inner(yH) - g.C * R, yH]; P.iHem = [P.inner(yH), yH]; P.iKn = [P.inner(P.yK), P.yK];
     P.waistL = CX - P.wh; P.hipX = CX - P.hip;
+    /* drawn thigh point: the table thigh is measured with the legs spread, so on a flat it can be wider than the hip line.
+       The drawing never goes more than 2 cm (8 units) past the hip, so the outline stays a trouser and not a balloon. */
+    P.thD = [Math.max(P.th[0], P.hipX - 8), P.th[1]];
     return P;
   }
   /* smooth curve through points (Catmull-Rom as cubic segments), first op is M */
@@ -325,11 +328,63 @@ window.Flats = (function () {
     }
     return ops;
   }
+  /* Outer seam of a bottom, left side. One smooth S curve from the waist to the widest point (the upper thigh: the legs lie
+     apart on a flat, so the thigh is the widest point), then straight legs with softly rounded corners at the knee and
+     the ankle. The earlier spline through waist, hip, thigh and knee gave two bumps, like a balloon. */
+  function seamCurve(P) {
+    var w = [P.waistL, P.yT], t = P.thD, dy = t[1] - w[1], out = Math.max(0, w[0] - t[0]);
+    return [w, [w[0] - out * .22, w[1] + dy * .34], [t[0], t[1] - dy * .38], t];
+  }
+  /* the same seam for any bottom: w = waist point, t = widest (thigh) point, then end points of the straight leg */
+  function bottomSeam(w, t, legPts) {
+    var dy = t[1] - w[1], out = Math.max(0, w[0] - t[0]), c = [w, [w[0] - out * .22, w[1] + dy * .34], [t[0], t[1] - dy * .38], t];
+    var ops = [["M", c[0][0], c[0][1]], ["C", c[1][0], c[1][1], c[2][0], c[2][1], c[3][0], c[3][1]]].concat(roundedLegOps([t].concat(legPts), 14));
+    var x = function (y) {
+      if (y <= t[1]) {
+        var lo = 0, hi = 1, i, m, u, yy;
+        for (i = 0; i < 30; i++) { m = (lo + hi) / 2; u = 1 - m; yy = u * u * u * c[0][1] + 3 * u * u * m * c[1][1] + 3 * u * m * m * c[2][1] + m * m * m * c[3][1]; if (yy < y) lo = m; else hi = m; }
+        m = (lo + hi) / 2; u = 1 - m;
+        return u * u * u * c[0][0] + 3 * u * u * m * c[1][0] + 3 * u * m * m * c[2][0] + m * m * m * c[3][0];
+      }
+      var pts = [t].concat(legPts);
+      for (var k = 0; k < pts.length - 1; k++) if (y >= pts[k][1] && y <= pts[k + 1][1]) return pts[k][0] + (pts[k + 1][0] - pts[k][0]) * (y - pts[k][1]) / (pts[k + 1][1] - pts[k][1]);
+      return pts[pts.length - 1][0];
+    };
+    return { ops: ops, x: x };
+  }
+  function legPoly(P, g) {
+    /* the knee stays on the straight taper from thigh to ankle or hem; a knee pushed outward is what made the legs bow */
+    return [P.thD, g.ankle ? [P.ank[0], P.ysm - 8] : P.hem];
+  }
+  function roundedLegOps(pts, rad) {
+    var ops = [];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      if (!c) { ops.push(["L", b[0], b[1]]); break; }
+      var d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(rad, d1 / 2.2, d2 / 2.2);
+      var p1 = [b[0] + (a[0] - b[0]) * r / d1, b[1] + (a[1] - b[1]) * r / d1], p2 = [b[0] + (c[0] - b[0]) * r / d2, b[1] + (c[1] - b[1]) * r / d2];
+      ops.push(["L", p1[0], p1[1]], ["Q", b[0], b[1], p2[0], p2[1]]);
+    }
+    return ops;
+  }
+  function outerOps(P, g) {
+    var c = seamCurve(P), pts = legPoly(P, g), ops = [["M", c[0][0], c[0][1]], ["C", c[1][0], c[1][1], c[2][0], c[2][1], c[3][0], c[3][1]]];
+    return ops.concat(roundedLegOps(pts, 14));
+  }
   function outerX(P, g, y) {
-    var pts = [[P.waistL, P.yT], [P.hipX, P.yHip], P.th, P.kn];
-    if (g.ankle) pts.push([P.ank[0], P.ysm - 8]);
-    pts.push(P.hem);
-    for (var i = 0; i < pts.length - 1; i++) if (y >= pts[i][1] && y <= pts[i + 1][1]) return pts[i][0] + (pts[i + 1][0] - pts[i][0]) * (y - pts[i][1]) / (pts[i + 1][1] - pts[i][1]);
+    var c = seamCurve(P);
+    if (y <= c[3][1]) {
+      var lo = 0, hi = 1, i, t, u, x, yy;
+      for (i = 0; i < 30; i++) {
+        t = (lo + hi) / 2; u = 1 - t;
+        yy = u * u * u * c[0][1] + 3 * u * u * t * c[1][1] + 3 * u * t * t * c[2][1] + t * t * t * c[3][1];
+        if (yy < y) lo = t; else hi = t;
+      }
+      t = (lo + hi) / 2; u = 1 - t;
+      return u * u * u * c[0][0] + 3 * u * u * t * c[1][0] + 3 * u * t * t * c[2][0] + t * t * t * c[3][0];
+    }
+    var pts = legPoly(P, g).slice(); if (g.ankle) pts.push(P.hem);
+    for (var k = 0; k < pts.length - 1; k++) if (y >= pts[k][1] && y <= pts[k + 1][1]) return pts[k][0] + (pts[k + 1][0] - pts[k][0]) * (y - pts[k][1]) / (pts[k + 1][1] - pts[k][1]);
     return pts[pts.length - 1][0];
   }
   function beltLoop(x, y, h) { return RC("hw", x - 3.5, y - 3, 7, h + 6, 1.5) + E("bt", PD("M", x - 3.5, y - 2, "H", x + 3.5, "M", x - 3.5, y + h + 2, "H", x + 3.5), ' stroke-width="1.4"'); }
@@ -340,8 +395,7 @@ window.Flats = (function () {
       P.ysm = ysm; var ay = ysm; P.ank = [P.inner(ay) - g.ankle * R, ay];
       var cen = P.ank[0] + g.ankle * R / 2, rh = g.C * 2; P.rib = [cen - rh, cen + rh];
     }
-    var outerPts = [[P.waistL, yT], [P.hipX, P.yHip], P.th, P.kn, jog ? [P.ank[0], ysm - 8] : P.hem];
-    var left = crOps(outerPts), outerD = toD(left);
+    var left = outerOps(P, g), outerD = toD(left);
     if (jog) left.push(["L", P.rib[0], ysm], ["L", P.rib[0], yH], ["L", P.rib[1], yH], ["L", P.rib[1], ysm], ["L", P.inner(ysm), ysm - 8]);
     else left.push(["L", P.iHem[0], P.iHem[1]]);
     left.push(["L", P.iKn[0], P.iKn[1]], ["L", CX, yC]);
@@ -514,7 +568,7 @@ window.Flats = (function () {
     anchor: function (kind, name, sku) { var a = build(kind, sku).an[name]; return a ? { x: a[0], y: a[1], back: !!a[2] } : null; },
     viewBox: function (kind) { return build(kind).vb; },
     /* drawing helpers for kinds registered from other files (flats-*.js) */
-    h: { R: R, CX: CX, FULL: FULL, BOTV: BOTV, r1: r1, PD: PD, toD: toD, mirO: mirO, rev: rev, silh: silh, mps: mps, both: both, E: E, RC: RC, CI: CI, RT: RT, FLK: FLK, BT: BT, BTB: BTB, sub: sub, mid: mid, crOps: crOps, dimLine: dimLine, ribBand: ribBand, uCurve: uCurve, neckCrew: neckCrew, mainLabel: mainLabel, printLabel: printLabel, careLabel: careLabel, beltLoop: beltLoop, geoTop: geoTop, sleeveOps: sleeveOps, armD: armD, cuffRib: cuffRib, hemRibParts: hemRibParts, mirArea: mirArea }
+    h: { bottomSeam: bottomSeam, R: R, CX: CX, FULL: FULL, BOTV: BOTV, r1: r1, PD: PD, toD: toD, mirO: mirO, rev: rev, silh: silh, mps: mps, both: both, E: E, RC: RC, CI: CI, RT: RT, FLK: FLK, BT: BT, BTB: BTB, sub: sub, mid: mid, crOps: crOps, dimLine: dimLine, ribBand: ribBand, uCurve: uCurve, neckCrew: neckCrew, mainLabel: mainLabel, printLabel: printLabel, careLabel: careLabel, beltLoop: beltLoop, geoTop: geoTop, sleeveOps: sleeveOps, armD: armD, cuffRib: cuffRib, hemRibParts: hemRibParts, mirArea: mirArea }
   };
 })();
 
