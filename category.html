@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="catalogue.css">
 </head>
 <body data-page="category">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +22,12 @@
     </div>
     <style>.phead > div:first-child{min-width:0}.cat-facts{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:22px 0 0;max-width:760px}.cat-facts div{border-top:1px solid var(--line);padding-top:8px}.cat-facts dt{font:500 12px var(--mono);color:var(--mist);text-transform:uppercase;letter-spacing:.04em}.cat-facts dd{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}</style>
     <div class="styles" id="styles"></div>
-    <p class="preview-note" style="margin:30px 0 72px">Every style takes a sample or a bulk order from 100 pcs. Prices are placeholders for preview. Real rates are confirmed before launch, and every order is confirmed in writing.</p>
+    <section class="prev" id="previews" hidden>
+      <div class="prev__head"><h2>Style previews</h2><p id="prev-p"></p></div>
+      <div class="styles" id="prev-grid"></div>
+      <div class="coll-more" id="more"></div>
+    </section>
+    <p class="preview-note" id="note" style="margin:30px 0 72px"></p>
   </div>
 </main>
 <div id="site-footer"></div>
@@ -32,27 +38,80 @@
 <script src="flats.js"></script>
 <script src="site.js"></script>
 <script src="motion.js"></script>
+<script src="jackets-data.js"></script>
+<script src="hoodies-data.js"></script>
+<script src="pants-data.js"></script>
+<script src="sets-data.js"></script>
+<script src="catalogue.js"></script>
 <script>
 (function () {
-  var D = window.THR, F = window.Flats;
-  var c = D.cat(window.ThrUI.param("cat")) || D.categories[0];
+  var D = window.THR, F = window.Flats, esc = window.ThrUI.esc;
+  /* a category with ready styles (data.js), or one of the newer ones that so far hold style previews only */
+  var id = window.ThrUI.param("cat");
+  var ready = D.cat(id), extra = ready ? null : D.extraCat(id);
+  var c = ready || extra || D.categories[0];
+  var g = window.THR_GROUP(c.id), n = g ? g.items.length : 0;
   document.title = c.name + " | Threadora";
   document.getElementById("crumb").textContent = c.name;
   document.getElementById("h1").textContent = c.name;
   document.getElementById("blurb").textContent = c.blurb;
-  document.getElementById("head-flat").innerHTML = window.ThrUI.leadSvg(c);
+  document.querySelector(".phead").style.setProperty("--dye", c.dye); window.Motion.accent(c.dye, c.dyeText);
+
+  function fact(r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }
   function fromFact(c) {
     var P = D.pricing, f = P && P.enabled ? P.fromPrice(c.id) : null; if (!f) return [];
     return [["Price", "From " + P.fmt(f.perPiece) + " per piece at " + f.qty.toLocaleString("en-US") + "+ " + window.ThrUI.priceTag() + "<br><span class='mist'>" + P.banner + "</span>"]];
   }
-  var mine = D.styles.filter(function (s) { return s.cat === c.id; });
-  document.getElementById("facts").innerHTML = [["Styles", mine.length + (mine.length === 1 ? " ready style" : " ready styles")], ["Fabrics", window.ThrUI.fabricNames(c).join("; ")], ["Sizes", window.ThrUI.sizesText(c) + (window.ThrUI.oneSize(c) ? ", one quantity per colour" : "")], ["Good for", c.uses]].concat(fromFact(c)).map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
-  document.querySelector(".phead").style.setProperty("--dye", c.dye); window.Motion.accent(c.dye, c.dyeText);
-  var html = D.styles.filter(function (s) { return s.cat === c.id; }).map(function (s) { return window.ThrUI.styleCard(s, { price: true }); }).join("");
-  html += '<a class="card card--own" style="--dye:' + c.dye + '" href="custom.html?cat=' + c.id + '"><div class="card__art"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></div>' +
-    '<div class="card__body"><span class="tag tag--dye">Your own style</span><h3>Your own ' + c.name.toLowerCase() + '</h3><p>Upload your design, cutting pattern or tech pack, or have us develop the style from a brief.</p>' +
-    '<div class="card__meta"><span>Reviewed before it is quoted</span></div></div></a>';
-  document.getElementById("styles").innerHTML = html;
+
+  if (extra) {
+    /* previews only: a photo in the header, no ready styles yet */
+    var lead = g.items[Math.floor(Math.random() * n)];
+    var art = document.getElementById("head-flat"); art.classList.add("phead__art--photo");
+    art.innerHTML = '<img src="' + lead.frontM + '" alt="" width="720" height="900" decoding="async">';
+    document.getElementById("facts").innerHTML = [
+      ["Styles", n + (n === 1 ? " style preview" : " style previews") + ", shown front and back"],
+      ["Order", "Sample first, bulk from " + D.rules.moq + " pcs per style"],
+      ["Fabric and look", "Confirmed on the sample"]
+    ].map(fact).join("");
+    document.getElementById("styles").style.display = "none";
+  } else {
+    document.getElementById("head-flat").innerHTML = window.ThrUI.leadSvg(c);
+    var mine = D.styles.filter(function (s) { return s.cat === c.id; });
+    document.getElementById("facts").innerHTML = [
+      ["Styles", mine.length + (mine.length === 1 ? " ready style" : " ready styles") + (n ? " and " + n + (n === 1 ? " style preview" : " style previews") : "")],
+      ["Fabrics", window.ThrUI.fabricNames(c).join("; ")],
+      ["Sizes", window.ThrUI.sizesText(c) + (window.ThrUI.oneSize(c) ? ", one quantity per colour" : "")],
+      ["Good for", c.uses]
+    ].concat(fromFact(c)).map(fact).join("");
+    var html = mine.map(function (s) { return window.ThrUI.styleCard(s, { price: true }); }).join("");
+    html += '<a class="card card--own" style="--dye:' + c.dye + '" href="custom.html?cat=' + c.id + '"><div class="card__art"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></div>' +
+      '<div class="card__body"><span class="tag tag--dye">Your own style</span><h3>Your own ' + c.name.toLowerCase() + '</h3><p>Upload your design, cutting pattern or tech pack, or have us develop the style from a brief.</p>' +
+      '<div class="card__meta"><span>Reviewed before it is quoted</span></div></div></a>';
+    document.getElementById("styles").innerHTML = html;
+  }
+
+  /* the found styles that belong to this category */
+  if (g) {
+    var sec = document.getElementById("previews"); sec.hidden = false;
+    document.getElementById("prev-p").textContent = (extra ? c.name : "More " + c.name.toLowerCase()) + " we can make, shown from the front and the back. Look and fabric are confirmed on the sample, and the tech pack is built with you.";
+    var grid = document.getElementById("prev-grid");
+    grid.innerHTML = g.items.map(function (it) { return window.THR_PREVIEW_CARD(it, c.dye); }).join("");
+    window.THR_BIND_PREVIEWS(grid);
+    if (extra) {
+      document.getElementById("more").innerHTML = '<div><h2>Like one of these?</h2><div class="coll-row"><a class="btn" href="design.html">Design a new style</a><a class="btn btn--paper" href="quote.html">Start a quote</a></div></div>';
+    }
+    /* a link like category.html?cat=jackets#jk08 opens at that style */
+    var hit = (location.hash || "").slice(1), el = hit && document.getElementById(hit);
+    if (el && el.classList.contains("cph")) {
+      el.classList.add("is-hit");
+      requestAnimationFrame(function () { el.scrollIntoView({ block: "center" }); });
+    } else if (hit === "previews") {
+      requestAnimationFrame(function () { sec.scrollIntoView({ block: "start" }); });
+    }
+  }
+  document.getElementById("note").textContent = extra
+    ? "These are style previews. Look and fabric are confirmed on the sample, and the tech pack for each style is built with you. Bulk orders start at " + D.rules.moq + " pcs per style."
+    : "Every style takes a sample or a bulk order from 100 pcs. Prices are placeholders for preview. Real rates are confirmed before launch, and every order is confirmed in writing.";
 })();
 </script>
 </body>

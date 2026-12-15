@@ -255,6 +255,11 @@
 <script src="can-make.js"></script>
 <script src="brands.js"></script>
 <script src="style-photos.js"></script>
+<script src="jackets-data.js"></script>
+<script src="hoodies-data.js"></script>
+<script src="pants-data.js"></script>
+<script src="sets-data.js"></script>
+<script src="catalogue.js"></script>
 <script src="flats.js"></script>
 <script src="site.js"></script>
 <script src="motion.js"></script>
@@ -279,20 +284,30 @@
   $("f-styles").textContent = D.styles.length + " ready styles";
   $("f-lines").textContent = "in " + cats.length + " product lines";
 
-  /* ---------- what we make: illustration cards ----------
-     Each card is a dark surface with the lead style's drawing, big and cropped by the corner. */
+  /* ---------- what we make: one card per category ----------
+     Each card is a dark surface with a photo tile: the front of one style, and the back on hover.
+     The 15 categories with ready styles come first (data.js), then the newer ones that so far hold
+     style previews only (jeans, vests, jumpsuits and sets). The photo styles are filed in catalogue.js. */
   var TONES = [["#14171C", "#222831"], ["#171B21", "#262D37"], ["#191D24", "#29313C"], ["#1B2028", "#2D3541"]], REDCARD = ["#D82C27", "#B1221E"];
   function tone(i) { return i === 0 ? REDCARD : TONES[(i - 1) % TONES.length]; }
-  function glyph(id) { return D.glyph(id); }
-  $("make-p").textContent = D.styles.length + " ready styles in " + cats.length + " product lines. Order a sample, or bulk from 100 pcs.";
-  $("make-grid").innerHTML = cats.map(function (c, i) {
-    var all = stylesOf(c), lead = all[0], t = tone(i), n = all.length;
-    var art = '<div class="mkc__art" aria-hidden="true">' + F.svg(lead.kind || c.kind, { fill: i === 0 ? "#B1221E" : t[1], label: lead.name, sku: lead.sku }) + '</div>';
-    var dots = (lead.colours || []).slice(0, 4).map(function (id) { return '<i style="background:' + D.colour(id).hex + '"></i>'; }).join("");
+  var lines = cats.concat(D.extraCategories);
+  function previewsOf(c) { var g = window.THR_GROUP && window.THR_GROUP(c.id); return g ? g.items.length : 0; }
+  var nPrev = lines.reduce(function (a, c) { return a + previewsOf(c); }, 0);
+  $("f-lines").textContent = "in " + lines.length + " product lines";
+  $("make-p").textContent = D.styles.length + " ready styles and " + nPrev + " style previews in " + lines.length + " product lines. Order a sample, or bulk from 100 pcs.";
+  $("make-grid").innerHTML = lines.map(function (c, i) {
+    var ready = !!D.cat(c.id), all = ready ? stylesOf(c) : [], lead = all[0], t = tone(i), n = all.length, p = previewsOf(c);
+    var ph = (window.THR_CARDPHOTO || {})[c.id];
+    var art = ph
+      ? '<div class="mkc__art mkc__art--photo" aria-hidden="true"><img class="f" src="' + ph[0] + '" alt="" width="720" height="900" loading="lazy" decoding="async"><img class="b" src="' + ph[1] + '" alt="" width="720" height="900" loading="lazy" decoding="async"></div>'
+      : '<div class="mkc__art" aria-hidden="true">' + F.svg(lead.kind || c.kind, { fill: i === 0 ? "#B1221E" : t[1], label: lead.name, sku: lead.sku }) + '</div>';
+    var dots = lead ? (lead.colours || []).slice(0, 4).map(function (id) { return '<i style="background:' + D.colour(id).hex + '"></i>'; }).join("") : "";
+    var count = n ? n + " ready " + (n === 1 ? "style" : "styles") : p + " style " + (p === 1 ? "preview" : "previews");
+    var more = n && p ? '<span class="mkc__pv">+ ' + p + ' style ' + (p === 1 ? "preview" : "previews") + '</span>' : "";
     return '<a class="mkc' + (i === 0 ? ' mkc--red' : '') + ' reveal" style="--bg:' + t[0] + ';--sil:' + t[1] + ';--rd:' + ((i % 3) * .08) + 's" href="category.html?cat=' + encodeURIComponent(c.id) + '">' +
       art +
       '<h3>' + esc(c.name) + '</h3>' +
-      '<div class="mkc__foot"><p>' + esc(c.blurb || c.what) + '</p><span class="mkc__n">From 100 pcs <span class="mkc__dots">' + dots + '</span></span><span class="mkc__go">' + n + ' ready ' + (n === 1 ? "style" : "styles") + ' ' + A + '</span></div></a>';
+      '<div class="mkc__foot"><p>' + esc(c.blurb || c.what) + '</p><span class="mkc__n">From 100 pcs <span class="mkc__dots">' + dots + '</span></span><span class="mkc__go">' + count + ' ' + A + '</span>' + more + '</div></a>';
   }).join("");
 
   /* ---------- design service: three drawings (tech pack, pattern, sample), tabs + one run-through when it scrolls into view ---------- */
@@ -447,11 +462,6 @@
   });
 })();
 </script>
-<script src="jackets-data.js"></script>
-<script src="hoodies-data.js"></script>
-<script src="pants-data.js"></script>
-<script src="sets-data.js"></script>
-<script src="catalogue.js"></script>
 <script src="hero-photo.js"></script>
 <script src="home-plus.js"></script>
 </body>

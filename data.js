@@ -183,6 +183,18 @@ window.THR = (function () {
       fabrics: ["twill", "fleece", "terry", "perf"], sizes: TOPS, placements: placementsBottom, top: false }
   ];
 
+  /* Categories that so far hold style previews only (catalogue.js), with no ready styles, SKUs or prices yet.
+     Kept apart from `categories` on purpose: pricing, rates, the studio and quotes read `categories`, and none
+     of them has numbers for these lines. `glyph` borrows the closest silhouette for the products menu. */
+  var extraCategories = [
+    { id: "jeans", name: "Jeans", glyph: "trousers", dye: "#1A2433", dyeText: "#F3F4F6",
+      blurb: "Barrel, wide-leg and wrap jeans in washed, light and raw denim." },
+    { id: "vests", name: "Vests", glyph: "jackets", dye: "#2B2622", dyeText: "#F3F4F6",
+      blurb: "Sleeveless layers, from plush panelled vests to other warm styles." },
+    { id: "sets", name: "Jumpsuits and sets", glyph: "hoodies", dye: "#25211A", dyeText: "#F3F4F6",
+      blurb: "Hooded jumpsuits and matching sets, made as one piece or as a pair." }
+  ];
+
   /* Fixed-style items. Names are plain descriptions, not brand names. */
   var styles = [
     { sku: "THR-T01", cat: "tees", kind: "tee",      name: "Classic crew tee",        desc: "Crew neck, short sleeve, regular fit.", fabric: "cj", gsm: 180, colours: ["black", "white", "navy", "grey"] },
@@ -345,7 +357,9 @@ window.THR = (function () {
     colours: colours, fabrics: fabrics, categories: categories, styles: styles,
     decorations: decorations, labels: labels, packs: packs, routes: routes, rules: rules,
     proof: proof, topSellers: topSellers, process: process, faq: faq,
+    extraCategories: extraCategories,
     cat: function (id) { return categories.filter(function (c) { return c.id === id; })[0]; },
+    extraCat: function (id) { return extraCategories.filter(function (c) { return c.id === id; })[0]; },
     style: function (sku) { return styles.filter(function (s) { return s.sku === sku; })[0]; },
     colour: function (id) { return colours.filter(function (c) { return c.id === id; })[0] || customColour(id); },
     customColour: makeCustomColour,

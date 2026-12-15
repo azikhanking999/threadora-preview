@@ -5,106 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Styles | Threadora</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<style>
-  .phead > div:first-child { min-width: 0; }
-  .cat-facts { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin: 22px 0 0; max-width: 760px; }
-  .cat-facts div { border-top: 1px solid var(--line); padding-top: 8px; }
-  .cat-facts dt { font: 500 12px var(--mono); color: var(--mist); text-transform: uppercase; letter-spacing: .04em; }
-  .cat-facts dd { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
-  .phead__art--photo { padding: 0; background: #E6E3E0; aspect-ratio: 4 / 5; }
-  .phead__art--photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  /* one photo card: front and back of the same style, switched by the two buttons */
-  .cph { cursor: default; }
-  .cph:hover { transform: none; }
-  .cph .cph__art { padding: 0; background: #E6E3E0; aspect-ratio: 4 / 5; border-bottom: 1px solid var(--line); cursor: pointer; }
-  .cph__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .45s var(--out, ease); }
-  .cph__img--b { opacity: 0; }
-  .cph.is-back .cph__img--f { opacity: 0; }
-  .cph.is-back .cph__img--b { opacity: 1; }
-  .cph__seg { position: absolute; z-index: 2; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(244, 244, 242, .88); border: 1px solid rgba(18, 18, 20, .12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .cph__seg button { all: unset; box-sizing: border-box; cursor: pointer; font: 500 12px var(--mono); color: #4A4A50; padding: 5px 13px; border-radius: 999px; }
-  .cph__seg button[aria-pressed="true"] { background: #121214; color: #F4F4F2; }
-  .cph__seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .coll-more { margin: 34px 0 0; display: grid; gap: 22px; }
-  .coll-more h2 { font-size: 22px; letter-spacing: -.02em; }
-  .coll-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .coll-row .btn { text-decoration: none; }
-  @media (prefers-reduced-motion: reduce) { .cph__img { transition: none; } }
-</style>
-</head>
-<body data-page="category">
-<a class="skip" href="#main">Skip to content</a>
-<div id="site-header"></div>
-<main id="main">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="crumb"></span></nav>
-    <div class="phead">
-      <div><h1 id="h1"></h1><p id="blurb"></p><dl class="cat-facts" id="facts"></dl></div>
-      <div class="phead__art phead__art--photo" id="head-art" aria-hidden="true"></div>
-    </div>
-    <div class="styles" id="styles"></div>
-    <div class="coll-more" id="more"></div>
-    <p class="preview-note" style="margin:30px 0 72px">These are style previews. Look and fabric are confirmed on the sample, and the tech pack for each style is built with you. Bulk orders start at 100 pcs per style.</p>
-  </div>
-</main>
-<div id="site-footer"></div>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="data.js"></script>
-<script src="pricing.js"></script>
-<script src="style-photos.js"></script>
-<script src="flats.js"></script>
-<script src="site.js"></script>
-<script src="motion.js"></script>
-<script src="jackets-data.js"></script>
-<script src="hoodies-data.js"></script>
-<script src="pants-data.js"></script>
-<script src="sets-data.js"></script>
-<script src="catalogue.js"></script>
+<!-- Old link. The found styles now sit on the category pages (category.html?cat=...). -->
 <script>
 (function () {
-  var D = window.THR, esc = window.ThrUI.esc;
-  var G = window.THR_GROUPS, g = window.THR_GROUP(window.ThrUI.param("g")) || G[0];
-  document.title = g.name + " | Threadora";
-  document.getElementById("crumb").textContent = g.name;
-  document.getElementById("h1").textContent = g.name;
-  document.getElementById("blurb").textContent = g.blurb;
-  var n = g.items.length, lead = g.items[Math.floor(Math.random() * n)];
-  document.getElementById("head-art").innerHTML = '<img src="' + lead.frontM + '" alt="" width="720" height="900" decoding="async">';
-  var rel = g.related.map(function (r) { return D.cat(r[0]) ? '<a href="category.html?cat=' + r[0] + '">' + esc(r[1]) + '</a>' : ""; }).filter(Boolean).join(", ");
-  document.getElementById("facts").innerHTML = [
-    ["Styles", n + (n === 1 ? " style" : " styles") + " shown front and back"],
-    ["Order", "Sample first, bulk from " + D.rules.moq + " pcs per style"],
-    ["Fabric and look", "Confirmed on the sample"]
-  ].concat(rel ? [["Ready styles with tech packs", rel]] : []).map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
-  document.querySelector(".phead").style.setProperty("--dye", g.dye); window.Motion.accent(g.dye, "#F3F4F6");
-
-  document.getElementById("styles").innerHTML = g.items.map(function (it) {
-    return '<article class="card cph" style="--dye:' + g.dye + '"><div class="card__art cph__art">' +
-      '<img class="cph__img cph__img--f" src="' + it.frontM + '" alt="' + esc(it.name + ", " + it.colour + ", front view") + '" width="720" height="900" loading="lazy" decoding="async">' +
-      '<img class="cph__img cph__img--b" src="' + it.backM + '" alt="' + esc(it.name + ", " + it.colour + ", back view") + '" width="720" height="900" loading="lazy" decoding="async">' +
-      '<div class="cph__seg" role="group" aria-label="View of ' + esc(it.name) + '"><button type="button" aria-pressed="true" data-v="f">Front</button><button type="button" aria-pressed="false" data-v="b">Back</button></div></div>' +
-      '<div class="card__body"><span class="tag tag--dye">Style preview</span><h3>' + esc(it.name) + '</h3><p>' + esc(it.colour) + '</p>' +
-      '<div class="card__meta"><span>' + esc(it.line) + '</span></div></div></article>';
-  }).join("");
-  function setView(card, back) {
-    card.classList.toggle("is-back", back);
-    [].forEach.call(card.querySelectorAll(".cph__seg button"), function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-v") === "b") === back)); });
-  }
-  document.getElementById("styles").addEventListener("click", function (e) {
-    var card = e.target.closest(".cph"); if (!card) return;
-    var b = e.target.closest(".cph__seg button");
-    if (b) { setView(card, b.getAttribute("data-v") === "b"); return; }
-    if (e.target.closest(".cph__art")) setView(card, !card.classList.contains("is-back"));
-  });
-
-  var others = G.filter(function (x) { return x.id !== g.id; }).map(function (x) { return '<a class="btn btn--paper btn--sm" href="collection.html?g=' + x.id + '">' + esc(x.name) + '</a>'; }).join("");
-  document.getElementById("more").innerHTML =
-    '<div><h2>Like one of these?</h2><div class="coll-row"><a class="btn" href="design.html">Design a new style</a><a class="btn btn--paper" href="quote.html">Start a quote</a></div></div>' +
-    '<div><h2>More styles</h2><div class="coll-row">' + others + '</div></div>';
+  var g = new URLSearchParams(location.search).get("g");
+  /* the first four groups were split by garment: pants became jeans, trousers and sweatpants */
+  var to = { jackets: "jackets", hoodies: "hoodies", pants: "jeans", sets: "sets" }[g] || g || "jackets";
+  location.replace("category.html?cat=" + encodeURIComponent(to) + "#previews");
 })();
 </script>
-</body>
+<noscript><meta http-equiv="refresh" content="0; url=category.html?cat=jackets"></noscript>
+</head>
+<body><p><a href="category.html?cat=jackets">Go to the styles</a></p></body>
 </html>

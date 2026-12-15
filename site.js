@@ -377,7 +377,10 @@
   function header() {
     var tiles = D.categories.map(function (c) {
       return '<a href="category.html?cat=' + c.id + '" style="--dye:' + c.dye + '">' + (D.glyph ? D.glyph(c.id, "mega__glyph") : leadSvg(c)) + '<span><b>' + c.name + '</b><small>' + D.styles.filter(function (s) { return s.cat === c.id; }).length + ' ready styles</small></span></a>';
+    }).join("") + (D.extraCategories || []).map(function (c) {
+      return '<a href="category.html?cat=' + c.id + '" style="--dye:' + c.dye + '">' + (D.glyph ? D.glyph(c.glyph || c.id, "mega__glyph") : "") + '<span><b>' + c.name + '</b><small>Style previews</small></span></a>';
     }).join("");
+    var extras = D.extraCategories || [], nCat = D.categories.length + extras.length;
     return '<div class="testbar">Preview in test mode: nothing is sent or stored on a server. Items marked as placeholders are confirmed before launch.</div>' +
       '<header class="hdr" id="hdr"><div class="wrap"><div class="hdr__in">' +
       '<a class="logo" href="index.html" aria-label="Threadora home">threadora<i>.</i></a>' +
@@ -393,13 +396,13 @@
       '<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">' + menuIco + '</button></div>' +
       '</div></div></header>' +
       '<div class="menu on-ink" id="menu" aria-label="Menu" role="dialog" aria-modal="true"><div class="wrap"><div class="menu__top"><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><button class="menu__x" type="button" aria-label="Close menu">' + closeIco + '</button></div>' +
-      '<ul>' + D.categories.map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
-      '<li><a href="studio.html" style="--c:#FFC62E;--i:' + D.categories.length + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#2FD6A0;--i:' + (D.categories.length + 1) + '"><i></i>Your own style</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (D.categories.length + 2) + '"><i></i>Your quote</a></li></ul>' +
+      '<ul>' + D.categories.concat(extras).map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
+      '<li><a href="studio.html" style="--c:#FFC62E;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#2FD6A0;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 2) + '"><i></i>Your quote</a></li></ul>' +
       '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices shown as you order, confirmed in your written quote.</p></div></div>';
   }
 
   function footer() {
-    var links = D.categories.map(function (c) { return '<li><a href="category.html?cat=' + c.id + '">' + c.name + '</a></li>'; }).join("");
+    var links = D.categories.concat(D.extraCategories || []).map(function (c) { return '<li><a href="category.html?cat=' + c.id + '">' + c.name + '</a></li>'; }).join("");
     var cols = D.categories.map(function (c) { return c.dye; });
     var big = "threadora".split("").map(function (ch, i) { return '<span style="--c:' + cols[i % cols.length] + '">' + ch + '</span>'; }).join("");
     return '<footer class="ftr on-ink"><div class="wrap"><div class="ftr__big" aria-hidden="true">' + big + '</div><div class="ftr__grid">' +

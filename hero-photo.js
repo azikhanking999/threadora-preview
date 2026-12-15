@@ -1,7 +1,7 @@
 /* Home hero photo stage: one style at a time, front and back side by side.
    Data: window.THR_GROUPS (catalogue.js, built from jackets-data.js, hoodies-data.js, pants-data.js,
    sets-data.js). The styles are shown in a random order on every visit, and the button under the
-   picture opens the category page (collection.html) of the style on show. Plays one pass, then stops.
+   picture opens the category page (category.html) of the style on show, scrolled to that style. Plays one pass, then stops.
    Stops for good on any click or key, pauses while the pointer or focus is on it,
    and does not auto-play with reduced motion. */
 (function () {
@@ -71,7 +71,7 @@
     front = front ? 0 : 1;
     nm.textContent = j.name; sub.textContent = j.colour + ". Look and fabric are confirmed on the sample.";
     cnt.textContent = names[j.gid] || j.group;
-    if (go) { go.href = "collection.html?g=" + encodeURIComponent(j.gid); go.textContent = "See all " + j.group; }
+    if (go) { go.href = "category.html?cat=" + encodeURIComponent(j.gid) + "#" + j.id; go.textContent = "See all " + j.group; }
     btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     var on = btns[i];
     if (on && strip.scrollWidth > strip.clientWidth) { var l = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2; strip.scrollTo({ left: l, behavior: instant || reduce ? "auto" : "smooth" }); }
