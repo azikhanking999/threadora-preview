@@ -45,9 +45,9 @@
   /* ---------- network route: factories, our check, four markets ---------- */
   var fig = $("net-fig");
   if (fig) {
-    var CHECK = '<circle r="13" fill="none" stroke="#FF4A43" stroke-width="2"/><path d="M-6 0l4.6 4.8 8.2-9.6" fill="none" stroke="#FF4A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    var CHECK = '<circle r="13" fill="none" stroke="#E0B27A" stroke-width="2"/><path d="M-6 0l4.6 4.8 8.2-9.6" fill="none" stroke="#E0B27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
     function pill(x, y, w, h, t, sub, d, cls) {
-      return '<g class="pop" style="--d:' + d + 's"><rect class="' + (cls || "pill") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2 > 26 ? 18 : h / 2) + '"/><circle cx="' + (x + 24) + '" cy="' + (y + h / 2) + '" r="5" fill="#FF4A43"/>' +
+      return '<g class="pop" style="--d:' + d + 's"><rect class="' + (cls || "pill") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2 > 26 ? 18 : h / 2) + '"/><circle cx="' + (x + 24) + '" cy="' + (y + h / 2) + '" r="5" fill="#E0B27A"/>' +
         '<text class="t-h" style="font-size:' + (sub ? 22 : 21) + 'px" x="' + (x + 42) + '" y="' + (y + h / 2 + (sub ? -2 : 7)) + '">' + t + '</text>' + (sub ? '<text class="mono" x="' + (x + 42) + '" y="' + (y + h / 2 + 17) + '">' + sub + "</text>" : "") + "</g>";
     }
     function path(d, delay, mv) {

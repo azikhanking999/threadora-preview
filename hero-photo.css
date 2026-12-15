@@ -1,14 +1,14 @@
 /* Home hero: studio photo stage (front and back of one style; jackets and coats, then hoodies and zip-ups).
-   Replaces the line-drawing stage. Uses the site tokens, one red accent. */
+   Replaces the line-drawing stage. Uses the site tokens, one walnut accent. */
 .pstage { position: relative; display: grid; gap: 12px; }
-.pstage__bg { position: relative; background: #E6E3E0; border-radius: 24px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); isolation: isolate; }
+.pstage__bg { position: relative; background: #E6E3E0; border-radius: 24px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 40px 80px -44px rgba(60, 38, 22, .45); isolation: isolate; }
 .pstage__pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 8 / 5; }
 .pstage__slot { position: relative; margin: 0; overflow: hidden; }
-.pstage__slot + .pstage__slot::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 1px; background: rgba(18, 18, 20, .09); z-index: 2; }
+.pstage__slot + .pstage__slot::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 1px; background: rgba(43, 27, 17, .09); z-index: 2; }
 .pstage__slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; will-change: opacity, transform; }
 .pstage__slot img.is-out { opacity: 0; }
-.pstage__side { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font: 500 11.5px var(--mono); color: #4A4A50; background: rgba(244, 244, 242, .82); border: 1px solid rgba(18, 18, 20, .1); border-radius: 999px; padding: 4px 11px; }
-.pstage__tag { position: absolute; z-index: 4; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: #1B1F27; background: rgba(244, 244, 242, .86); border: 1px solid rgba(18, 18, 20, .12); border-radius: 999px; padding: 6px 12px 6px 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pstage__side { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font: 500 11.5px var(--mono); color: #4A4A50; background: rgba(244, 244, 242, .82); border: 1px solid rgba(43, 27, 17, .1); border-radius: 999px; padding: 4px 11px; }
+.pstage__tag { position: absolute; z-index: 4; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: #2B1B11; background: rgba(248, 243, 234, .86); border: 1px solid rgba(43, 27, 17, .12); border-radius: 999px; padding: 6px 12px 6px 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .pstage__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .pstage__cap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .pstage__cap small { font: 500 12px var(--mono); color: var(--mist); display: block; }

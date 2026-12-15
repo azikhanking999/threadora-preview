@@ -27,7 +27,7 @@
   function meta(id) { return (D.cat && D.cat(id)) || (D.extraCat && D.extraCat(id)) || null; }
 
   window.THR_GROUPS = ORDER.map(function (id) {
-    var m = meta(id) || { name: id, dye: "#1B2233", blurb: "" };
+    var m = meta(id) || { name: id, dye: "#E1D0B4", blurb: "" };
     var items = ALL.filter(function (it) { return CAT[it.id] === id; });
     items.forEach(function (it) { it.gid = id; it.group = m.name.toLowerCase(); });
     return { id: id, name: m.name, group: m.name.toLowerCase(), items: items, dye: m.dye, blurb: m.blurb, extra: !(D.cat && D.cat(id)) };

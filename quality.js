@@ -6,7 +6,7 @@
    The wording is preview wording: the checks and standards are confirmed with each partner factory before launch. */
 (function () {
   var host = document.getElementById("q-scene"); if (!host) return;
-  var RED = "#E5322D", INK = "#C9CDD6", MUT = "#8F97A6", F1 = "#1B1F27", F2 = "#2A2F3B", BG = "#14171D", WH = "#F3F4F6";
+  var RED = "#E0B27A", INK = "#D9CBB5", MUT = "#B09A80", F1 = "#3A281B", F2 = "#4A3322", BG = "#2B1B11", WH = "#F3EADB";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 
@@ -21,7 +21,7 @@
     return Fd("<" + tag + attrs(o1) + "/>", a + (b - a) * .35, b) + D(tag, o2, a, b);
   }
   function T(x, y, txt, a, b, anchor) { return Fd('<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '" font-family="IBM Plex Mono, monospace" font-size="11" fill="' + MUT + '" stroke="none">' + txt + "</text>", a, b); }
-  function card() { return '<rect x="14" y="14" width="452" height="332" rx="20" fill="' + BG + '" stroke="#262B34" stroke-width="1.5"/>'; }
+  function card() { return '<rect x="14" y="14" width="452" height="332" rx="20" fill="' + BG + '" stroke="#47301F" stroke-width="1.5"/>'; }
   function svg(inner) { return '<svg viewBox="0 0 480 360" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + card() + inner + "</svg>"; }
 
   /* ---------- scene 1: the fabric ---------- */
@@ -88,7 +88,7 @@
     S("path", { d: "M222 114H326V234H222Z" }, "rgba(201,205,214,.05)", .3, .5) + D("path", { d: "M222 130H326", opacity: .6, "stroke-width": 1.6 }, .4, .5) +
     Fd('<rect x="244" y="156" width="60" height="60" rx="6" fill="' + F2 + '" stroke="' + INK + '" stroke-width="1.8"/>', .4, .52) + D("rect", { x: 258, y: 134, width: 32, height: 14, rx: 3, stroke: RED, "stroke-width": 1.6 }, .45, .55) +
     D("path", { d: "M334 172H352M344 164L352 172L344 180" }, .5, .62) +
-    S("path", { d: "M405 128L452 150L405 172L358 150Z" }, "#242935", .55, .78) + S("path", { d: "M358 150L405 172V226L358 204Z" }, F1, .55, .78) + S("path", { d: "M405 172L452 150V204L405 226Z" }, "#161920", .55, .78) +
+    S("path", { d: "M405 128L452 150L405 172L358 150Z" }, "#47301F", .55, .78) + S("path", { d: "M358 150L405 172V226L358 204Z" }, F1, .55, .78) + S("path", { d: "M405 172L452 150V204L405 226Z" }, "#32211A", .55, .78) +
     D("path", { d: "M428 139L381 161", stroke: RED, "stroke-width": 7 }, .75, .88) +
     '<clipPath id="q5c"><rect data-k="w" data-a=".62" data-b="1" data-w="372" x="60" y="266" width="0" height="60"/></clipPath>' +
     '<path d="M72 292H432" stroke="' + MUT + '" stroke-width="2.4" stroke-dasharray="2 9" clip-path="url(#q5c)"/>' +
