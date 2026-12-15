@@ -573,4 +573,4 @@ window.Flats = (function () {
 })();
 
 /* extra garment kinds live in their own files, loaded right after this one */
-if (typeof document !== "undefined" && document.currentScript) { ["flats-tops.js", "flats-outer.js", "flats-carry.js"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }
+if (typeof document !== "undefined" && document.currentScript) { ["flats-tops.js?v=d7e407fd", "flats-outer.js?v=388776e4", "flats-carry.js?v=5af91144"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }
