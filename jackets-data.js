@@ -25,6 +25,13 @@
     item(8, "Cropped denim trucker jacket", "Dusty pink", "Denim"),
     item(9, "Cropped drawcord zip jacket", "Soft pink", "Zip jacket"),
     item(10, "Rib knit zip jacket", "Bubblegum pink", "Knit"),
-    item(11, "Funnel-neck fleece jacket", "Blush pink", "Fleece")
+    item(11, "Funnel-neck fleece jacket", "Blush pink", "Fleece"),
+    item(12, "Cropped zip denim jacket", "Washed blue", "Denim"),
+    item(13, "Panelled plush vest", "Soft taupe", "Plush"),
+    item(14, "Knit bomber with plush collar", "Cream and brown", "Knit"),
+    item(15, "Cropped belted trench", "Camel", "Wool look"),
+    item(16, "Cropped belted wrap jacket", "Camel", "Wool look"),
+    item(17, "Cropped wrap jacket", "Tobacco brown", "Wool look"),
+    item(18, "Cropped pile-trim jacket", "Pistachio green", "Suede look")
   ];
 })();

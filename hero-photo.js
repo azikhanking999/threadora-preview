@@ -1,11 +1,37 @@
 /* Home hero photo stage: one style at a time, front and back side by side.
-   Data: window.THR_JACKETS (jackets-data.js) then window.THR_HOODIES (hoodies-data.js),
-   each item carries its group name. Plays one pass through the set, then stops.
+   Data: window.THR_GROUPS (catalogue.js, built from jackets-data.js, hoodies-data.js, pants-data.js,
+   sets-data.js). The styles are shown in a random order on every visit, and the button under the
+   picture opens the category page (collection.html) of the style on show. Plays one pass, then stops.
    Stops for good on any click or key, pauses while the pointer or focus is on it,
    and does not auto-play with reduced motion. */
 (function () {
-  var J = [].concat(window.THR_JACKETS || [], window.THR_HOODIES || []), root = document.getElementById("pstage");
+  var G = window.THR_GROUPS || [];
+  var J = G.reduce(function (a, g) { return a.concat(g.items); }, []), root = document.getElementById("pstage");
   if (!J || !J.length || !root) return;
+  var names = {}; G.forEach(function (g) { names[g.id] = g.name; });
+
+  // random order on every visit: shuffle each group, then deal from the groups at random (weighted by
+  // how many styles each has left) and never take the same group twice in a row unless only one is left
+  (function () {
+    var pools = {}, order = [], last = null, left = J.length;
+    J.forEach(function (x) { (pools[x.gid] = pools[x.gid] || []).push(x); });
+    Object.keys(pools).forEach(function (k) {
+      var p = pools[k];
+      for (var s = p.length - 1; s > 0; s--) { var r = Math.floor(Math.random() * (s + 1)), t = p[s]; p[s] = p[r]; p[r] = t; }
+    });
+    // the first style is any of the styles with equal chance
+    var f = J[Math.floor(Math.random() * J.length)];
+    pools[f.gid].splice(pools[f.gid].indexOf(f), 1); order.push(f); last = f.gid; left--;
+    while (left) {
+      var keys = Object.keys(pools).filter(function (k) { return pools[k].length && k !== last; });
+      if (!keys.length) keys = Object.keys(pools).filter(function (k) { return pools[k].length; });
+      var wt = function (k) { return pools[k].length * pools[k].length; };   // squared, so a big group is not left to clump at the end
+      var total = keys.reduce(function (n, k) { return n + wt(k); }, 0), pick = keys[0], x = Math.random() * total;
+      for (var i = 0; i < keys.length; i++) { x -= wt(keys[i]); if (x < 0) { pick = keys[i]; break; } }
+      order.push(pools[pick].pop()); last = pick; left--;
+    }
+    J = order;
+  })();
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DUR = 4000;
   var imgF = [document.getElementById("ps-f0"), document.getElementById("ps-f1")];
@@ -13,16 +39,10 @@
   var strip = document.getElementById("ps-strip"), nm = document.getElementById("ps-name"), sub = document.getElementById("ps-sub"), cnt = document.getElementById("ps-count");
   var cur = -1, front = 0, timer = 0, paused = false, stopped = false;
 
-  // position of style i inside its own group, e.g. "3 of 5 in hoodies and zip-ups"
-  function groupPos(i) {
-    var g = J[i].group, pos = 0, size = 0;
-    J.forEach(function (x, k) { if (x.group === g) { size++; if (k <= i) pos++; } });
-    return pos + " of " + size + " in " + g;
-  }
+  var go = document.getElementById("ps-go");
 
   strip.innerHTML = J.map(function (j, i) {
-    var start = i && j.group !== J[i - 1].group ? ' class="is-gstart"' : "";
-    return '<button type="button"' + start + ' aria-pressed="false" data-i="' + i + '" aria-label="' + j.name + ", " + j.group + '"><img src="' + j.thumb + '" alt="" width="360" height="450" loading="lazy" decoding="async"></button>';
+    return '<button type="button" aria-pressed="false" data-i="' + i + '" aria-label="' + j.name + ", " + j.colour + ", " + j.group + '"><img src="' + j.thumb + '" alt="" width="360" height="450" loading="lazy" decoding="async"></button>';
   }).join("");
   var btns = [].slice.call(strip.children);
 
@@ -50,7 +70,8 @@
     swap(imgB, j.backM, j.name + ", back view", instant);
     front = front ? 0 : 1;
     nm.textContent = j.name; sub.textContent = j.colour + ". Look and fabric are confirmed on the sample.";
-    cnt.textContent = groupPos(i);
+    cnt.textContent = names[j.gid] || j.group;
+    if (go) { go.href = "collection.html?g=" + encodeURIComponent(j.gid); go.textContent = "See all " + j.group; }
     btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     var on = btns[i];
     if (on && strip.scrollWidth > strip.clientWidth) { var l = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2; strip.scrollTo({ left: l, behavior: instant || reduce ? "auto" : "smooth" }); }

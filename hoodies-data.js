@@ -19,6 +19,9 @@
     item(2, "Cropped corset zip hoodie", "Heather grey with burgundy stripe", "Zip hoodie"),
     item(3, "Cropped sherpa hoodie", "Cream", "Sherpa"),
     item(4, "Colour-block hoodie", "Slate blue, cream and navy", "Colour block"),
-    item(5, "Raglan half-zip hoodie", "Oatmeal with brown", "Half-zip")
+    item(5, "Raglan half-zip hoodie", "Oatmeal with brown", "Half-zip"),
+    item(6, "Contrast-lined pullover hoodie", "Black with light grey lining", "Pullover"),
+    item(7, "Contrast-lined pullover hoodie", "Heather grey with navy lining", "Pullover"),
+    item(8, "Pullover hoodie", "Coffee brown", "Pullover")
   ];
 })();
