@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9d064fde">
+<link rel="stylesheet" href="site.css?v=1f88a9ce">
 <link rel="stylesheet" href="checkout.css?v=d5278dcc">
 </head>
 <body data-page="orders">
@@ -18,24 +18,37 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Test orders</span></nav>
     <div class="phead" style="grid-template-columns:1fr"><div><h1>Test orders.</h1><p>Orders made in test mode, saved in this browser only. No money was taken and nothing was sent.</p></div></div>
     <div class="tmode" role="note"><b>Test mode.</b> This list is for checking the flow. Real orders will not look like this.</div>
+    <div id="tplist" style="display:grid;gap:14px;margin-bottom:24px"></div>
     <div id="list" style="display:grid;gap:14px;margin-bottom:24px"></div>
     <div id="bar" style="margin-bottom:90px"></div>
   </div>
 </main>
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="data.js?v=40c78902"></script>
+<script src="data.js?v=02286969"></script>
 <script src="pricing.js?v=2f4b7a8c"></script>
 <script src="flats.js?v=db320cd8"></script>
-<script src="site.js?v=15144116"></script>
+<script src="site.js?v=03125cce"></script>
 <script src="motion.js?v=8d36af94"></script>
 <script>
 (function () {
   var D = window.THR, P = D.pricing, Q = window.ThrQuote, esc = window.ThrUI.esc, OKEY = "thr.orders", list = document.getElementById("list"), bar = document.getElementById("bar");
   function orders() { try { return JSON.parse(localStorage.getItem(OKEY) || "[]") || []; } catch (e) { return []; } }
+  var TKEY = "thr.tporders";
+  function tpOrders() { try { return JSON.parse(localStorage.getItem(TKEY) || "[]") || []; } catch (e) { return []; } }
+  function drawTp(tp) {
+    var box = document.getElementById("tplist");
+    box.innerHTML = tp.length ? '<h2 style="font-size:26px;margin:0">Tech pack orders</h2>' + tp.map(function (o) {
+      return '<div class="ocard"><div><h3>' + esc(o.no) + '</h3><p>' + new Date(o.t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) + ', ' + esc(o.contact.name) + ', ' + esc(o.contact.country) + '</p><p>Tech pack for ' + esc(o.catName) + ', ready in ' + esc(D.techpackService.hours) + '. ' + (o.files && o.files.length ? o.files.length + ' reference file' + (o.files.length > 1 ? 's' : '') + '.' : 'No reference files.') + '</p></div><b>$' + esc(String(o.price)) + '</b></div>';
+    }).join("") : "";
+  }
   function draw() {
     var a = orders();
-    if (!a.length) { list.innerHTML = '<div class="empty"><h2 style="font-size:28px">No test orders yet.</h2><p class="mist">Add a style to your cart and check out to make one.</p><a class="btn" href="category.html?cat=tees">Browse styles</a></div>'; bar.innerHTML = ""; return; }
+    var tp = tpOrders(); drawTp(tp);
+    if (!a.length) {
+      list.innerHTML = tp.length ? "" : '<div class="empty"><h2 style="font-size:28px">No test orders yet.</h2><p class="mist">Add a style to your cart and check out to make one, or order a tech pack.</p><a class="btn" href="category.html?cat=tees">Browse styles</a></div>';
+      bar.innerHTML = tp.length ? '<button type="button" class="btn btn--ghost btn--sm" id="clr">Clear test orders</button>' : ""; return;
+    }
     list.innerHTML = a.map(function (o) {
       var n = o.lines.reduce(function (s, l) { return s + l.qty; }, 0), total = o.totals.grand != null ? o.totals.grand : o.totals.goods;
       return '<div class="ocard"><div><h3>' + esc(o.no) + '</h3><p>' + new Date(o.t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) + ', ' + esc(o.contact.name) + ', ' + esc(o.region) + '</p><p>' + o.lines.length + (o.lines.length === 1 ? " item, " : " items, ") + n + ' pcs. ' + P.fmt(total) + (o.totals.grand != null ? " with estimates" : " goods only") + '. Test order.</p></div><a class="btn btn--sm btn--ghost" href="checkout.html?order=' + encodeURIComponent(o.no) + '">Open</a></div>';
@@ -44,10 +57,10 @@
   }
   bar.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
-    if (t.id === "clr") { bar.innerHTML = '<p role="alert" style="margin:0 0 10px">Clear all ' + orders().length + ' test orders from this browser? This cannot be undone.</p><button type="button" class="btn btn--sm" id="clr-yes">Yes, clear test orders</button> <button type="button" class="btn btn--sm btn--ghost" id="clr-no">Cancel</button>'; document.getElementById("clr-yes").focus(); }
+    if (t.id === "clr") { bar.innerHTML = '<p role="alert" style="margin:0 0 10px">Clear all ' + (orders().length + tpOrders().length) + ' test orders from this browser? This cannot be undone.</p><button type="button" class="btn btn--sm" id="clr-yes">Yes, clear test orders</button> <button type="button" class="btn btn--sm btn--ghost" id="clr-no">Cancel</button>'; document.getElementById("clr-yes").focus(); }
     else if (t.id === "clr-no") draw();
     else if (t.id === "clr-yes") {
-      try { localStorage.removeItem(OKEY); } catch (er) { }
+      try { localStorage.removeItem(OKEY); localStorage.removeItem(TKEY); } catch (er) { }
       Q.save(Q.all().filter(function (l) { return !l.ordered; }));
       draw(); bar.innerHTML = '<p class="note note--ok" role="status">Test orders cleared.</p>';
     }

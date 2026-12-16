@@ -53,8 +53,7 @@ window.ThrConfig = (function () {
     if (decoDisabled(st, st.deco)) errors.push(decoDisabled(st, st.deco));
     if (st.custom) {
       var briefFiles = st.files.length;
-      if (st.route === "service" && !(st.notes || "").trim()) errors.push("Describe the style you want developed.");
-      if (st.route !== "service" && !briefFiles && !(st.notes || "").trim()) errors.push("Add a file, or describe the style in the notes.");
+      if (!briefFiles) errors.push("Add your tech pack or cutting pattern file.");
     }
     if (st.deco === "screen" && fab.fibre === "poly") warnings.push("Screen printing on " + (FR.nylon(fab) ? "nylon" : "polyester") + " needs low-cure or water-based ink. We confirm the ink and a test print in your quote.");
     if (st.deco === "screen" && fab.fibre === "blend" && /polyester/.test(fab.comp)) warnings.push("Blends with polyester can bleed dye into the print. We confirm the ink and a test print in your quote.");
@@ -122,6 +121,7 @@ window.ThrConfig = (function () {
     if (!D.packs.some(function (l) { return l.id === st.pack; })) st.pack = "poly";
     st.notes = typeof st.notes === "string" ? st.notes : "";
     st.files = (st.files || []).filter(function (f) { return f && f.name; });
+    if (st.custom) st.route = "pattern";   /* own style = your own tech pack or pattern. No tech pack yet: the tech pack service */
     var sz = {}; st.colours.forEach(function (c) { if (st.sizes && st.sizes[c]) { sz[c] = {}; Object.keys(st.sizes[c]).forEach(function (k) { if (cat.sizes.indexOf(k) > -1) sz[c][k] = parseInt(st.sizes[c][k], 10) || 0; }); } });
     st.sizes = sz;
     if (st.shown && st.colours.indexOf(st.shown) < 0) st.shown = "";
@@ -136,7 +136,7 @@ window.ThrConfig = (function () {
       sku: style ? style.sku : "THR-CUSTOM-" + cat.id.toUpperCase(),
       name: style ? style.name : "Your own " + cat.name.toLowerCase(),
       cat: cat.id, catName: cat.name, kind: style ? style.kind : cat.kind, custom: custom,
-      route: custom ? "concept" : "", mode: "bulk",
+      route: custom ? "pattern" : "", mode: "bulk",
       colours: [style ? style.colours[0] : "black"], shown: "",
       fabric: style ? style.fabric : fabIds[0],
       gsm: style ? style.gsm : D.fabrics[fabIds[0]].gsm[0],
@@ -168,16 +168,17 @@ window.ThrConfig = (function () {
     var SEC = {};
 
     SEC.route = { title: "What do you have?", body: function () {
-      return '<p class="help">This decides what we ask for next.</p><div class="opts">' + D.routes.map(function (r) {
+      var TS = D.techpackService, svcText = TS ? "$" + TS.price + " for one tech pack, ready in " + TS.hours + ". " : "";
+      return '<p class="help">Your own style starts from a tech pack or cutting pattern you already have.</p><div class="opts">' + D.routes.map(function (r) {
         return '<label class="opt"><input type="radio" name="route" value="' + r.id + '"' + (st.route === r.id ? " checked" : "") + '><span><b>' + r.name + '</b><small>' + r.text + '</small></span></label>';
-      }).join("") + '</div>';
+      }).join("") + '<a class="opt opt--link" href="techpack-service.html?cat=' + encodeURIComponent(cat.id) + '"><span aria-hidden="true"></span><span><b>I do not have a tech pack</b><small>We make one for you. ' + svcText + '<u>Order a tech pack</u></small></span></a></div>';
     } };
     SEC.brief = { title: "Your files", body: function () {
       return '<p class="help" id="files-help"></p>' +
         '<div class="drop-zone" id="dz-brief"><strong>Drop files here</strong><p>' + R.uploadExt.join(", ").toUpperCase() + '. Up to ' + R.uploadMaxMB + ' MB each, ' + R.uploadMaxFiles + ' files.</p>' +
         '<label class="btn btn--ghost btn--sm" style="cursor:pointer">Choose files<input type="file" id="in-brief" multiple class="sr"></label></div>' +
         '<p class="err" id="err-brief" role="alert"></p><ul class="files" id="files-brief"></ul>' +
-        '<div class="field" style="margin-top:16px"><label for="notes">Describe the style</label><textarea class="input" id="notes" rows="5" placeholder="Fit, details, references, anything we should know."></textarea></div>' +
+        '<div class="field" style="margin-top:16px"><label for="notes">Notes (optional)</label><textarea class="input" id="notes" rows="5" placeholder="Anything we should know about your tech pack."></textarea></div>' +
         '<p class="preview-note" style="margin-top:10px">Test mode: files are checked in your browser but not uploaded yet. Upload and storage are added before launch.</p>';
     } };
     SEC.mode = { title: "Order type", body: function () {
@@ -371,7 +372,7 @@ window.ThrConfig = (function () {
       $$("#notes").forEach(function (n) { if (n.value !== st.notes) n.value = st.notes; });
       if (custom) {
         $$('input[name="route"]').forEach(function (i) { i.checked = i.value === st.route; });
-        $$("#files-help").forEach(function (el) { el.textContent = st.route === "pattern" ? "Add your cutting pattern or tech pack: DXF, PDF or AI work best." : st.route === "service" ? "Optional: add references or sketches. Then describe what you want developed." : "Add sketches, mood boards or reference images."; });
+        $$("#files-help").forEach(function (el) { el.textContent = "Add your tech pack or cutting pattern: PDF, DXF or AI work best."; });
       }
     }
     function howBox() {

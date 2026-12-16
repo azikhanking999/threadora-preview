@@ -398,7 +398,7 @@
       '</div></div></header>' +
       '<div class="menu on-ink" id="menu" aria-label="Menu" role="dialog" aria-modal="true"><div class="wrap"><div class="menu__top"><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><button class="menu__x" type="button" aria-label="Close menu">' + closeIco + '</button></div>' +
       '<ul>' + D.categories.concat(extras).map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
-      '<li><a href="studio.html" style="--c:#E0B27A;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#C9A27A;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="fabrics.html" style="--c:#B58B5A;--i:' + (nCat + 2) + '"><i></i>Fabrics and leather</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 3) + '"><i></i>Your quote</a></li></ul>' +
+      '<li><a href="studio.html" style="--c:#E0B27A;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#C9A27A;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="techpack-service.html" style="--c:#D9B98A;--i:' + (nCat + 2) + '"><i></i>Tech pack service</a></li><li><a href="fabrics.html" style="--c:#B58B5A;--i:' + (nCat + 3) + '"><i></i>Fabrics and leather</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 4) + '"><i></i>Your quote</a></li></ul>' +
       '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices shown as you order, confirmed in your written quote.</p></div></div>';
   }
 
@@ -409,7 +409,7 @@
     return '<footer class="ftr on-ink"><div class="wrap"><div class="ftr__big" aria-hidden="true">' + big + '</div><div class="ftr__grid">' +
       '<div><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><p style="margin-top:14px;max-width:36ch">Pakistan\'s apparel manufacturing network. Made with partner factories in Lahore, Faisalabad and Multan, checked by us before it ships.</p></div>' +
       '<div><h4>Products</h4><ul class="ftr__two">' + links + '</ul></div>' +
-      '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="fabrics.html">Fabrics and leather</a></li><li><a href="techpacks.html">Tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
+      '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="techpack-service.html">Tech pack service</a></li><li><a href="fabrics.html">Fabrics and leather</a></li><li><a href="techpacks.html">Sample tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
       '<div><h4>Good to know</h4><ul><li>Minimum order: ' + D.rules.moq + ' pcs</li><li>Samples before bulk</li><li>Prices shown as you order, confirmed in your written quote</li></ul></div>' +
       '</div><div class="ftr__base"><span>© Threadora. Preview prototype.</span><span>Company details are added before launch.</span></div></div></footer>';
   }
@@ -418,6 +418,12 @@
   if (h) h.outerHTML = header();
   if (f) f.outerHTML = footer();
   Q.badge();
+  /* the tech pack service price and time, one source (data.js), used by any element marked data-tp="price" or data-tp="hours" */
+  (function () {
+    var TS = D.techpackService; if (!TS) return;
+    var t = { price: (TS.currency === "USD" ? "$" : TS.currency + " ") + TS.price, hours: TS.hours };
+    [].forEach.call(document.querySelectorAll("[data-tp]"), function (e) { var v = t[e.getAttribute("data-tp")]; if (v) e.textContent = v; });
+  })();
 
   var hdr = document.getElementById("hdr");
   if (hdr) {

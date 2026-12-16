@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech pack service | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1f88a9ce">
+<link rel="stylesheet" href="checkout.css?v=d5278dcc">
+<link rel="stylesheet" href="techpack-service.css?v=77ed4e60">
+</head>
+<body data-page="techpack-service">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="design.html">Your own style</a> / <span>Tech pack service</span></nav>
+    <div class="phead" style="grid-template-columns:1fr">
+      <div>
+        <h1>Tech pack service.</h1>
+        <p>No tech pack yet? Send us your idea and any reference pictures. A real graphic designer replies to you and prepares your tech pack in <span data-tp="hours"></span>. <b data-tp="price"></b> for one tech pack.</p>
+      </div>
+    </div>
+
+    <ol class="tps-flow" aria-label="How the service works">
+      <li><b>1</b><span><i>You</i>Fill in the form with your idea and references.</span></li>
+      <li><b>2</b><span><i>You</i>Pay <span data-tp="price"></span> for the tech pack.</span></li>
+      <li><b>3</b><span><i>Us</i>A graphic designer contacts you and replies in working hours.</span></li>
+      <li><b>4</b><span><i>Us</i>Your tech pack is ready in <span data-tp="hours"></span>.</span></li>
+    </ol>
+
+    <div class="tmode" role="note"><b>Test mode.</b> There is no payment provider yet. No money is taken, and nothing is sent to us.</div>
+
+    <div class="two tps" id="tps">
+      <div id="tps-main">
+        <form class="panel" id="tps-form" novalidate aria-labelledby="tps-h">
+          <h2 id="tps-h">Tell us what you want to make</h2>
+          <p class="help">Fields marked * are needed. The more you tell us, the fewer questions the designer has to ask.</p>
+
+          <div class="field"><label for="f-cat">What are you making? <span class="req">*</span></label>
+            <select class="input" id="f-cat" name="cat" required></select><p class="err" id="e-cat" role="alert"></p></div>
+
+          <div class="field"><label for="f-idea">Describe your idea <span class="req">*</span></label>
+            <textarea class="input" id="f-idea" name="idea" rows="6" required placeholder="For example: an oversized heavyweight hoodie, boxy fit, kangaroo pocket, small chest logo, no drawcord."></textarea><p class="err" id="e-idea" role="alert"></p></div>
+
+          <div class="field"><span class="lab" id="lab-files">Reference pictures and files</span>
+            <p class="help" id="files-help">Sketches, photos, mood boards or a style you like. <span id="files-rules"></span> Files are listed here for the preview and are not uploaded yet.</p>
+            <div class="drop-zone" id="tps-dz" aria-labelledby="lab-files"><strong>Drop files here</strong><p>or</p>
+              <label class="btn btn--ghost btn--sm" style="cursor:pointer">Choose files<input type="file" id="in-files" multiple class="sr"></label></div>
+            <ul class="tps-files" id="tps-files" aria-live="polite"></ul><p class="err" id="e-files" role="alert"></p></div>
+
+          <div class="field"><label for="f-links">Links to pictures or pages (optional)</label>
+            <textarea class="input" id="f-links" name="links" rows="3" placeholder="One link per line"></textarea></div>
+
+          <fieldset class="tps-fs"><legend>What you already know (optional)</legend>
+            <div class="tps-row">
+              <div class="field"><label for="f-fabric">Fabric ideas</label><input class="input" id="f-fabric" name="fabric" placeholder="For example: 320 gsm brushed fleece"></div>
+              <div class="field"><label for="f-colours">Colours</label><input class="input" id="f-colours" name="colours" placeholder="For example: black, sand, forest green"></div>
+              <div class="field"><label for="f-sizes">Sizes and fit</label><input class="input" id="f-sizes" name="sizes" placeholder="For example: S to XL, relaxed fit"></div>
+              <div class="field"><label for="f-deco">Print or embroidery</label><input class="input" id="f-deco" name="deco" placeholder="For example: chest logo, back print"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="tps-fs"><legend>Where to reach you</legend>
+            <div class="tps-row">
+              <div class="field"><label for="f-name">Your name <span class="req">*</span></label><input class="input" id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name" role="alert"></p></div>
+              <div class="field"><label for="f-email">Email <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email" role="alert"></p></div>
+              <div class="field"><label for="f-phone">WhatsApp or phone (optional)</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="f-country">Country <span class="req">*</span></label><input class="input" id="f-country" name="country" autocomplete="country-name" required><p class="err" id="e-country" role="alert"></p></div>
+              <div class="field tps-wide"><label for="f-brand">Brand or company (optional)</label><input class="input" id="f-brand" name="brand" autocomplete="organization"></div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <aside class="side" aria-label="Order">
+        <div class="panel tps-price" id="tps-order">
+          <h2>Your tech pack</h2>
+          <p class="tps-amt"><b data-tp="price"></b><span>for one tech pack</span></p>
+          <ul class="tps-incl">
+            <li>Prepared by a real graphic designer</li>
+            <li>Ready in <span data-tp="hours"></span></li>
+            <li>The designer contacts you first, in working hours</li>
+            <li>Use it for a sample or a bulk order</li>
+          </ul>
+          <p class="err" id="e-form" role="alert"></p>
+          <button type="submit" form="tps-form" class="btn tps-pay" id="tps-pay">Pay and send</button>
+          <p class="pbox__banner">Test mode: no money is taken and nothing is sent. Payment terms are confirmed before launch.</p>
+        </div>
+        <div class="panel tps-what">
+          <h3>What is in a tech pack?</h3>
+          <p>The instructions a factory makes from: measurements, construction and stitching, materials, colours, artwork placement, labels and packing.</p>
+          <a class="textlink" href="techpacks.html">See a sample tech pack <span id="ar-tp"></span></a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel tps-done" id="tps-done" hidden tabindex="-1" aria-labelledby="done-h"></section>
+
+    <section class="tps-paths" aria-label="Other ways to start">
+      <h2>Already have what you need?</h2>
+      <div class="tps-paths__g">
+        <a href="category.html?cat=tees"><b>Pick a ready style</b><span>Every ready style already has its tech pack. No tech pack service needed.</span></a>
+        <a href="design.html#own"><b>Bring your own tech pack</b><span>Upload it and we review it before we quote.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js?v=02286969"></script>
+<script src="pricing.js?v=2f4b7a8c"></script>
+<script src="site.js?v=03125cce"></script>
+<script src="motion.js?v=8d36af94"></script>
+<script src="techpack-service.js?v=e8c0c2a6"></script>
+</body>
+</html>

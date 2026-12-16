@@ -314,9 +314,7 @@ window.THR = (function () {
   ];
 
   var routes = [
-    { id: "concept", name: "I have a design concept", text: "A sketch, mood board or reference images of the style you want." },
-    { id: "pattern", name: "I have a cutting pattern or tech pack", text: "Your own pattern, cutting diagram or tech pack." },
-    { id: "service", name: "Design it for me", text: "Our design service develops a new style from your brief." }
+    { id: "pattern", name: "I have a tech pack or cutting pattern", text: "Upload it and we review it before we quote." }
   ];
 
 
@@ -326,8 +324,11 @@ window.THR = (function () {
   var proof = { brands: null, logos: [] };
   var topSellers = { placeholder: true, skus: ["THR-H01", "THR-T01", "THR-J01", "THR-S01", "THR-T02", "THR-H03", "THR-T04", "THR-P01"] };
 
+  /* The tech pack service. Price and time are the service terms. Working hours and the time zone are added before launch. */
+  var techpackService = { price: 50, currency: "USD", hours: "24 to 48 hours", per: "one tech pack", workingHours: null };
+
   var process = [
-    { t: "Pick a style or bring your own", p: "Start from a ready style, or upload a design, a cutting pattern or a tech pack." },
+    { t: "Pick a style or bring your own", p: "Start from a ready style, bring your own tech pack, or order a tech pack from us." },
     { t: "Set the spec", p: "Colours, fabric, weight, sizes, print or embroidery. One place for every choice." },
     { t: "Get your written quote", p: "You see a placeholder price as you build the order. The final price follows your quantity and spec, and is confirmed in writing." },
     { t: "Approve a sample", p: "Check fit, fabric and decoration on a real piece before you commit." },
@@ -339,9 +340,10 @@ window.THR = (function () {
     { q: "Do you own the factories?", a: "No. Threadora is a network. We work with partner factories in Lahore, Faisalabad and Multan, manage the sampling and checks, and ship the order." },
     { q: "What does it cost?", a: "Prices follow your quantity, colours, fabric, weight, sizes and decoration. The order page shows a price as you build it (placeholder rates in this preview). The final price for your exact spec is confirmed in a written quote." },
     { q: "Can I add my own print or embroidery?", a: "Yes. Screen print, embroidery, DTF transfer and sublimation are available, depending on the fabric. Use the studio to place your design, or upload artwork on the style page." },
-    { q: "Can you make a style I designed myself?", a: "Yes. Upload a concept, a cutting pattern or a tech pack on the own-style listing for each category. We review it before we quote. Or have our design service develop it from your brief." },
+    { q: "Can you make a style I designed myself?", a: "Yes. If you have a tech pack, upload it on the own-style page and we review it before we quote. If you only have an idea or a reference picture, order a tech pack from us for $" + techpackService.price + ". A real graphic designer contacts you and prepares it in " + techpackService.hours + "." },
     { q: "Where do you ship?", a: "We make for brands in the USA, UK, EU and the Middle East. Shipping terms and timing are confirmed in your quote." }
   ];
+
 
   var rules = {
     moq: 100,
@@ -356,7 +358,7 @@ window.THR = (function () {
     brand: { name: "Threadora", moq: 100 },
     colours: colours, fabrics: fabrics, categories: categories, styles: styles,
     decorations: decorations, labels: labels, packs: packs, routes: routes, rules: rules,
-    proof: proof, topSellers: topSellers, process: process, faq: faq,
+    proof: proof, topSellers: topSellers, process: process, faq: faq, techpackService: techpackService,
     extraCategories: extraCategories,
     cat: function (id) { return categories.filter(function (c) { return c.id === id; })[0]; },
     extraCat: function (id) { return extraCategories.filter(function (c) { return c.id === id; })[0]; },
