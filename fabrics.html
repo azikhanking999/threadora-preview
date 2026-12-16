@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrics and leather | Threadora</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=9d064fde">
+<link rel="stylesheet" href="gallery.css?v=f2ed6fef">
+</head>
+<body data-page="fabrics" data-gallery="fabrics">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Fabrics and leather</span></nav>
+    <div class="phead" style="grid-template-columns:1fr">
+      <div>
+        <h1>Fabrics and leather.</h1>
+        <p>Choose the cloth for your style. Every material lists its weight, what it suits and what you can make from it. Prices are added once each vendor confirms them.</p>
+        <p class="gx-stamp"><span class="stamp">Draft list</span> Weights are typical ranges for each cloth. Available weights, widths and prices are confirmed with each vendor before launch.</p>
+      </div>
+    </div>
+
+    <section class="gx" aria-label="Browse materials">
+      <div class="gx-bar">
+        <div class="gx-search"><label for="gx-q">Search</label><input id="gx-q" type="search" placeholder="Name, garment or use, for example hoodie or suede" autocomplete="off"></div>
+        <div class="gx-field"><label for="gx-good">Good for</label><select id="gx-good"></select></div>
+        <div class="gx-seg" id="gx-kind" role="group" aria-label="Knit or woven"></div>
+        <div class="gx-seg" id="gx-sub" role="group" aria-label="Leather type" hidden></div>
+      </div>
+      <div class="gx-tabs" id="gx-tabs" role="group" aria-label="Material group"></div>
+      <div class="gx-meta"><p id="gx-blurb" class="gx-blurb"></p><p><span id="gx-count" aria-live="polite"></span> <button type="button" class="gx-link" id="gx-reset" hidden>Clear filters</button></p></div>
+      <ul class="gx-grid" id="gx-grid"></ul>
+      <div class="gx-none" id="gx-none" hidden><p>No material matches that.</p><button type="button" class="btn btn--paper btn--sm">Clear filters</button></div>
+    </section>
+
+    <section class="gx-help" aria-label="How to read this page">
+      <h2>How to read this page</h2>
+      <dl>
+        <div><dt>gsm</dt><dd>Grams per square metre. The higher the number, the heavier and thicker the cloth. A light tee is around 140 to 180, a hoodie 280 and up.</dd></div>
+        <div><dt>Knit or woven</dt><dd>Knits are made of loops and stretch, like jersey and fleece. Wovens are made of threads crossing at right angles and are firmer, like twill and denim.</dd></div>
+        <div><dt>Leather thickness</dt><dd>Leather is measured in millimetres and sold by area, not by gsm. Thinner suits jackets, thicker suits bags and belts.</dd></div>
+        <div><dt>Typical or confirmed</dt><dd>Until a vendor confirms a weight, width and price, the figures here are typical for that cloth and are marked as pending.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gx-cta">
+      <div><h2>Not sure which cloth?</h2><p>Tell us the style and how it should feel. We match it to a cloth and send a sample before bulk.</p></div>
+      <div class="gx-cta__b"><a class="btn" href="design.html">Start your own style</a><a class="btn btn--paper" href="category.html?cat=tees">Browse ready styles</a></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="gx-dlg" id="gx-dlg" aria-labelledby="gx-dlg-title">
+  <button type="button" class="gx-dlg__x" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="gx-dlg__in" id="gx-dlg-in"></div>
+</dialog>
+
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js?v=40c78902"></script>
+<script src="site.js?v=15144116"></script>
+<script src="motion.js?v=8d36af94"></script>
+<script src="fabrics-data.js?v=e7ba73fd"></script>
+<script src="gallery.js?v=a9b7ee1c"></script>
+</body>
+</html>

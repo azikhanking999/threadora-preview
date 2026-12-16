@@ -108,6 +108,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav > a, .nav > .drop > button { font: 500 15.5px/1 var(--sans); white-space: nowrap; padding: 12px 14px; border-radius: 10px; text-decoration: none; background: none; border: 0; color: var(--ink); cursor: pointer; transition: background .25s var(--out); }
 .nav > a:hover, .nav > .drop > button:hover, .nav a[aria-current="page"], .drop.open > button { background: var(--paper-2); }
 .hdr__r { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.hdr__r .btn { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1180px) { .hdr__r .btn--ghost { display: none; } .nav { margin-left: 8px; } }
 .qbtn .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: #FFF9F0; font: 600 12px/1 var(--sans); animation: pop .5s var(--spring); }
 .qbtn .n[hidden] { display: none; }
 @keyframes pop { from { transform: scale(.2); } }
