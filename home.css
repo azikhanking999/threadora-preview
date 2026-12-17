@@ -153,8 +153,8 @@
 .mq__pause:hover { background: rgba(255, 255, 255, .08); }
 .mq { display: grid; gap: clamp(10px, 1.6vw, 22px); overflow: hidden; padding-block: .14em; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .mq__row { overflow: hidden; padding-block: .2em; }
-.mq__track { display: flex; width: max-content; animation: mq 70s linear infinite; }
-.mq__row--rev .mq__track { animation-direction: reverse; animation-duration: 80s; }
+.mq__track { display: flex; width: max-content; animation: mq 125s linear infinite; }
+.mq__row--rev .mq__track { animation-direction: reverse; animation-duration: 140s; }
 .mq.is-paused .mq__track { animation-play-state: paused; } /* only the Pause button stops the loop, never hover or focus */
 .mq__set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
 .mq__set li { display: inline-flex; align-items: center; height: 64px; white-space: nowrap; color: rgba(243, 244, 246, .45); padding: 0 clamp(26px, 3.4vw, 52px) 0 0; transition: color .3s var(--out); }
