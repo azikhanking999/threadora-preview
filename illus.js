@@ -16,7 +16,7 @@
   /* gradients shared by every drawing on the page */
   if (!document.getElementById("ta-defs")) {
     document.body.insertAdjacentHTML("afterbegin", '<svg id="ta-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-      '<radialGradient id="ta-glow"><stop offset="0" stop-color="#FF4A43" stop-opacity=".24"/><stop offset=".6" stop-color="#FF4A43" stop-opacity=".07"/><stop offset="1" stop-color="#FF4A43" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="ta-glow"><stop offset="0" stop-color="#FF4A43" stop-opacity=".62"/><stop offset=".32" stop-color="#E5322D" stop-opacity=".4"/><stop offset=".66" stop-color="#E5322D" stop-opacity=".14"/><stop offset="1" stop-color="#E5322D" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="ta-floor"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="ta-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14161B"/><stop offset="1" stop-color="#1A1D24"/></linearGradient>' +
       '<linearGradient id="ta-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111318"/><stop offset="1" stop-color="#14161B"/></linearGradient>' +
@@ -29,7 +29,7 @@
   function wrap(vb, inner, label) {
     return '<svg viewBox="0 0 ' + vb + '" fill="none" ' + (label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true" focusable="false"') + ">" + inner + "</svg>";
   }
-  function glow(cx, cy, rx, ry) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#ta-glow)" stroke="none"/>'; }
+  function glow(cx, cy, rx, ry) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 1.12).toFixed(1) + '" ry="' + (ry * 1.12).toFixed(1) + '" fill="url(#ta-glow)" stroke="none"/>'; }
   function floor(cx, cy, rx, ry) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="url(#ta-floor)" stroke="none"/>'; }
   function bar(x, y, w, h, c, op) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + n(h / 2) + '" fill="' + c + '" stroke="none"' + (op ? ' opacity="' + op + '"' : "") + "/>"; }
   function box(x, y, w, h, r, fill, stroke, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + (fill || "none") + '" stroke="' + (stroke || "none") + '"' + (sw ? ' stroke-width="' + sw + '"' : "") + "/>"; }
