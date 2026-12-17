@@ -65,7 +65,7 @@
 
     /* material: price of the fabric for one tee-sized piece at the lowest GSM listed for it (by fabric id in data.js) */
     fabric: {
-      "cj": 1.45, "cj-hvy": 2.00, "cvc": 1.55, "pc": 1.30, "fleece": 1.80, "fleece-h": 2.30, "terry": 1.70, "perf": 1.40,
+      "cj": 1.45, "cj-hvy": 2.00, "cvc": 1.55, "pc": 1.30, "fleece": 1.80, "fleece-h": 2.30, "terry": 1.70, "sherpa": 2.10, "perf": 1.40,
       "pe-el": 1.90, "ny-el": 2.10, "twill": 1.60, "pique": 1.60, "poplin": 1.20, "oxford": 1.35, "linen": 1.90, "nylon": 1.10,
       "wool": 3.40, "quilt": 2.40, "knit-c": 2.00, "knit-w": 2.50, "acrylic": 1.20, "canvas": 1.50, "pack": 1.10
     },

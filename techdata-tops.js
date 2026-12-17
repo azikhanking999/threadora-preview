@@ -119,6 +119,44 @@
     notes: ["Round neck with a 12 cm placket and three buttons", "Rib neck is cut to lie flat on both sides of the placket", "Short sleeve with a plain hem", "Chest print sits to the right of the placket"]
   });
 
+  /* ===================== CROPPED SHERPA HOODIE ===================== */
+  T.register("hoodie-sherpa", {
+    family: "hoodie-sherpa",
+    fit: "Cropped fit, dropped shoulder, balloon sleeve",
+    /* draft numbers read off the client's drawing at 8 drawing units to 1 cm, then confirmed on the sample */
+    pom: [
+      P("A", "Chest width", HOW.chest, 50, 2, 1.2),
+      P("B", "Body length", HOW.length, 52, 1.2, 1),
+      P("C", "Across shoulder (dropped)", HOW.shoulder, 56, 1.3, 0.6),
+      P("D", "Armhole drop", HOW.armhole, 29, 0.9, 0.5),
+      P("E", "Sleeve length", HOW.sleeve, 67, 1, 0.8),
+      P("F", "Cuff opening, relaxed", "Straight across the finished rib cuff", 11, 0.4, 0.4),
+      P("G", "Sleeve width, widest point", "Straight across the sleeve at its widest point, flat", 18, 0.8, 0.6),
+      P("H", "Hem width, cord loose", "Straight across the finished hem casing, drawcord loose", 50, 2, 1),
+      P("I", "Hood height", "Neck seam at centre front to the top of the hood, flat", 36, 0.5, 0.6),
+      P("J", "Hood width", "Widest point of the hood, flat", 29, 0.5, 0.5),
+      P("K", "Hem casing height", "Finished casing, edge to edge", 5, 0, 0.3),
+      P("L", "Cuff rib height", "Finished rib", 10, 0, 0.3)
+    ],
+    ops: [
+      OP("Hood", L4, SPI, "Two-layer hood, outer and lining, centre seam taped, front panels folded to cross over at the centre", "Lining is the same pile fabric. Crossover panels are folded and held in the neck seam.", [232, 262]),
+      OP("Drop shoulder seam", L4, SPI, "Self-fabric tape, 1 cm. The sleeve is set straight onto the body", "Dropped shoulder. The seam sits on the upper arm, not on the shoulder point.", [140, 412]),
+      OP("Side seam", L4, SPI, "Straight, no twist", "Care label caught in the left side seam, 15 cm above the casing.", [166, 560]),
+      OP("Sleeve gather", L4, SPI, "Sleeve gathered evenly over the rib cuff", "Gathers are even on both sleeves and do not pucker the pile.", [82, 866]),
+      OP("Rib cuff", L4, SPI, "1x1 rib with elastane, joined with overlock", "Rib recovers fully after a stretch.", [640, 912]),
+      OP("Hem casing", LS, SPI, "Casing turned and topstitched on both edges, hem gathered by the drawcord", "Casing is stitched flat so the drawcord runs freely.", [481, 690]),
+      OP("Drawcord", LS, SPI, "Round drawcord threaded through the casing, cord, toggle and loop at the centre front", "Cord length, toggle and end finish are confirmed at the sample.", [364, 735])
+    ],
+    trims: [["Rib", "1x1 rib with elastane, matched to the body colour", "Cuffs"], ["Hood lining", "Same pile fabric as the body", "Hood"], ["Drawcord", "Round cotton or polyester cord with a toggle, length confirmed at the sample", "Hem casing"], ["Thread", "Polyester core-spun, Tex 27 and Tex 40 for topstitching, matched to the fabric", "All seams"], ["Main label", "Woven or printed neck label", "Centre back, inside hood seam"], ["Care label", "Printed satin care label with fibre content, size and origin", "Left side seam"]],
+    ext: ["F"],
+    pack: { fold: "Fold in half and then in thirds, 30 x 40 cm, hood tucked, pile outwards, front facing up", ctn: 16 },
+    module: [["Pile fabric", "Pile height and weight are set on the approved sample. Weight is taken on the finished fabric"], ["Pile direction", "Pile runs the same way on every piece. Direction is marked on the pattern and checked at cutting"], ["Hood", "Two-layer hood, lining in the same fabric, front panels folded to cross over. Hood height is measured with the hood folded in half (sheet 2)"], ["Hem casing and drawcord", "Casing is 5 cm finished. Cord length, toggle and end finish are set on the sample, as no published norm exists"], ["Cuff rib", "1x1 rib with elastane. Relaxed and extended widths are recorded on sheet 2"], ["Shedding and pilling", "Loose fibres are checked after sewing and after wash. Pilling is graded on the pile face"]]
+  });
+  T.registerStyle("THR-H11", {
+    notes: ["The back view is drawn plain, assumed from the front, until the sample shows more", "Cropped body, 52 cm long in size M, so the hem sits near the waist", "Pile fleece (sherpa style) for body, sleeves and hood, with the pile running the same way on every piece", "Dropped shoulder and a full balloon sleeve gathered over a rib cuff", "Hem casing gathered by a drawcord with a toggle at the centre front. There is no pocket on this style", "Fabric weight, pile height and the finished look are set on the approved sample"],
+    extra: [["Pile direction", "All pieces are cut with the pile running the same way. Direction is marked on the pattern and checked at cutting", "All panels"]]
+  });
+
   /* ===================== TANK ===================== */
   T.register("tank", {
     family: "tank",

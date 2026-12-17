@@ -12,6 +12,7 @@ window.THR = (function () {
   var colours = [
     { id: "black",    name: "Black",        hex: "#17191B", pms: "Black C",        sanmar: "Jet Black",           group: "Neutrals" },
     { id: "white",    name: "White",        hex: "#F6F5F1", pms: "",               sanmar: "White",               group: "Neutrals" },
+    { id: "cream",    name: "Cream",        hex: "#EDE6DC", pms: "",               sanmar: "",                    group: "Neutrals" },
     { id: "charcoal", name: "Charcoal",     hex: "#4A4D52", pms: "Cool Gray 11 C", sanmar: "Charcoal",            group: "Neutrals" },
     { id: "grey",     name: "Heather grey", hex: "#B8BABB", pms: "Cool Gray 7 C",  sanmar: "Athletic Heather",    group: "Neutrals" },
     { id: "silver",   name: "Silver",       hex: "#CDD0D4", pms: "435 C",          sanmar: "Silver",              group: "Neutrals" },
@@ -62,6 +63,7 @@ window.THR = (function () {
     "fleece":  { id: "fleece",  name: "Brushed fleece",               comp: "80% cotton, 20% polyester", fibre: "blend", gsm: [280, 320, 360, 400] },
     "fleece-h":{ id: "fleece-h",name: "Heavy brushed fleece",         comp: "100% cotton",        fibre: "cotton", gsm: [400, 450] },
     "terry":   { id: "terry",   name: "French terry",                 comp: "100% cotton",        fibre: "cotton", gsm: [280, 320] },
+    "sherpa":  { id: "sherpa",  name: "Sherpa pile fleece",           comp: "100% polyester",     fibre: "poly",   gsm: [300, 340, 380] },
     "perf":    { id: "perf",    name: "Performance knit",             comp: "100% polyester",     fibre: "poly",   gsm: [140, 160, 180] },
     "pe-el":   { id: "pe-el",   name: "Polyester-elastane",           comp: "88% polyester, 12% elastane", fibre: "poly", gsm: [220, 260] },
     "ny-el":   { id: "ny-el",   name: "Nylon-elastane",               comp: "75% nylon, 25% elastane", fibre: "poly", gsm: [240, 280, 320] },
@@ -115,7 +117,7 @@ window.THR = (function () {
       blurb: "Pullover and zip hoodies in brushed fleece and terry.",
       what: "Lined hood, drawcord and pocket. Pullover or zip, in mid or heavyweight fleece.",
       uses: "Retail collections, merch, team and school wear.",
-      fabrics: ["fleece", "fleece-h", "terry"], sizes: TOPS, placements: placementsTop, top: true },
+      fabrics: ["fleece", "fleece-h", "terry", "sherpa"], sizes: TOPS, placements: placementsTop, top: true },
     { id: "sweatshirts", name: "Sweatshirts", kind: "sweat", dye: "#172A2F", dyeText: "#F3F4F6",
       blurb: "Crew-neck sweatshirts in fleece and French terry.",
       what: "Ribbed crew neck, cuffs and hem. Brushed fleece for warmth, French terry for a lighter feel.",
@@ -239,6 +241,7 @@ window.THR = (function () {
     { sku: "THR-H08", cat: "hoodies", kind: "hoodie", name: "Cropped hoodie", desc: "Shorter body, pullover, drawcord hood.", fabric: "fleece", gsm: 320, colours: ["grey", "black", "sky", "burgundy"] },
     { sku: "THR-H09", cat: "hoodies", kind: "hoodie", name: "Boxy heavyweight hoodie", desc: "Boxy fit, heavy cotton fleece, wide shoulder.", fabric: "fleece-h", gsm: 450, colours: ["black", "sand", "forest", "charcoal"] },
     { sku: "THR-H10", cat: "hoodies", kind: "hoodie", name: "Washed vintage hoodie", desc: "Garment-washed fleece for a worn-in look.", fabric: "fleece", gsm: 360, colours: ["charcoal", "sand", "olive", "burgundy"] },
+    { sku: "THR-H11", cat: "hoodies", kind: "hoodie-sherpa", name: "Cropped sherpa hoodie", desc: "Cropped pullover in soft sherpa pile fleece. Drawcord hem, drop shoulders and balloon sleeves into rib cuffs.", fabric: "sherpa", gsm: 340, colours: ["cream", "black", "sand", "grey"], photo: "img/hoodies/hd03-front-m.jpg", photoNote: "Style preview" },
 
     { sku: "THR-S05", cat: "sweatshirts", kind: "sweat", name: "Oversized crew sweatshirt", desc: "Oversized fashion fit, wide body, long dropped shoulder.", fabric: "fleece-h", gsm: 400, colours: ["black", "grey", "sand", "forest"] },
     { sku: "THR-S06", cat: "sweatshirts", kind: "sweat-qz", name: "Quarter-zip sweatshirt", desc: "Short zip at the neck, ribbed cuffs and hem.", fabric: "fleece", gsm: 320, colours: ["navy", "grey", "black", "forest"] },

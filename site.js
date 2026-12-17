@@ -251,7 +251,7 @@
       '<g transform="scale(' + (it.flip ? -it.sc : it.sc) + " " + it.sc + ')"><g transform="translate(' + b.ox + " " + b.oy + ')">' + content(it, imgs) + "</g></g></g>";
   }
   function viewOf(kind, sku, vid) { var v = F.views(kind, sku); for (var i = 0; i < v.length; i++) if (v[i].id === vid) return v[i]; return v[0]; }
-  function flatG(kind, sku, vid, fill) { return '<g class="flat' + (F.lum(fill) < .36 ? " flat--dark" : "") + '">' + F.inner(kind, { view: vid, sku: sku }) + "</g>"; }
+  function flatG(kind, sku, vid, fill) { return '<g class="flat' + (F.lum(fill) < .36 ? " flat--dark" : "") + '">' + F.inner(kind, { view: vid, sku: sku, fill: fill }) + "</g>"; }
   /* a whole view as a standalone svg: the garment, then the layers inside its print area */
   function viewSvg(kind, sku, vid, fill, items, imgs, o) {
     o = o || {}; var v = viewOf(kind, sku, vid), a = v.area;
@@ -446,11 +446,12 @@
   }
 
   /* reference photo when we have one, otherwise our own garment drawing */
-  function photo(s) { var P = window.THR_PHOTOS; return P && P.map[s.sku] ? P.base + P.map[s.sku] : ""; }
+  function photo(s) { if (s.photo) return s.photo; var P = window.THR_PHOTOS; return P && P.map[s.sku] ? P.base + P.map[s.sku] : ""; }
+  function photoNote(s) { return s.photoNote || "Reference photo"; }
   function art(s) {
     var p = photo(s);
     if (!p) return F.svg(s.kind, { fill: "#fff", label: s.name, sku: s.sku });
-    return '<img class="card__photo" loading="lazy" referrerpolicy="no-referrer" alt="' + s.name + '" src="' + p + '"><span class="card__ref">Reference photo</span>';
+    return '<img class="card__photo" loading="lazy" referrerpolicy="no-referrer" alt="' + s.name + '" src="' + p + '"><span class="card__ref">' + photoNote(s) + '</span>';
   }
 
   /* "From $X per piece at 1,000 and more": the lowest tier of the placeholder rate table, blanks, one colour */
@@ -501,6 +502,6 @@
     D.pricing.setDestination(t.value); window.dispatchEvent(new Event("thr:dest"));
   });
 
-  window.ThrUI = { priceBox: priceBox, priceTag: priceTag, arrow: arrow, styleCard: styleCard, photo: photo, lead: lead, leadSvg: leadSvg, oneSize: oneSize, sizesText: sizesText, fabricNames: fabricNames, rules: R, esc: esc,
+  window.ThrUI = { priceBox: priceBox, priceTag: priceTag, arrow: arrow, styleCard: styleCard, photo: photo, photoNote: photoNote, lead: lead, leadSvg: leadSvg, oneSize: oneSize, sizesText: sizesText, fabricNames: fabricNames, rules: R, esc: esc,
     colourInfo: colourInfo, colourText: colourText, colourHtml: colourHtml, colourList: colourList, pantone: pantone, resolve: resolve, param: function (k) { return new URLSearchParams(location.search).get(k); } };
 })();

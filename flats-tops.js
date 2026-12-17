@@ -342,6 +342,47 @@
     return { front: f, back: b, an: an, vb: FULL, views: topViews(o, fa, ba, sleeveArea(o, g, 38, 38, .5)), dims: dimsTop(o, yT - 38), box: { chest: [CX + 46, yT + 66], neck: [CX - 22, yT - 24] }, geo: g };
   }
 
+  /* ======================================================================
+     CROPPED SHERPA HOODIE  (THR-H11): cropped pullover in pile fleece, hood, no pocket, drop shoulder with a full balloon
+     sleeve into a rib cuff, and a hem casing with a drawcord. Same letters as the pullover hoodie where they apply;
+     K is the hem casing height here (the pullover has a hem rib). The drawing numbers are the size M row of techdata-tops.js.
+     letters: A chest, B length, C across shoulder, D armhole drop, E sleeve length, F cuff opening, G bicep, H hem width,
+     I hood height, J hood width, K hem casing height, L cuff rib height
+     ====================================================================== */
+  /* ---------- cropped sherpa hoodie: the client's own Illustrator drawing (sherpa-user.js) ----------
+     The drawing keeps its own shapes. It is placed into the standard frame at 8 drawing units to 1 cm (4 units per cm
+     here, like every other style), so the callouts, measure lines and tech pack numbers can be read off it.
+     The back view is assumed from the front drawing (no back photo exists); it is marked as such on the reference sheet. */
+  var SU_S = .5, SU_TX = 200 - 364 * SU_S, SU_TY = 28 - 141 * SU_S;
+  function su(x, y) { return [r1(x * SU_S + SU_TX), r1(y * SU_S + SU_TY)]; }
+  function buildHoodSherpa() {
+    var SU = window.SherpaUser;
+    /* white fill = line art (tech pack, cards); any other fill = the cloth colour the buyer picked */
+    function paint(fill, view) {
+      var line = !fill || /^#f{3}$|^#f{6}$/i.test(fill);
+      var p = SU.svg({ mode: line ? "line" : "colour", view: view, cloth: line ? null : fill, weight: line ? 2.6 : 2.2, parts: true });
+      return '<g transform="translate(' + SU_TX + " " + SU_TY + ") scale(" + SU_S + ')">' + p.markup + "</g>";
+    }
+    var an = {
+      "Hood": su(232, 262), "Drop shoulder seam": su(140, 412), "Side seam": su(166, 560), "Sleeve gather": su(82, 866),
+      "Rib cuff": su(640, 912), "Hem casing": su(481, 690), "Drawcord": su(364, 735)
+    };
+    var a1 = su(166, 470), a2 = su(562, 470), b1 = su(505, 283), b2 = su(505, 700), c1 = su(140, 412), c2 = su(588, 412), bm = su(505, 580), cm = su(250, 412);
+    var dims = dimLine(a1[0], a1[1], a2[0], a2[1], "A", CX, a1[1], 0) + dimLine(b1[0], b1[1], b2[0], b2[1], "B", bm[0], bm[1], 1) + dimLine(c1[0], c1[1], c2[0], c2[1], "C", cm[0], cm[1], 2);
+    var views = { front: { vb: FULL, area: { cx: 200, cy: 190, w: 130, h: 100, rot: 0 } }, back: { vb: FULL, area: { cx: 200, cy: 200, w: 150, h: 140, rot: 0 } } };
+    function place(ids, view) {
+      var out = "";
+      (ids || []).forEach(function (id) {
+        var a = null, t = "";
+        if (view === "front") { if (id === "front") { a = views.front.area; t = "Front"; } else if (id === "chest-left") { a = { cx: CX + 50, cy: 172, w: 50, h: 44, rot: 0 }; t = "Logo"; } }
+        else if (view === "back" && id === "back") { a = views.back.area; t = "Back"; }
+        if (a) out += '<g class="pl"><rect x="' + r1(a.cx - a.w / 2) + '" y="' + r1(a.cy - a.h / 2) + '" width="' + a.w + '" height="' + a.h + '" rx="3"/><text x="' + a.cx + '" y="' + r1(a.cy + 4) + '" text-anchor="middle">' + t + "</text></g>";
+      });
+      return out;
+    }
+    return { front: paint("#fff", "front"), back: paint("#fff", "back"), paint: paint, an: an, vb: FULL, views: views, viewNames: { front: "Front", back: "Back" }, dims: dims, place: place };
+  }
+
   /* the numbers behind each drawing, for the consistency check against the tech pack table */
   var BUILDERS = { polo: buildPolo, henley: buildHenley, tank: buildTank, shirt: function (sku) { return buildShirt("shirt", sku); }, "shirt-os": function (sku) { return buildShirt("shirt-os", sku); }, "shirt-camp": buildCamp };
   F.topsGeo = function (kind, sku) { return BUILDERS[kind] ? BUILDERS[kind](sku).geo : null; };
@@ -352,6 +393,7 @@
   F.register("shirt", { name: "Shirt", bottom: false, build: function (sku) { return buildShirt("shirt", sku); } });
   F.register("shirt-os", { name: "Oversized shirt", bottom: false, build: function (sku) { return buildShirt("shirt-os", sku); } });
   F.register("shirt-camp", { name: "Camp collar shirt", bottom: false, build: buildCamp });
+  F.register("hoodie-sherpa", { name: "Cropped sherpa hoodie", bottom: false, build: buildHoodSherpa });
 
   /* ---------- per-style changes for the built-in kinds (cm, same letters and numbers as techdata-tops.js) ---------- */
   F.variants({

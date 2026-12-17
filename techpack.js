@@ -457,6 +457,7 @@
     leggings: ["Sheer fabric when stretched", "Seam popping or puckering", "Uneven waistband", "Skipped or loose stitches", "Hole, snag or fabric flaw", "Shade difference between pieces"],
     /* DRAFT lists for the expanded range: start from these, replace them with your own defect list */
     tank: ["Strap or armhole binding uneven or twisted", "Neck or armhole binding stretched or wavy", "Straps not matching in length or width", "Skipped or loose stitches", "Hole, snag or fabric flaw", "Shade difference between pieces"],
+    "hoodie-sherpa": ["Pile running a different way on one piece", "Hood panels not crossing evenly", "Cord casing twisted or tight, toggle loose", "Loose fibres or bald patches in the pile", "Skipped or loose stitches", "Shade difference between pieces"],
     henley: ["Placket crooked or uneven", "Button missing, loose or misaligned", "Neck rib uneven or not recovering", "Twisted side seams", "Skipped or loose stitches", "Hole, snag or fabric flaw", "Shade difference between pieces"],
     "sweat-qz": ["Zip or stand collar not lying flat", "Zip puckering or wavy", "Twisted side seams", "Pilling on the face", "Rib width mismatch", "Skipped or loose stitches", "Hole, snag or fabric flaw", "Shade difference between pieces"],
     polo: ["Collar or placket crooked", "Collar points uneven", "Rib cuff or hem not recovering", "Skipped or loose stitches", "Hole, snag or fabric flaw", "Shade difference between pieces"],

@@ -28,7 +28,8 @@
 
   window.THR_GROUPS = ORDER.map(function (id) {
     var m = meta(id) || { name: id, dye: "#1B2233", blurb: "" };
-    var items = ALL.filter(function (it) { return CAT[it.id] === id; });
+    /* a preview that has its own listing (it.sku is a ready style in data.js) shows as that listing, not as a preview */
+    var items = ALL.filter(function (it) { return CAT[it.id] === id && !(it.sku && D.style && D.style(it.sku)); });
     items.forEach(function (it) { it.gid = id; it.group = m.name.toLowerCase(); });
     return { id: id, name: m.name, group: m.name.toLowerCase(), items: items, dye: m.dye, blurb: m.blurb, extra: !(D.cat && D.cat(id)) };
   }).filter(function (g) { return g.items.length; });

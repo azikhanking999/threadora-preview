@@ -374,4 +374,4 @@ window.TechData = (function () {
   };
 })();
 
-if (typeof document !== "undefined" && document.currentScript) { ["techdata-tops.js?v=2127092d", "techdata-outer.js?v=de877722", "techdata-carry.js?v=b3301ebb"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }
+if (typeof document !== "undefined" && document.currentScript) { ["techdata-tops.js?v=2a4a2582", "techdata-outer.js?v=de877722", "techdata-carry.js?v=b3301ebb"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }

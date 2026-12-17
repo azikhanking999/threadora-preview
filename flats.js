@@ -515,6 +515,7 @@ window.Flats = (function () {
 
   function inner(kind, o) {
     o = o || {}; var r = build(kind, o.sku), v = o.view || "front";
+    if (r.paint && (v === "front" || v === "back")) return r.paint(o.fill || "#fff", v);
     return (r.v && r.v[v]) || (v === "back" ? r.back : r.front);
   }
 
@@ -545,7 +546,7 @@ window.Flats = (function () {
     var r = build(kind, o.sku), view = o.view || "front", fill = o.fill || "#F6F5F1", back = view === "back";
     var vw = r.views[view] || { vb: r.vb }, vb = (view === "front" || back) ? r.vb : (vw.vb || r.vb), custom = !!(r.v && r.v[view]);
     var s = '<svg class="flat' + (o.animate ? " flat--draw" : "") + (lum(fill) < 0.36 ? " flat--dark" : "") + '" viewBox="' + vb + '" role="img" aria-label="' + (o.label || nameOf(kind)) + ' technical flat" xmlns="http://www.w3.org/2000/svg" style="--fill:' + fill + '">';
-    s += custom ? r.v[view] : (back ? r.back : r.front);
+    s += r.paint ? r.paint(fill, back ? "back" : "front") : (custom ? r.v[view] : (back ? r.back : r.front));
     if (o.dims && !back && !custom && r.dims) s += r.dims;
     if (o.placements && o.placements.length) {
       if (r.place) s += r.place(o.placements, view);
@@ -573,4 +574,4 @@ window.Flats = (function () {
 })();
 
 /* extra garment kinds live in their own files, loaded right after this one */
-if (typeof document !== "undefined" && document.currentScript) { ["flats-tops.js?v=d7e407fd", "flats-outer.js?v=388776e4", "flats-carry.js?v=5af91144"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }
+if (typeof document !== "undefined" && document.currentScript) { ["sherpa-user-data.js?v=b7848b31", "sherpa-user.js?v=82fa7354", "flats-tops.js?v=5e8e57e1", "flats-outer.js?v=388776e4", "flats-carry.js?v=5af91144"].forEach(function (f) { document.write("<script src=\"" + f + "\"><\/script>"); }); }
