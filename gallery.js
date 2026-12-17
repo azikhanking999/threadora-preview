@@ -175,6 +175,8 @@
 
   /* ---------- the detail dialog ---------- */
   var dlg = $("gx-dlg"), last = null;
+  /* the smooth-scroll library swallows the wheel while it is stopped, so the dialog opts out and scrolls natively */
+  dlg.setAttribute("data-lenis-prevent", ""); $("gx-dlg-in").setAttribute("data-lenis-prevent", "");
   function row(k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
   function colourBlock(it) {
     var cs = it.colours || []; if (!cs.length) return "";
