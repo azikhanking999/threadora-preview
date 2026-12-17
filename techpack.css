@@ -49,6 +49,9 @@
 
 .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; }
 .cover__art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cover__photo { grid-column: 1 / -1; }
+.phbox { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; place-items: center; }
+.phbox img { display: block; max-width: 100%; max-height: 300px; width: auto; height: auto; object-fit: contain; }
 .pom { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .cons { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .cons__art { display: grid; gap: 14px; }

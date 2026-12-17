@@ -157,6 +157,13 @@
   function inkHtml(i) { return '<li>' + swatch(i, "ink-sw") + '<span>' + esc(i.name) + ' <small>' + (i.pms ? esc(i.pms) : "Pantone to be confirmed") + '</small></span></li>'; }
   function cwItem(id) { var i = U.colourInfo(id); return '<li>' + swatch(i) + '<span>' + esc(cwName(i)) + ' <small>' + esc(pmsNote(i)) + '</small></span></li>'; }
 
+  /* the real photo of the item, when we have one (a reference photo until we have our own) */
+  function photoFig() {
+    var p = U.photo ? U.photo(s) : "";
+    if (!p) return "";
+    return '<figure class="cover__photo"><div class="phbox"><img referrerpolicy="no-referrer" alt="' + esc(s.name) + '" src="' + esc(p) + '"></div><figcaption><b>' + esc(U.photoNote(s)) + '.</b> For look and feel. The drawings and numbers on these sheets set the spec.</figcaption></figure>';
+  }
+
   /* ---------- sheet 1: cover ---------- */
   function cover() {
     var std = M.src === "standard";
@@ -179,7 +186,7 @@
     return sheet(1, "s1", "Cover and style summary",
       '<div class="cover"><div class="cover__info"><p class="eyebrow">' + (std ? "Tech pack, standard spec" : "Your tech pack") + '</p><h2>' + esc(s.name) + '</h2>' + prep + info +
       (notesOf().length ? '<h3>Key details of this style</h3><ul class="keys">' + notesOf().map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' : "") + '<h3>Colourways</h3><ul class="cw">' + cols + '</ul><p class="small">Screen colours are a guide. Each colour is approved on a lab dip before bulk.</p></div>' +
-      '<div class="cover__art"><figure><div class="art">' + fr + '</div><figcaption>Front. Numbers point to the operations on sheet 3.</figcaption></figure>' +
+      '<div class="cover__art">' + photoFig() + '<figure><div class="art">' + fr + '</div><figcaption>Front. Numbers point to the operations on sheet 3.</figcaption></figure>' +
       '<figure><div class="art">' + bk + '</div><figcaption>Back</figcaption></figure></div></div>' +
       '<div class="status"><b>Status:</b> draft starting spec written by Threadora. It is the base for your sample. Measurements, stitching, trims and colours are confirmed or changed on the pre-production sample, and every change is logged on sheet 7. Where your own pack or measurement guide differs, yours overrides this one.</div>');
   }
