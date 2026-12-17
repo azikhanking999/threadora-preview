@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1f88a9ce">
-<link rel="stylesheet" href="home.css?v=22cdb9a2">
-<link rel="stylesheet" href="quality.css?v=e1e8f268">
-<link rel="stylesheet" href="home-plus.css?v=d35cbb82">
-<link rel="stylesheet" href="hero-photo.css?v=41379756">
+<link rel="stylesheet" href="site.css?v=a6ac0aae">
+<link rel="stylesheet" href="home.css?v=01611f7e">
+<link rel="stylesheet" href="quality.css?v=91a9d500">
+<link rel="stylesheet" href="home-plus.css?v=46427efd">
+<link rel="stylesheet" href="hero-photo.css?v=10e3d064">
 <noscript><style>.reveal,.words .w>span{opacity:1!important;transform:none!important}.scrub .sw{color:inherit!important}</style></noscript>
 </head>
 <body data-page="home">
@@ -148,7 +148,7 @@
     <div class="stu__panel">
       <div class="stu__mock" aria-hidden="true">
         <div class="stu__bar" id="stu-views"></div>
-        <div class="stu__canvas" id="stu-canvas"><div class="stu__tools" id="stu-tools"></div><svg class="stu__cur" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#2B1B11" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="stu__canvas" id="stu-canvas"><div class="stu__tools" id="stu-tools"></div><svg class="stu__cur" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#0A0B0E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
         <div class="stu__areas" id="stu-areas"></div>
       </div>
       <div class="stu__copy">
@@ -259,7 +259,7 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="data.js?v=02286969"></script>
+<script src="data.js?v=3c8f6c13"></script>
 <script src="can-make.js?v=fb80dd2a"></script>
 <script src="brands.js?v=0732eb44"></script>
 <script src="style-photos.js?v=0526400c"></script>
@@ -267,12 +267,12 @@
 <script src="hoodies-data.js?v=a676a7ab"></script>
 <script src="pants-data.js?v=821d8343"></script>
 <script src="sets-data.js?v=efea8779"></script>
-<script src="catalogue.js?v=4c8f342e"></script>
+<script src="catalogue.js?v=be2cadf6"></script>
 <script src="flats.js?v=db320cd8"></script>
-<script src="site.js?v=03125cce"></script>
+<script src="site.js?v=56431643"></script>
 <script src="motion.js?v=8d36af94"></script>
-<script src="illus.js?v=b432a821"></script>
-<script src="quality.js?v=b591dd99"></script>
+<script src="illus.js?v=73176026"></script>
+<script src="quality.js?v=30f2ecbe"></script>
 <script>
 (function () {
   var D = window.THR, F = window.Flats, A = window.ThrUI.arrow, M = window.Motion;
@@ -293,13 +293,13 @@
   $("f-styles").innerHTML = D.styles.length + "<small> styles</small>";
 
   /* ---------- what we make: one tile per product line ----------
-     Each tile is a beige, tan or deep brown surface with a photo: the front of one style, and the back on hover.
+     Each tile is a dark grey surface (the first one red) with a photo: the front of one style, and the back on hover.
      The 15 lines with ready styles come first (data.js), then the newer ones that so far hold
      style previews only (jeans, vests, jumpsuits and sets). The photo styles are filed in catalogue.js. */
   /* Light, mid and deep tones run on a diagonal across the grid, whatever the column count, so no two neighbours match. */
-  var TONES = { light: ["#EEE4D1", "#E8DCC5"], mid: ["#D9C3A0", "#D3BA95"], deep: ["#6B4128", "#4A2F1E", "#5A3822"] };
+  var TONES = { light: ["#1B2028", "#222831"], mid: ["#262D37", "#29313C"], deep: ["#14171C", "#191D24", "#171B21"] };
   function tone(i, cols) {
-    if (i === 0) return { bg: "#7A4B2A", cls: "mkc--accent" };
+    if (i === 0) return { bg: "#D82C27", cls: "mkc--accent" };
     var k = (Math.floor(i / cols) + i % cols) % 3, set = k === 0 ? TONES.light : k === 1 ? TONES.mid : TONES.deep;
     return { bg: set[i % set.length], cls: k === 2 ? "mkc--dk" : "" };
   }
@@ -314,7 +314,7 @@
     var ph = (window.THR_CARDPHOTO || {})[c.id];
     var art = ph
       ? '<div class="mkc__art mkc__art--photo" aria-hidden="true"><img class="f" src="' + ph[0] + '" alt="" width="720" height="900" loading="lazy" decoding="async"><img class="b" src="' + ph[1] + '" alt="" width="720" height="900" loading="lazy" decoding="async"></div>'
-      : '<div class="mkc__art" aria-hidden="true">' + F.svg(lead.kind || c.kind, { fill: "#C9AE86", label: lead.name, sku: lead.sku }) + '</div>';
+      : '<div class="mkc__art" aria-hidden="true">' + F.svg(lead.kind || c.kind, { fill: "#B7BFCE", label: lead.name, sku: lead.sku }) + '</div>';
     var count = n ? n + " ready " + (n === 1 ? "style" : "styles") : p + " style " + (p === 1 ? "preview" : "previews");
     var more = n && p ? '<span class="mkc__pv">+ ' + p + ' style ' + (p === 1 ? "preview" : "previews") + '</span>' : "";
     return '<a class="mkc reveal" style="--rd:' + ((i % 6) * .05) + 's" href="category.html?cat=' + encodeURIComponent(c.id) + '">' + art +
@@ -348,18 +348,18 @@
   })();
 
   /* ---------- design studio: a small mock of the tool ---------- */
-  var tee = F.svg("tee", { fill: "#EFE5D2", label: "T-shirt with artwork" });
+  var tee = F.svg("tee", { fill: "#DDE3EE", label: "T-shirt with artwork" });
   var area = { cx: 200, cy: 200, w: 136, h: 176 }, names = ["Front", "Back", "Left sleeve", "Right sleeve"];
   try {
     var vs = F.views && F.views("tee");
     if (vs && vs.length) { area = vs[0].area; names = vs.map(function (v) { return v.name; }); }
   } catch (e) { }
   var k = area.w / 136, fs = Math.round(34 * k);
-  var art = '<rect x="' + (area.cx - area.w / 2) + '" y="' + (area.cy - area.h / 2) + '" width="' + area.w + '" height="' + area.h + '" rx="4" fill="rgba(122,75,42,.08)" stroke="#7A4B2A" stroke-width="1.4"/>' +
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(function (c) { return '<rect x="' + (area.cx + c[0] * area.w / 2 - 4) + '" y="' + (area.cy + c[1] * area.h / 2 - 4) + '" width="8" height="8" rx="1.5" fill="#FBF7EF" stroke="#7A4B2A" stroke-width="1.4"/>'; }).join("") +
-    '<g class="art-1"><text x="' + area.cx + '" y="' + (area.cy - 24 * k) + '" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="' + fs + '" fill="#2B1B11" style="font-variation-settings:\'wdth\' 85">YOUR</text><text x="' + area.cx + '" y="' + (area.cy + 10 * k) + '" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="' + fs + '" fill="#7A4B2A" style="font-variation-settings:\'wdth\' 85">LOGO</text></g>' +
-    '<g class="art-2"><circle cx="' + area.cx + '" cy="' + (area.cy - 72 * k) + '" r="' + (12 * k) + '" fill="#2B1B11"/></g>' +
-    '<g class="art-3"><path d="M' + (area.cx - 24 * k) + ' ' + (area.cy + 36 * k) + 'H' + (area.cx + 24 * k) + '" stroke="#7A4B2A" stroke-width="4" stroke-linecap="round"/></g>';
+  var art = '<rect x="' + (area.cx - area.w / 2) + '" y="' + (area.cy - area.h / 2) + '" width="' + area.w + '" height="' + area.h + '" rx="4" fill="rgba(229,50,45,0.08)" stroke="#E5322D" stroke-width="1.4"/>' +
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(function (c) { return '<rect x="' + (area.cx + c[0] * area.w / 2 - 4) + '" y="' + (area.cy + c[1] * area.h / 2 - 4) + '" width="8" height="8" rx="1.5" fill="#E7E9EE" stroke="#E5322D" stroke-width="1.4"/>'; }).join("") +
+    '<g class="art-1"><text x="' + area.cx + '" y="' + (area.cy - 24 * k) + '" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="' + fs + '" fill="#0A0B0E" style="font-variation-settings:\'wdth\' 85">YOUR</text><text x="' + area.cx + '" y="' + (area.cy + 10 * k) + '" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="' + fs + '" fill="#E5322D" style="font-variation-settings:\'wdth\' 85">LOGO</text></g>' +
+    '<g class="art-2"><circle cx="' + area.cx + '" cy="' + (area.cy - 72 * k) + '" r="' + (12 * k) + '" fill="#0A0B0E"/></g>' +
+    '<g class="art-3"><path d="M' + (area.cx - 24 * k) + ' ' + (area.cy + 36 * k) + 'H' + (area.cx + 24 * k) + '" stroke="#E5322D" stroke-width="4" stroke-linecap="round"/></g>';
   $("stu-canvas").insertAdjacentHTML("afterbegin", tee.replace("</svg>", art + "</svg>"));
   $("stu-views").innerHTML = names.map(function (n, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '>' + esc(n) + '</span>'; }).join("");
   var ico = function (d) { return '<i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg></i>'; };
@@ -419,6 +419,6 @@
 })();
 </script>
 <script src="hero-photo.js?v=ab5715d4"></script>
-<script src="home-plus.js?v=e06c0ed3"></script>
+<script src="home-plus.js?v=3931b46a"></script>
 </body>
 </html>

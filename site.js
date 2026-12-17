@@ -5,7 +5,7 @@
   var KEY = "thr.quote", SENT = "thr.sent";
 
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var menuIco = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1B11" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
+  var menuIco = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
   var closeIco = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 
   var Q = {
@@ -398,7 +398,7 @@
       '</div></div></header>' +
       '<div class="menu on-ink" id="menu" aria-label="Menu" role="dialog" aria-modal="true"><div class="wrap"><div class="menu__top"><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><button class="menu__x" type="button" aria-label="Close menu">' + closeIco + '</button></div>' +
       '<ul>' + D.categories.concat(extras).map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
-      '<li><a href="studio.html" style="--c:#E0B27A;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#C9A27A;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="techpack-service.html" style="--c:#D9B98A;--i:' + (nCat + 2) + '"><i></i>Tech pack service</a></li><li><a href="fabrics.html" style="--c:#B58B5A;--i:' + (nCat + 3) + '"><i></i>Fabrics and leather</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 4) + '"><i></i>Your quote</a></li></ul>' +
+      '<li><a href="studio.html" style="--c:#FF6B63;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#FF6B63;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="techpack-service.html" style="--c:#FF6B63;--i:' + (nCat + 2) + '"><i></i>Tech pack service</a></li><li><a href="fabrics.html" style="--c:#8F97A6;--i:' + (nCat + 3) + '"><i></i>Fabrics and leather</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 4) + '"><i></i>Your quote</a></li></ul>' +
       '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices shown as you order, confirmed in your written quote.</p></div></div>';
   }
 

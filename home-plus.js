@@ -34,10 +34,10 @@
   var fig = $("net-fig");
   if (fig) {
     var A = window.ThrArt;
-    var CHECK = A ? A.badge(0, 0, 15) : '<circle r="13" fill="none" stroke="#E0B27A" stroke-width="2"/><path d="M-6 0l4.6 4.8 8.2-9.6" fill="none" stroke="#E0B27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    var CHECK = A ? A.badge(0, 0, 15) : '<circle r="13" fill="none" stroke="#FF6B63" stroke-width="2"/><path d="M-6 0l4.6 4.8 8.2-9.6" fill="none" stroke="#FF6B63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
     function pill(x, y, w, h, t, sub, d, cls) {
       return '<g class="pop" style="--d:' + d + 's"><rect class="' + (cls || "pill") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2 > 26 ? 18 : h / 2) + '"/>' +
-        (A ? '<circle cx="' + (x + 27) + '" cy="' + (y + h / 2) + '" r="15" fill="#4A3322" stroke="rgba(224,178,122,.5)" stroke-width="1"/>' + (sub ? A.factory(x + 27, y + h / 2, "#E0B27A", .95) : A.globe(x + 27, y + h / 2, "#E0B27A", .8)) : '<circle cx="' + (x + 27) + '" cy="' + (y + h / 2) + '" r="5" fill="#E0B27A"/>') +
+        (A ? '<circle cx="' + (x + 27) + '" cy="' + (y + h / 2) + '" r="15" fill="#23262D" stroke="rgba(255,74,67,0.5)" stroke-width="1"/>' + (sub ? A.factory(x + 27, y + h / 2, "#FF6B63", .95) : A.globe(x + 27, y + h / 2, "#FF6B63", .8)) : '<circle cx="' + (x + 27) + '" cy="' + (y + h / 2) + '" r="5" fill="#FF4A43"/>') +
         '<text class="t-h" style="font-size:' + (sub ? 22 : 21) + 'px" x="' + (x + 50) + '" y="' + (y + h / 2 + (sub ? -2 : 7)) + '">' + t + '</text>' + (sub ? '<text class="mono" x="' + (x + 50) + '" y="' + (y + h / 2 + 17) + '">' + sub + "</text>" : "") + "</g>";
     }
     function path(d, delay, mv) {

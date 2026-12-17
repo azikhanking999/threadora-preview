@@ -5,13 +5,13 @@
 .pstage { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .pstage__bg { position: relative; isolation: isolate; }
 .pstage__pair { --drop: clamp(12px, 1.3vw, 18px); position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.1vw, 16px); align-items: start; padding-bottom: var(--drop); }
-.pstage__slot { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #E6E3E0; border-radius: clamp(14px, 1.5vw, 22px); box-shadow: 0 34px 56px -32px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .07); }
+.pstage__slot { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #14161B; border-radius: clamp(14px, 1.5vw, 22px); box-shadow: 0 34px 56px -32px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .07); }
 .pstage__slot + .pstage__slot { transform: translateY(var(--drop)); }
 .pstage__slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; will-change: opacity, transform; }
 .pstage__slot img.is-out { opacity: 0; }
-.pstage__side { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font: 500 11.5px var(--mono); color: #4A3626; background: rgba(248, 243, 234, .88); border: 1px solid rgba(43, 27, 17, .1); border-radius: 999px; padding: 4px 11px; }
-.pstage__tag { position: absolute; z-index: 4; left: 14px; top: -13px; display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: #2B1B11; background: #F8F3EA; border: 1px solid rgba(43, 27, 17, .14); border-radius: 999px; padding: 6px 12px 6px 10px; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .7); }
-.pstage__tag i { width: 7px; height: 7px; border-radius: 50%; background: #7A4B2A; }
+.pstage__side { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font: 500 11.5px var(--mono); color: #F3F4F6; background: rgba(10,11,14,0.88); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 4px 11px; }
+.pstage__tag { position: absolute; z-index: 4; left: 14px; top: -13px; display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); color: #F3F4F6; background: #111318; border: 1px solid rgba(255,255,255,0.11); border-radius: 999px; padding: 6px 12px 6px 10px; box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .7); }
+.pstage__tag i { width: 7px; height: 7px; border-radius: 50%; background: #E5322D; }
 
 /* caption: group and name on the left, controls on the right, the note on its own line below */
 .pstage__cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: end; }
@@ -24,20 +24,20 @@
 .pstage__ctl { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; gap: 8px; }
 .pstage__nav { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .3s var(--out); }
 .pstage__nav svg { width: 20px; height: 20px; }
-.pstage__nav:hover { background: var(--accent-hi); color: #2B1B11; border-color: var(--accent-hi); }
+.pstage__nav:hover { background: var(--accent-hi); color: #F3F4F6; border-color: var(--accent-hi); }
 .pstage__nav:active { transform: scale(.94); }
 .pstage__nav:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 
 /* thumbnails: a contact strip along the bottom of the panel, with the button to that category at its end */
 .hero__rail { display: flex; align-items: center; gap: 12px 18px; margin-top: clamp(14px, 1.4vw, 20px); padding-top: 12px; border-top: 1px solid var(--line); }
 .hero__rail .btn { flex: none; white-space: nowrap; margin-bottom: 6px; }
-.pstage__strip { position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 0 2px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(243, 234, 219, .3) transparent; }
-.pstage__strip button { all: unset; box-sizing: border-box; flex: 0 0 auto; position: relative; width: 48px; aspect-ratio: 4 / 5; border-radius: 9px; overflow: hidden; cursor: pointer; background: #E6E3E0; border: 2px solid transparent; opacity: .72; scroll-snap-align: start; transition: border-color .3s var(--out), transform .3s var(--out), opacity .3s; }
+.pstage__strip { position: relative; flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; padding: 0 2px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(243,244,246,0.30) transparent; }
+.pstage__strip button { all: unset; box-sizing: border-box; flex: 0 0 auto; position: relative; width: 48px; aspect-ratio: 4 / 5; border-radius: 9px; overflow: hidden; cursor: pointer; background: #14161B; border: 2px solid transparent; opacity: .72; scroll-snap-align: start; transition: border-color .3s var(--out), transform .3s var(--out), opacity .3s; }
 .pstage__strip button img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pstage__strip button:hover { transform: translateY(-2px); opacity: 1; }
 .pstage__strip button[aria-pressed="true"] { border-color: var(--accent-hi); opacity: 1; }
 .pstage__strip button:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; opacity: 1; }
-.pstage__strip.is-auto button[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; border-radius: 3px; background: #7A4B2A; transform-origin: 0 50%; animation: pstageProg var(--dur, 4s) linear forwards; }
+.pstage__strip.is-auto button[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; border-radius: 3px; background: #E5322D; transform-origin: 0 50%; animation: pstageProg var(--dur, 4s) linear forwards; }
 @keyframes pstageProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* short laptop screens: a smaller stage, so more of it is on the first screen */

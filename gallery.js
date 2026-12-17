@@ -10,7 +10,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- swatch drawings (shared pattern definitions, tone-independent) ---------- */
-  var INK = "#2B1B11";
+  var INK = "#0A0B0E";
   function P(id, w, h, body) { return '<pattern id="fp-' + id + '" width="' + w + '" height="' + h + '" patternUnits="userSpaceOnUse">' + body + "</pattern>"; }
   function line(d, w, o, c) { return '<path d="' + d + '" fill="none" stroke="' + (c || INK) + '" stroke-opacity="' + o + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function dot(x, y, r, o, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || INK) + '" fill-opacity="' + o + '"/>'; }

@@ -5,22 +5,22 @@
 (function () {
   "use strict";
   var P = {
-    bg: "#2B1B11", l1: "#3A281B", l2: "#4A3322", edge: "#6B513B", mat: "#33231A",
-    cream: "#EFE3CF", shade: "#DCCBAE", rib: "#CDB993", seam: "#A88B66", back: "#B39B76",
-    paper: "#F8F1E4", ink: "#4A3322", soft: "#CDBDA2", wal: "#8A5630",
-    gold: "#E0B27A", gold2: "#C08A4A", mut: "#BBA78F",
-    kT: "#D6AE78", kL: "#BD9058", kR: "#A47A46", tape: "#F1E4CA", kraft: "#DCC198", kraftE: "#B79A6B"
+    bg: "#F3F4F6", l1: "#F3F4F6", l2: "#F3F4F6", edge: "#C9CDD6", mat: "#F3F4F6",
+    cream: "#F3F4F6", shade: "#B7BFCE", rib: "#B7BFCE", seam: "#8F97A6", back: "#8F97A6",
+    paper: "#F3F4F6", ink: "#F3F4F6", soft: "#B7BFCE", wal: "#FF6B63",
+    gold: "#FF6B63", gold2: "#FF6B63", mut: "#B7BFCE",
+    kT: "#FF6B63", kL: "#FF6B63", kR: "#FF6B63", tape: "#F3F4F6", kraft: "#FF6B63", kraftE: "#8F97A6"
   };
   var MONO = 'font-family="IBM Plex Mono, monospace"';
 
   /* gradients shared by every drawing on the page */
   if (!document.getElementById("ta-defs")) {
     document.body.insertAdjacentHTML("afterbegin", '<svg id="ta-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-      '<radialGradient id="ta-glow"><stop offset="0" stop-color="#E0B27A" stop-opacity=".24"/><stop offset=".6" stop-color="#E0B27A" stop-opacity=".07"/><stop offset="1" stop-color="#E0B27A" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="ta-glow"><stop offset="0" stop-color="#FF4A43" stop-opacity=".24"/><stop offset=".6" stop-color="#FF4A43" stop-opacity=".07"/><stop offset="1" stop-color="#FF4A43" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="ta-floor"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="ta-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EEDD"/><stop offset="1" stop-color="#E2D2B6"/></linearGradient>' +
-      '<linearGradient id="ta-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF8EF"/><stop offset="1" stop-color="#ECE0CA"/></linearGradient>' +
-      '<linearGradient id="ta-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC893"/><stop offset="1" stop-color="#C88E4C"/></linearGradient>' +
+      '<linearGradient id="ta-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14161B"/><stop offset="1" stop-color="#1A1D24"/></linearGradient>' +
+      '<linearGradient id="ta-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111318"/><stop offset="1" stop-color="#14161B"/></linearGradient>' +
+      '<linearGradient id="ta-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1D24"/><stop offset="1" stop-color="#E5322D"/></linearGradient>' +
       "</defs></svg>");
   }
 
@@ -85,14 +85,14 @@
   function carton(cx, cy, s) {
     return '<g transform="translate(' + cx + " " + cy + ") scale(" + s + ')" stroke="none">' +
       '<path d="M0 -52L72 -18L0 16L-72 -18Z" fill="' + P.kT + '"/><path d="M-72 -18L0 16V86L-72 52Z" fill="' + P.kL + '"/><path d="M0 16L72 -18V52L0 86Z" fill="' + P.kR + '"/>' +
-      '<path d="M29.5 -38.1L42.5 -31.9L-29.5 2.1L-42.5 -4.1Z" fill="' + P.tape + '"/><path d="M-42.5 -4.1L-29.5 2.1V20.1L-42.5 13.9Z" fill="#DFCDAA"/>' +
+      '<path d="M29.5 -38.1L42.5 -31.9L-29.5 2.1L-42.5 -4.1Z" fill="' + P.tape + '"/><path d="M-42.5 -4.1L-29.5 2.1V20.1L-42.5 13.9Z" fill="#B7BFCE"/>' +
       '<path d="M16 34.4L54 16.5V40.5L16 58.4Z" fill="' + P.paper + '"/><path d="M22 41.5L48 29.2M22 49L40 40.5" fill="none" stroke="' + P.ink + '" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>' +
-      '<path d="M-72 -18L0 16L72 -18M0 16V86" fill="none" stroke="#F6E2BE" stroke-width="1.1" opacity=".5" vector-effect="non-scaling-stroke"/></g>';
+      '<path d="M-72 -18L0 16L72 -18M0 16V86" fill="none" stroke="#E7E9EE" stroke-width="1.1" opacity=".5" vector-effect="non-scaling-stroke"/></g>';
   }
   /* a wooden hanger; (cx, y) is the bottom of the hook */
   function hanger(cx, y, s) {
     return '<g transform="translate(' + cx + " " + y + ") scale(" + (s || 1) + ')"><path d="M0 2V-9C0 -21 -15 -21 -15 -10" fill="none" stroke="' + P.gold + '" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<path d="M0 0L47 17C52 19 51 26 45 26H-45C-51 26 -52 19 -47 17Z" fill="' + P.kL + '" stroke="none"/><path d="M-40 21.5H40" fill="none" stroke="#EBCB9A" stroke-width="1.4" opacity=".6" stroke-linecap="round"/></g>';
+      '<path d="M0 0L47 17C52 19 51 26 45 26H-45C-51 26 -52 19 -47 17Z" fill="' + P.kL + '" stroke="none"/><path d="M-40 21.5H40" fill="none" stroke="#B7BFCE" stroke-width="1.4" opacity=".6" stroke-linecap="round"/></g>';
   }
   /* a swing tag; (x, y) is the hole the string goes through */
   function tag(x, y, rot, s) {
@@ -118,37 +118,37 @@
     '<circle cx="66" cy="48.5" r="3.4" fill="' + P.wal + '" stroke="none"/>' + bar(72, 46.7, 10, 3.6, P.wal) + bar(62, 54.6, 20, 3, P.wal, .5) + handles(57, 40, 30, 22) +
     badge(112, 24, 9) +
     box(134, 21, 56, 80, 9, P.l1, P.edge, 1.2) + bar(142, 31, 30, 5, P.cream) + bar(142, 41, 20, 3.6, P.mut, .7) +
-    dot(148, 60, 5.2, "#F3EADB", { sel: 1 }) + dot(163, 60, 5.2, P.gold2) + dot(178, 60, 5.2, "#6B4A33") +
+    dot(148, 60, 5.2, "#F3F4F6", { sel: 1 }) + dot(163, 60, 5.2, P.gold2) + dot(178, 60, 5.2, "#F3F4F6") +
     box(142, 77, 40, 15, 7.5, "url(#ta-gold)") + line("M147.5 84.6l2.6 2.6l4.6 -5.4", P.bg, 1.6) + bar(159, 82.5, 16, 4, P.bg, .7));
   var lvl1 = wrap("200 120",
     glow(96, 60, 98, 60) +
-    '<g transform="rotate(-4 70 60)">' + sheet(28, 10, 84, 100, { r: 7 }) + bar(36, 19, 26, 4.5, P.ink) + tee(70, 32, .17, { ink: P.ink, fill: "#EFE4CF", sw: 1.5 }) + hdim(46, 94, 100, P.wal, 1.5) + "</g>" +
+    '<g transform="rotate(-4 70 60)">' + sheet(28, 10, 84, 100, { r: 7 }) + bar(36, 19, 26, 4.5, P.ink) + tee(70, 32, .17, { ink: P.ink, fill: "#F3F4F6", sw: 1.5 }) + hdim(46, 94, 100, P.wal, 1.5) + "</g>" +
     line("M97 39L138 33M100 62L138 60M94 85L138 87", P.mut, 1.2, .7) +
     '<g fill="' + P.gold + '" stroke="none"><circle cx="97" cy="39" r="2.4"/><circle cx="100" cy="62" r="2.4"/><circle cx="94" cy="85" r="2.4"/></g>' +
     [0, 1, 2].map(function (i) { var y = 22 + i * 27; return box(138, y, 54, 22, 7, P.l1, P.edge, 1.1) + pin(150, y + 11, "ABC".charAt(i), 6.6) + bar(162, y + 8.5, 22 - i * 4, 5, P.cream, .85); }).join(""));
   var lvl2 = wrap("200 120",
     glow(104, 60, 98, 60) + floor(126, 109, 60, 7) +
-    '<g transform="rotate(-7 56 58)">' + sheet(24, 14, 66, 88, { r: 6 }) + bar(32, 23, 24, 4.5, P.ink) + tee(57, 36, .12, { ink: P.ink, fill: "#EFE4CF", sw: 1.3 }) + bar(32, 84, 40, 3.4, P.soft) + bar(32, 91, 28, 3.4, P.soft) + "</g>" +
+    '<g transform="rotate(-7 56 58)">' + sheet(24, 14, 66, 88, { r: 6 }) + bar(32, 23, 24, 4.5, P.ink) + tee(57, 36, .12, { ink: P.ink, fill: "#F3F4F6", sw: 1.3 }) + bar(32, 84, 40, 3.4, P.soft) + bar(32, 91, 28, 3.4, P.soft) + "</g>" +
     carton(128, 54, .62) + badge(172, 24, 9.5));
 
   /* ---------- how it works: five steps (320 x 220) ---------- */
   var how0 = wrap("320 220",
     glow(160, 110, 152, 104) +
-    '<g transform="rotate(-6 86 108)">' + sheet(30, 34, 112, 150, { r: 8 }) + tee(86, 58, .25, { ink: P.ink, fill: "#EFE4CF", sw: 1.6 }) + bar(46, 158, 62, 4, P.soft) + bar(46, 168, 40, 4, P.soft) + "</g>" +
+    '<g transform="rotate(-6 86 108)">' + sheet(30, 34, 112, 150, { r: 8 }) + tee(86, 58, .25, { ink: P.ink, fill: "#F3F4F6", sw: 1.6 }) + bar(46, 158, 62, 4, P.soft) + bar(46, 168, 40, 4, P.soft) + "</g>" +
     pencil(118, 152, 58, 42) + tx(166, 116, "or", P.mut, { a: "middle", s: 12 }) +
     box(186, 28, 112, 162, 12, P.l1, P.gold, 1.5) + box(194, 36, 96, 98, 8, P.l2) + tee(242, 44, .24) +
     bar(196, 146, 54, 6, P.cream) + bar(196, 158, 34, 4, P.mut, .7) +
-    dot(202, 176, 5.5, "#F3EADB", { sel: 1 }) + dot(220, 176, 5.5, P.rib) + dot(238, 176, 5.5, P.wal) + dot(256, 176, 5.5, "#241610") +
+    dot(202, 176, 5.5, "#F3F4F6", { sel: 1 }) + dot(220, 176, 5.5, P.rib) + dot(238, 176, 5.5, P.wal) + dot(256, 176, 5.5, "#F3F4F6") +
     badge(292, 34, 11));
   var how1 = wrap("320 220",
     sheet(56, 14, 208, 192, { r: 10 }) + bar(70, 28, 66, 7, P.ink) + box(216, 25, 34, 13, 6.5, "url(#ta-gold)") +
-    tee(122, 50, .25, { ink: P.ink, fill: "#EFE4CF" }) + hdim(86, 158, 149, P.wal, 1.7) + pin(122, 149, "A", 7.5, { bg: P.wal, fg: P.paper }) + vdim(180, 50, 136, P.wal, 1.7) + pin(180, 93, "B", 7.5, { bg: P.wal, fg: P.paper }) +
+    tee(122, 50, .25, { ink: P.ink, fill: "#F3F4F6" }) + hdim(86, 158, 149, P.wal, 1.7) + pin(122, 149, "A", 7.5, { bg: P.wal, fg: P.paper }) + vdim(180, 50, 136, P.wal, 1.7) + pin(180, 93, "B", 7.5, { bg: P.wal, fg: P.paper }) +
     [30, 22, 34, 26, 30].map(function (w, i) { var y = 56 + i * 19; return bar(198, y, w, 5, P.ink, .75) + bar(238, y, 14, 5, P.soft) + (i < 4 ? line("M198 " + (y + 12) + "H252", P.soft, 1, .8) : ""); }).join("") +
-    dot(84, 181, 8, "#F6EEDF", { ring: P.soft }) + dot(106, 181, 8, "#D9C7A3", { ring: "none" }) + dot(128, 181, 8, P.wal, { ring: "none" }) + dot(150, 181, 8, P.l1, { ring: "none" }) +
+    dot(84, 181, 8, "#F3F4F6", { ring: P.soft }) + dot(106, 181, 8, "#FF6B63", { ring: "none" }) + dot(128, 181, 8, P.wal, { ring: "none" }) + dot(150, 181, 8, P.l1, { ring: "none" }) +
     [0, 1, 2, 3].map(function (i) { return box(188 + i * 17, 174, 13, 13, 3.5, i === 2 ? P.wal : "none", i === 2 ? "none" : P.ink, 1.3); }).join(""));
   var how2 = wrap("320 220",
     sheet(84, 12, 152, 196, { r: 10 }) + bar(100, 28, 58, 8, P.ink) + box(188, 25, 34, 14, 7, "url(#ta-gold)") + bar(100, 48, 78, 4, P.soft) + bar(100, 58, 56, 4, P.soft) +
-    [46, 38, 52].map(function (w, i) { var y = 82 + i * 22; return bar(100, y, w, 5, P.ink, .7) + box(190, y - 4, 30, 13, 3, "#FFFDF8", P.ink, 1.2) + line("M100 " + (y + 14) + "H220", P.soft, 1, .9); }).join("") +
+    [46, 38, 52].map(function (w, i) { var y = 82 + i * 22; return bar(100, y, w, 5, P.ink, .7) + box(190, y - 4, 30, 13, 3, "#F3F4F6", P.ink, 1.2) + line("M100 " + (y + 14) + "H220", P.soft, 1, .9); }).join("") +
     bar(100, 152, 30, 6, P.ink) + box(184, 147, 36, 16, 4, "url(#ta-gold)") +
     line("M100 190c7 -12 11 7 18 -2s9 -10 15 0s8 3 12 -3", P.ink, 1.8) + line("M98 198H152", P.soft, 1.2) +
     '<path d="M197 190L190 207L198.5 202.5L203 210L206.5 193ZM211 190L218 207L209.5 202.5L205 210L201.5 193Z" fill="' + P.gold2 + '" stroke="none"/>' + badge(204, 184, 14));
@@ -180,14 +180,14 @@
   for (gi = 0; gi < 8; gi++) gridLines += "M14 " + (38 + gi * 28) + "H406";
   function piece(d) { return '<path d="' + d + '" transform="translate(3 4)" fill="#000" opacity=".3" stroke="none"/><path d="' + d + '" fill="' + P.kraft + '" stroke="' + P.kraftE + '" stroke-width="1.2" stroke-linejoin="round"/>'; }
   var pattern = wrap("420 270",
-    box(14, 10, 392, 250, 14, P.mat, "#5A4331", 1.2) + '<clipPath id="ta-mat"><rect x="14" y="10" width="392" height="250" rx="14"/></clipPath><path clip-path="url(#ta-mat)" d="' + gridLines + '" stroke="#fff" stroke-width="1" opacity=".05"/>' +
+    box(14, 10, 392, 250, 14, P.mat, "#F3F4F6", 1.2) + '<clipPath id="ta-mat"><rect x="14" y="10" width="392" height="250" rx="14"/></clipPath><path clip-path="url(#ta-mat)" d="' + gridLines + '" stroke="#fff" stroke-width="1" opacity=".05"/>' +
     line("M26 26h8M30 22v8M386 26h8M390 22v8", P.mut, 1.2, .6) +
     '<g transform="translate(36 22)">' + piece("M60 20C76 38 104 38 120 20L158 36L172 92L152 100L150 196L30 196L28 100L8 92L22 36Z") +
     line("M90 70V168M84 80L90 70L96 80M84 158L90 168L96 158", P.ink, 1.6) +
-    '<path d="M28 95.5L34.5 100L28 104.5ZM150 95.5L143.5 100L150 104.5ZM85.5 196L90 189.5L94.5 196Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(126, 241, "front, cut 1", "#D9CBB5", { a: "middle", s: 12.5 }) +
+    '<path d="M28 95.5L34.5 100L28 104.5ZM150 95.5L143.5 100L150 104.5ZM85.5 196L90 189.5L94.5 196Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(126, 241, "front, cut 1", "#B7BFCE", { a: "middle", s: 12.5 }) +
     '<g transform="translate(246 22)">' + piece("M10 20L74 0L96 74L64 128L0 104Z") + line("M40 40L56 92M35.5 50.5L40 40L48 47.5M48 84.5L56 92L60.5 81.5", P.ink, 1.6) +
-    '<path d="M5.8 15.4L13.5 18.9L7.6 24.6Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(298, 173, "sleeve, cut 2", "#D9CBB5", { a: "middle", s: 12.5 }) +
-    '<g transform="translate(256 192)">' + piece("M0 8C30 -6 90 -6 120 8L116 30C90 20 30 20 4 30Z") + '<path d="M55.5 -2.5L60 4L64.5 -2.5Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(316, 247, "collar, cut 1", "#D9CBB5", { a: "middle", s: 12.5 }),
+    '<path d="M5.8 15.4L13.5 18.9L7.6 24.6Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(298, 173, "sleeve, cut 2", "#B7BFCE", { a: "middle", s: 12.5 }) +
+    '<g transform="translate(256 192)">' + piece("M0 8C30 -6 90 -6 120 8L116 30C90 20 30 20 4 30Z") + '<path d="M55.5 -2.5L60 4L64.5 -2.5Z" fill="' + P.mat + '" stroke="none"/></g>' + tx(316, 247, "collar, cut 1", "#B7BFCE", { a: "middle", s: 12.5 }),
     "Cutting pattern pieces: front, sleeve and collar");
   var sample = wrap("420 270",
     glow(124, 140, 134, 116) + line("M30 28H222", P.gold2, 3.5) + hanger(124, 46, 1.1) + tee(124, 56, .5) + floor(124, 247, 86, 7) +

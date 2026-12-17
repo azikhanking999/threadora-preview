@@ -2,7 +2,7 @@
 .tps[hidden], .tps-flow[hidden], .tps-done[hidden] { display: none !important; }
 .tps-flow { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .tps-flow li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
-.tps-flow b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--on-ink, #F8F3EA); font: 600 14px var(--mono); }
+.tps-flow b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--on-ink, #F3F4F6); font: 600 14px var(--mono); }
 .tps-flow span { font-size: 15.5px; line-height: 1.4; color: var(--ink); }
 .tps-flow i { display: block; font: 500 12px var(--mono); font-style: normal; color: var(--mist); margin-bottom: 2px; }
 .tps #tps-form { display: grid; gap: 20px; }
