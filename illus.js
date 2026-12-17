@@ -141,12 +141,14 @@
     dot(202, 176, 5.5, "#F3F4F6", { sel: 1 }) + dot(220, 176, 5.5, P.rib) + dot(238, 176, 5.5, P.wal) + dot(256, 176, 5.5, "#F3F4F6") +
     badge(292, 34, 11));
   var how1 = wrap("320 220",
+    glow(160, 110, 152, 104) +
     sheet(56, 14, 208, 192, { r: 10 }) + bar(70, 28, 66, 7, P.ink) + box(216, 25, 34, 13, 6.5, "url(#ta-gold)") +
     tee(122, 50, .25, { ink: P.ink, fill: "#F3F4F6" }) + hdim(86, 158, 149, P.wal, 1.7) + pin(122, 149, "A", 7.5, { bg: P.wal, fg: P.paper }) + vdim(180, 50, 136, P.wal, 1.7) + pin(180, 93, "B", 7.5, { bg: P.wal, fg: P.paper }) +
     [30, 22, 34, 26, 30].map(function (w, i) { var y = 56 + i * 19; return bar(198, y, w, 5, P.ink, .75) + bar(238, y, 14, 5, P.soft) + (i < 4 ? line("M198 " + (y + 12) + "H252", P.soft, 1, .8) : ""); }).join("") +
     dot(84, 181, 8, "#F3F4F6", { ring: P.soft }) + dot(106, 181, 8, "#FF6B63", { ring: "none" }) + dot(128, 181, 8, P.wal, { ring: "none" }) + dot(150, 181, 8, P.l1, { ring: "none" }) +
     [0, 1, 2, 3].map(function (i) { return box(188 + i * 17, 174, 13, 13, 3.5, i === 2 ? P.wal : "none", i === 2 ? "none" : P.ink, 1.3); }).join(""));
   var how2 = wrap("320 220",
+    glow(160, 110, 140, 104) +
     sheet(84, 12, 152, 196, { r: 10 }) + bar(100, 28, 58, 8, P.ink) + box(188, 25, 34, 14, 7, "url(#ta-gold)") + bar(100, 48, 78, 4, P.soft) + bar(100, 58, 56, 4, P.soft) +
     [46, 38, 52].map(function (w, i) { var y = 82 + i * 22; return bar(100, y, w, 5, P.ink, .7) + box(190, y - 4, 30, 13, 3, "#F3F4F6", P.ink, 1.2) + line("M100 " + (y + 14) + "H220", P.soft, 1, .9); }).join("") +
     bar(100, 152, 30, 6, P.ink) + box(184, 147, 36, 16, 4, "url(#ta-gold)") +
