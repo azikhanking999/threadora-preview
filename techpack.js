@@ -28,6 +28,7 @@
     var r = U.resolve(skuP) || U.resolve(D.styles[0].sku), sku = U.resolve(skuP) ? skuP : D.styles[0].sku;
     var m = { sku: sku, custom: r.custom, cat: r.cat, base: r.draw, src: "standard", st: null, items: {}, imgs: {}, t: "", name: r.custom ? "Your own " + r.cat.name.toLowerCase() + " style" : r.style.name,
       desc: r.custom ? "A style you describe, built on the standard " + r.cat.name.toLowerCase() + " block. We review it before quoting." : r.style.desc };
+    if (!r.custom) { m.photo = r.style.photo || ""; m.photoNote = r.style.photoNote || ""; }
     var st = null, design = null;
     if (!std) {
       if (line) { st = line; design = line.design || null; m.t = line.t || ""; m.src = "line"; m.line = line; }
@@ -46,7 +47,7 @@
   }
   function setup(m) {
     M = m; base = m.base; dsku = base.sku; sel = m.st;
-    s = { sku: m.sku, name: m.name, desc: m.desc, kind: base.kind, cat: m.cat.id, fabric: sel.fabric, gsm: sel.gsm, colours: sel.colours.slice() };
+    s = { sku: m.sku, name: m.name, desc: m.desc, photo: m.photo || "", photoNote: m.photoNote || "", kind: base.kind, cat: m.cat.id, fabric: sel.fabric, gsm: sel.gsm, colours: sel.colours.slice() };
     c = m.cat; fab = D.fabrics[s.fabric];
     bottom = F.isBottom(s.kind); fam = T.family(s.kind); SZ = T.sizesFor(s.kind);
     /* caps, beanies and bags: one size, no neck or size label */
@@ -161,7 +162,10 @@
   function photoFig() {
     var p = U.photo ? U.photo(s) : "";
     if (!p) return "";
-    return '<figure class="cover__photo"><div class="phbox"><img referrerpolicy="no-referrer" alt="' + esc(s.name) + '" src="' + esc(p) + '"></div><figcaption><b>' + esc(U.photoNote(s)) + '.</b> For look and feel. The drawings and numbers on these sheets set the spec.</figcaption></figure>';
+    /* our own style photos come as a front and back pair (name-front-m.jpg, name-back-m.jpg) */
+    var back = /-front(-m|-t)?\.jpg$/.test(p) ? p.replace(/-front(-m|-t)?\.jpg$/, "-back$1.jpg") : "";
+    function box(src, view) { return '<div class="phbox"><img referrerpolicy="no-referrer" alt="' + esc(s.name) + ', ' + view + ' view" src="' + esc(src) + '"></div>'; }
+    return '<figure class="cover__photo' + (back ? " cover__photo--pair" : "") + '">' + (back ? '<div class="phpair">' + box(p, "front") + box(back, "back") + '</div>' : box(p, "front")) + '<figcaption><b>' + esc(U.photoNote(s)) + (back ? ", front and back" : "") + '.</b> For look and feel. The drawings and numbers on these sheets set the spec.</figcaption></figure>';
   }
 
   /* ---------- sheet 1: cover ---------- */
