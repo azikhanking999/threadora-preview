@@ -23,11 +23,52 @@
     { id: "other",     name: "Other",           short: "Other", blurb: "Bonded and plant-based materials." }
   ];
 
-  var T = { /* swatch tones: illustration only, not a colour range we offer */
+  var T = { /* swatch tones for the drawings; the colour options each cloth shows are the sample sets below */
     sand: "#D9C6A5", oat: "#E3D2B8", clay: "#C9A27A", walnut: "#8A5630", mocha: "#6B4A33", espresso: "#3A281B", khaki: "#B8A57A",
     olive: "#8C8A5A", stone: "#CFC6B6", cream: "#EFE3CF", rust: "#A5603A", denim: "#6F7F95", denimD: "#4D5B70", sage: "#A9B08A",
     grey: "#A8A39A", charcoal: "#55504A", wine: "#7A3B3B", navy: "#3F4A5E", camel: "#B58B5A", tan: "#C79B66", black: "#2E2823", sky: "#A9B9C4"
   };
+
+  /* ---------- sample colour options ----------
+     Every cloth shows a set of sample colours (the first is the one its swatch is drawn in). These are examples of the
+     kind of range such a cloth comes in. The real range, and any Pantone match, comes from the vendor. */
+  var P = {
+    white: ["White", "#F4F2EC"], cream: ["Cream", T.cream], oat: ["Oat", T.oat], sand: ["Sand", T.sand], stone: ["Stone", T.stone],
+    khaki: ["Khaki", T.khaki], olive: ["Olive", T.olive], sage: ["Sage", T.sage], forest: ["Forest green", "#3F5846"],
+    grey: ["Heather grey", T.grey], charcoal: ["Charcoal", T.charcoal], black: ["Black", T.black], wblack: ["Washed black", "#4A4947"],
+    navy: ["Navy", T.navy], denim: ["Mid blue", T.denim], denimD: ["Indigo", T.denimD], sky: ["Sky blue", T.sky], royal: ["Royal blue", "#3A5FA0"],
+    teal: ["Teal", "#3F7C7A"], wine: ["Burgundy", T.wine], red: ["Red", "#B3342F"], rust: ["Rust", T.rust], mustard: ["Mustard", "#C79A2E"],
+    pink: ["Dusty pink", "#D9A7A0"], camel: ["Camel", T.camel], tan: ["Tan", T.tan], clay: ["Clay", T.clay], walnut: ["Walnut", T.walnut],
+    mocha: ["Mocha", T.mocha], espresso: ["Espresso", T.espresso]
+  };
+  var SETS = {
+    tee:      ["white", "black", "grey", "charcoal", "navy", "cream", "sand", "olive", "wine", "sky"],
+    fleece:   ["black", "grey", "charcoal", "navy", "cream", "oat", "sage", "olive", "wine", "forest"],
+    pile:     ["cream", "oat", "sand", "black", "grey", "charcoal", "sage", "wine", "navy"],
+    knitwear: ["black", "white", "grey", "charcoal", "navy", "cream", "olive", "wine", "rust", "mustard"],
+    active:   ["black", "white", "charcoal", "grey", "navy", "royal", "red", "teal", "olive", "wine"],
+    bottoms:  ["black", "khaki", "stone", "sand", "olive", "navy", "charcoal", "tan", "cream", "wine"],
+    denim:    ["black", "wblack", "denimD", "denim", "sky", "grey", "cream"],
+    cord:     ["black", "camel", "tan", "olive", "rust", "navy", "cream", "wine", "forest"],
+    shell:    ["black", "navy", "olive", "khaki", "charcoal", "sand", "stone", "forest", "red"],
+    wool:     ["charcoal", "camel", "navy", "black", "grey", "oat", "wine", "forest", "stone"],
+    wax:      ["olive", "mocha", "navy", "black", "tan", "forest"],
+    shirting: ["white", "sky", "cream", "navy", "stone", "sage", "pink", "sand", "black"],
+    flannel:  ["rust", "navy", "forest", "wine", "charcoal", "mustard", "grey"],
+    hide:     ["black", "espresso", "mocha", "walnut", "tan", "camel", "rust", "wine", "olive", "cream"],
+    suede:    ["sand", "camel", "tan", "walnut", "mocha", "black", "olive", "grey", "wine", "navy"],
+    syn:      ["black", "charcoal", "cream", "tan", "camel", "mocha", "wine", "olive", "red", "navy"],
+    plant:    ["tan", "mocha", "black", "olive", "sand", "wine"]
+  };
+  var SET_BY_GROUP = { leather: "hide", tees: "tee", hoodies: "fleece", bottoms: "bottoms", active: "active", outer: "shell", knitwear: "knitwear", shirting: "shirting" };
+  var SET_BY_ID = { denim: "denim", stdenim: "denim", chambray: "denim", cord: "cord", wool: "wool", wax: "wax", sherpa: "pile", polar: "pile", gab: "bottoms", flannel: "flannel",
+    "lt-suede": "suede", "lt-nub": "suede", "lt-split": "suede", "lt-fsuede": "suede", "lt-pu": "syn", "lt-pvc": "syn", "lt-micro": "syn", "lt-bonded": "plant", "lt-plant": "plant" };
+  function coloursFor(it) {
+    var keys = (SETS[SET_BY_ID[it.id] || SET_BY_GROUP[it.group]] || SETS.tee).slice(), tk = null, k;
+    for (k in P) if (P[k][1] === it.tone) { tk = k; break; }
+    if (tk) { var at = keys.indexOf(tk); if (at > -1) keys.splice(at, 1); keys.unshift(tk); }
+    return keys.map(function (c) { return { id: c, name: P[c][0], hex: P[c][1] }; });
+  }
 
   /* f(id, group, kind, name, composition, gsm [min, max], pattern, tone, good (site category ids), make (plain words), feel, note, extra) */
   function f(id, group, kind, name, comp, gsm, pat, tone, good, make, hand, note, extra) {
@@ -117,6 +158,8 @@
     f("flannel", "shirting", "woven", "Cotton flannel", "100% cotton, brushed", [130, 220], "plaid", "rust", ["shirts", "jackets"], ["Check shirts", "Overshirts", "Linings"], "Soft, brushed, warm", "Brushed on one or both sides for a soft, warm feel."),
     f("chambray", "shirting", "woven", "Chambray", "100% cotton", [100, 160], "plain", "denim", ["shirts"], ["Casual shirts", "Overshirts"], "Light, soft, denim look", "A light cotton with a denim-like look but a plain weave.")
   ];
+
+  ITEMS.forEach(function (it) { it.colours = coloursFor(it); });
 
   G.fabrics = {
     id: "fabrics",

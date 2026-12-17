@@ -389,7 +389,7 @@
       '<a class="mega__studio" href="studio.html"><span style="width:54px;display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span><b>Design studio</b><small>Place your artwork on any style and see it before you order</small></span>' + arrow.replace("<svg", '<svg width="22" height="22"') + '</a></div></div>' +
       '<a href="studio.html"' + (page === "studio" ? ' aria-current="page"' : '') + '>Design studio</a>' +
       '<a href="design.html"' + (page === "design" ? ' aria-current="page"' : '') + '>Your own style</a>' +
-      '<a href="fabrics.html"' + (page === "fabrics" ? ' aria-current="page"' : '') + '>Fabrics</a>' +
+      '<a href="fabrics.html"' + (/^(fabrics|zippers|buttons|drawcords|labels)$/.test(page) ? ' aria-current="page"' : '') + '>Materials</a>' +
       '<a href="index.html#how">How it works</a>' +
       '</nav>' +
       '<div class="hdr__r"><a class="btn btn--ghost btn--sm" href="category.html?cat=tees">Browse styles</a>' +
@@ -398,7 +398,7 @@
       '</div></div></header>' +
       '<div class="menu on-ink" id="menu" aria-label="Menu" role="dialog" aria-modal="true"><div class="wrap"><div class="menu__top"><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><button class="menu__x" type="button" aria-label="Close menu">' + closeIco + '</button></div>' +
       '<ul>' + D.categories.concat(extras).map(function (c, i) { return '<li><a href="category.html?cat=' + c.id + '" style="--c:' + c.dye + ';--i:' + i + '"><i></i>' + c.name + '</a></li>'; }).join("") +
-      '<li><a href="studio.html" style="--c:#FF6B63;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#FF6B63;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="techpack-service.html" style="--c:#FF6B63;--i:' + (nCat + 2) + '"><i></i>Tech pack service</a></li><li><a href="fabrics.html" style="--c:#8F97A6;--i:' + (nCat + 3) + '"><i></i>Fabrics and leather</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 4) + '"><i></i>Your quote</a></li></ul>' +
+      '<li><a href="studio.html" style="--c:#FF6B63;--i:' + nCat + '"><i></i>Design studio</a></li><li><a href="design.html" style="--c:#FF6B63;--i:' + (nCat + 1) + '"><i></i>Your own style</a></li><li><a href="techpack-service.html" style="--c:#FF6B63;--i:' + (nCat + 2) + '"><i></i>Tech pack service</a></li><li><a href="fabrics.html" style="--c:#8F97A6;--i:' + (nCat + 3) + '"><i></i>Fabrics and leather</a></li><li><a href="zippers.html" style="--c:#8F97A6;--i:' + (nCat + 4) + '"><i></i>Zippers, buttons and labels</a></li><li><a href="quote.html" style="--c:#fff;--i:' + (nCat + 5) + '"><i></i>Your quote</a></li></ul>' +
       '<p class="menu__foot">Minimum order 100 pcs. Samples first. Prices shown as you order, confirmed in your written quote.</p></div></div>';
   }
 
@@ -409,7 +409,7 @@
     return '<footer class="ftr on-ink"><div class="wrap"><div class="ftr__big" aria-hidden="true">' + big + '</div><div class="ftr__grid">' +
       '<div><a class="logo" href="index.html" style="color:#fff">threadora<i>.</i></a><p style="margin-top:14px;max-width:36ch">Pakistan\'s apparel manufacturing network. Made with partner factories in Lahore, Faisalabad and Multan, checked by us before it ships.</p></div>' +
       '<div><h4>Products</h4><ul class="ftr__two">' + links + '</ul></div>' +
-      '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="techpack-service.html">Tech pack service</a></li><li><a href="fabrics.html">Fabrics and leather</a></li><li><a href="techpacks.html">Sample tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
+      '<div><h4>Make it yours</h4><ul><li><a href="studio.html">Design studio</a></li><li><a href="design.html">Your own style</a></li><li><a href="techpack-service.html">Tech pack service</a></li><li><a href="fabrics.html">Fabrics and leather</a></li><li><a href="zippers.html">Zippers</a></li><li><a href="buttons.html">Buttons and snaps</a></li><li><a href="drawcords.html">Drawcords</a></li><li><a href="labels.html">Labels and tags</a></li><li><a href="techpacks.html">Sample tech packs</a></li><li><a href="quote.html">Your quote</a></li><li><a href="index.html#how">How it works</a></li></ul></div>' +
       '<div><h4>Good to know</h4><ul><li>Minimum order: ' + D.rules.moq + ' pcs</li><li>Samples before bulk</li><li>Prices shown as you order, confirmed in your written quote</li></ul></div>' +
       '</div><div class="ftr__base"><span>© Threadora. Preview prototype.</span><span>Company details are added before launch.</span></div></div></footer>';
   }

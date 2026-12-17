@@ -1,6 +1,11 @@
 /* Material gallery (fabrics now; zippers, buttons, drawcords, badges and tags later). Driven by gallery.js. */
 .gx-stamp { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font: 400 14.5px/1.45 var(--sans); color: var(--ink-2); max-width: 78ch; }
 .gx { margin-top: 6px; }
+.gx-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; }
+.gx-switch a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: 500 15px var(--sans); text-decoration: none; transition: background .2s, border-color .2s; }
+.gx-switch a:hover { background: var(--card-2); }
+.gx-switch a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.gx-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- filters ---------- */
 .gx-bar { display: grid; grid-template-columns: minmax(260px, 1fr) 240px auto; gap: 14px; align-items: end; }
@@ -46,6 +51,9 @@
 .gx-card__spec { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .gx-card__spec i { font: 500 12.5px/1 var(--mono); font-style: normal; padding: 6px 9px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); color: var(--ink); }
 .gx-card__spec i.is-pending { background: transparent; color: var(--mist); border-style: solid; border-color: var(--line-2); }
+.gx-card__cols { display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+.gx-card__cols i { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); flex: none; }
+.gx-card__cols em { font: 500 12px var(--mono); font-style: normal; color: var(--mist); margin-left: 2px; }
 .gx-card__good { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
 .gx-card__good span { font: 500 12px var(--sans); color: var(--ink-2); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
 .gx-none { text-align: center; padding: 56px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 14px; justify-items: center; color: var(--ink-2); }
@@ -76,6 +84,13 @@
 .gx-dlg__tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .gx-tagl { font: 500 14px var(--sans); color: var(--ink); text-decoration: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); }
 .gx-tagl:hover { background: var(--paper-2); border-color: var(--ink-2); }
+.gx-cols { display: flex; flex-wrap: wrap; gap: 7px; }
+.gx-col { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 9px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); font: 500 14px var(--sans); color: var(--ink); transition: background .2s, border-color .2s; }
+.gx-col i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); flex: none; }
+.gx-col:hover { background: var(--paper-2); border-color: var(--ink-2); }
+.gx-col[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.gx-col:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gx-cols__fine { font: 400 12.5px/1.45 var(--mono); color: var(--mist); }
 .gx-dlg__make { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .gx-dlg__make li { font: 500 14px var(--sans); color: var(--ink); padding: 7px 13px; border-radius: 10px; background: var(--paper-2); }
 .gx-dlg__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -101,6 +116,8 @@
   .gx-bar { grid-template-columns: 1fr; }
   .gx-bar > .gx-seg { width: 100%; }
   .gx-seg button { flex: 1; justify-content: center; padding: 0 10px; }
+  .gx-switch { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding: 2px var(--gut) 8px; scrollbar-width: thin; }
+  .gx-switch a { flex: none; }
   .gx-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding: 2px var(--gut) 8px; scrollbar-width: thin; }
   .gx-chip { flex: none; }
   .gx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

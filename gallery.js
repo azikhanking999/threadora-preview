@@ -7,6 +7,12 @@
   var gid = document.body.getAttribute("data-gallery") || "fabrics", cfg = G[gid];
   if (!cfg || !D || !UI) return;
   var esc = UI.esc;
+  var ART = window.THR_GALLERY_ART || {}, drawer = ART[gid];   /* object galleries (zips, buttons...) draw each item instead of a cloth swatch */
+  var TXT = Object.assign({
+    drawing: "Swatch drawing", photos: "Real swatch photos are added from vendor samples.", noun: "materials",
+    pick: "Pick a group, or search by name, garment or use.", make: "You can make", good: "Good for", styles: "Ready styles in this cloth",
+    colours: "Colours", fine: "Draft details. Weights, widths and prices are confirmed with the vendor before they are shown as available."
+  }, cfg.ui || {});
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- swatch drawings (shared pattern definitions, tone-independent) ---------- */
@@ -46,17 +52,27 @@
   }
   document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' + DEFS + shade() + "</defs></svg>");
 
-  function swatch(it, cls) {
+  /* the pale ground darkens behind very light colours so a white button still shows */
+  function groundFor(h) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h || ""); if (!m) return "#E6E1D6";
+    var l = (0.2126 * parseInt(m[1], 16) + 0.7152 * parseInt(m[2], 16) + 0.0722 * parseInt(m[3], 16)) / 255;
+    return l > .82 ? "#9A948A" : l > .68 ? "#C4BEB2" : "#E6E1D6";
+  }
+  function swatch(it, cls, tone) {
+    if (drawer && !it.photo) {
+      var tn = tone || (it.colours && it.colours[0] ? it.colours[0].hex : "#888");
+      return '<svg class="' + (cls || "") + '" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(it.name) + ' drawing"><rect x="-300" y="-300" width="800" height="750" fill="' + groundFor(tn) + '"/>' + drawer(it, tn) + "</svg>";
+    }
     if (it.photo) return '<img class="' + (cls || "") + '" src="' + esc(it.photo) + '" alt="' + esc(it.name) + ' swatch" loading="lazy">';
     var L = (LAYERS[it.pat] || [it.pat]).map(function (p) { return '<rect width="200" height="150" fill="url(#fp-' + p + ')"/>'; }).join("");
-    return '<svg class="' + (cls || "") + '" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(it.name) + ' swatch drawing"><rect width="200" height="150" fill="' + esc(it.tone) + '"/>' + L + '<rect width="200" height="150" fill="url(#fp-shade)"/></svg>';
+    return '<svg class="' + (cls || "") + '" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(it.name) + ' swatch drawing"><rect width="200" height="150" fill="' + esc(tone || it.tone) + '"/>' + L + '<rect width="200" height="150" fill="url(#fp-shade)"/></svg>';
   }
 
   /* ---------- helpers ---------- */
   var groupById = {}; cfg.groups.forEach(function (g) { groupById[g.id] = g; });
   var subById = {}; (cfg.subs || []).forEach(function (s) { subById[s.id] = s; });
   function catOf(id) { return D.cat(id) || (D.extraCat && D.extraCat(id)); }
-  function unitOf(it) { return it.unit || (cfg.units && (cfg.units[it.kind] || cfg.units.woven)) || "metre"; }
+  function unitOf(it) { return it.unit || (cfg.units && (cfg.units[it.kind] || cfg.units.woven)) || cfg.unit || "metre"; }
   function range(a, suf) { return a[0] === a[1] ? a[0] + suf : a[0] + "–" + a[1] + suf; }
   function weightOf(it) { return it.thick ? range(it.thick, " mm") : it.gsm ? range(it.gsm, " gsm") : ""; }
   function money(n, cur) { return (cur || "USD") + " " + (Math.round(n * 100) / 100).toFixed(2); }
@@ -71,7 +87,7 @@
     return t;
   }
   function haystack(it) {
-    return [it.name, it.comp, it.hand, it.note, (it.make || []).join(" "), (it.good || []).map(function (c) { var k = catOf(c); return k ? k.name : c; }).join(" "), (groupById[it.group] || {}).name, it.sub ? subById[it.sub].name : ""].join(" ").toLowerCase();
+    return [it.name, it.comp, it.hand, it.note, (it.make || []).join(" "), (it.good || []).map(function (c) { var k = catOf(c); return k ? k.name : c; }).join(" "), (it.colours || []).map(function (c) { return c.name; }).join(" "), (it.chips || []).join(" "), (it.spec || []).map(function (r) { return r[1]; }).join(" "), (groupById[it.group] || {}).name, it.sub ? subById[it.sub].name : ""].join(" ").toLowerCase();
   }
 
   /* ---------- state, kept in the address so a view can be linked ---------- */
@@ -87,13 +103,14 @@
 
   var tabs = $("gx-tabs"), kindSeg = $("gx-kind"), subSeg = $("gx-sub"), goodSel = $("gx-good"), qIn = $("gx-q"), grid = $("gx-grid"), count = $("gx-count"), reset = $("gx-reset"), none = $("gx-none");
 
+  var KINDS = cfg.kinds || (gid === "fabrics" ? [{ id: "knit", name: "Knit" }, { id: "woven", name: "Woven" }] : []), SUBS_AT = cfg.subsGroup || (cfg.subs ? "leather" : "");
   function counts(filter) { var n = {}; cfg.items.forEach(function (it) { if (filter(it)) n[it.group] = (n[it.group] || 0) + 1; }); return n; }
 
   function buildFilters() {
     var total = cfg.items.length, n = counts(function () { return true; });
     tabs.innerHTML = '<button type="button" class="gx-chip" data-g="" aria-pressed="false">All <small>' + total + "</small></button>" +
       cfg.groups.map(function (g) { return '<button type="button" class="gx-chip" data-g="' + g.id + '" aria-pressed="false">' + esc(g.name) + " <small>" + (n[g.id] || 0) + "</small></button>"; }).join("");
-    kindSeg.innerHTML = [["", "All"], ["knit", "Knit"], ["woven", "Woven"]].map(function (o) { return '<button type="button" data-k="' + o[0] + '" aria-pressed="false">' + o[1] + "</button>"; }).join("");
+    kindSeg.innerHTML = KINDS.length ? [["", "All"]].concat(KINDS.map(function (k) { return [k.id, k.name]; })).map(function (o) { return '<button type="button" data-k="' + o[0] + '" aria-pressed="false">' + o[1] + "</button>"; }).join("") : "";
     subSeg.innerHTML = [{ id: "", name: "All leather", short: "All" }].concat(cfg.subs || []).map(function (o) { return '<button type="button" data-s="' + o.id + '" aria-pressed="false" title="' + esc(o.name) + '">' + esc(o.short || o.name) + "</button>"; }).join("");
     var seen = {}; cfg.items.forEach(function (it) { (it.good || []).forEach(function (c) { seen[c] = 1; }); });
     var cats = D.categories.concat(D.extraCategories || []).filter(function (c) { return seen[c.id]; });
@@ -113,11 +130,12 @@
     var g = groupById[it.group], w = weightOf(it), p = priceText(it);
     var good = (it.good || []).slice(0, 3).map(function (c) { var k = catOf(c); return k ? "<span>" + esc(k.name) + "</span>" : ""; }).join("");
     var more = (it.good || []).length > 3 ? "<span>+" + ((it.good || []).length - 3) + "</span>" : "";
+    var cs = it.colours || [], dots = cs.length ? '<span class="gx-card__cols" role="img" aria-label="' + cs.length + ' sample colours: ' + esc(cs.map(function (c) { return c.name; }).join(", ")) + '">' + cs.slice(0, 6).map(function (c) { return '<i style="background:' + c.hex + '"></i>'; }).join("") + (cs.length > 6 ? "<em>+" + (cs.length - 6) + "</em>" : "") + "</span>" : "";
     return '<li><button type="button" class="gx-card" data-id="' + it.id + '" aria-haspopup="dialog">' +
       '<span class="gx-card__art">' + swatch(it) + (it.sub ? '<em class="gx-card__tag">' + esc(subById[it.sub].name) + "</em>" : "") + "</span>" +
       '<span class="gx-card__body"><small>' + esc(g.name) + "</small><b>" + esc(it.name) + "</b>" +
-      '<span class="gx-card__comp">' + esc(it.comp) + "</span>" +
-      '<span class="gx-card__spec"><i>' + w + '</i><i class="' + (p ? "" : "is-pending") + '">' + (p ? esc(p.split(" (")[0]) : "Price pending") + "</i></span>" +
+      '<span class="gx-card__comp">' + esc(it.comp) + "</span>" + dots +
+      '<span class="gx-card__spec">' + (it.chips ? it.chips.slice(0, 2).map(function (c) { return "<i>" + esc(c) + "</i>"; }).join("") : "<i>" + w + "</i>") + '<i class="' + (p ? "" : "is-pending") + '">' + (p ? esc(p.split(" (")[0]) : "Price pending") + "</i></span>" +
       '<span class="gx-card__good">' + good + more + "</span></span></button></li>";
   }
 
@@ -126,16 +144,16 @@
     grid.innerHTML = list.map(card).join("");
     none.hidden = list.length > 0;
     var any = S.q || S.g || S.k || S.s || S.u;
-    count.textContent = (any ? list.length + " of " + cfg.items.length : cfg.items.length) + " materials";
+    count.textContent = (any ? list.length + " of " + cfg.items.length : cfg.items.length) + " " + TXT.noun;
     reset.hidden = !any;
     Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-g") === S.g)); });
     Array.prototype.forEach.call(kindSeg.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-k") === S.k)); });
     Array.prototype.forEach.call(subSeg.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === S.s)); });
-    var leather = S.g === "leather";
-    kindSeg.hidden = leather;  /* leather has its own type filter */
+    var leather = !!SUBS_AT && S.g === SUBS_AT;
+    kindSeg.hidden = leather || !KINDS.length;  /* leather has its own type filter */
     subSeg.hidden = !leather;
     goodSel.value = S.u; qIn.value = S.q;
-    var gb = $("gx-blurb"); if (gb) gb.textContent = S.g ? groupById[S.g].blurb : "Pick a group, or search by name, garment or use.";
+    var gb = $("gx-blurb"); if (gb) gb.textContent = S.g ? groupById[S.g].blurb : TXT.pick;
     pushUrl();
   }
 
@@ -150,30 +168,40 @@
   /* ---------- the detail dialog ---------- */
   var dlg = $("gx-dlg"), last = null;
   function row(k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; }
+  function colourBlock(it) {
+    var cs = it.colours || []; if (!cs.length) return "";
+    return '<h3>' + esc(it.colourLabel || TXT.colours) + '</h3><div class="gx-cols" role="group" aria-label="Colour options for ' + esc(it.name) + '">' +
+      cs.map(function (c, i) { return '<button type="button" class="gx-col" data-c="' + i + '" aria-pressed="' + (i === 0) + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + "</button>"; }).join("") +
+      '</div><p class="gx-cols__fine">' + cs.length + ' sample ' + (cs.length === 1 ? 'colour' : 'colours') + '. Pick one to see the drawing in it. The real colour range, and any Pantone match, is confirmed with the vendor.</p>';
+  }
+  function capText(it, c) { return TXT.drawing + (c && !it.photo ? " in " + esc(c.name) : "") + (it.photo ? "" : ". " + TXT.photos); }
   function detail(it) {
     var g = groupById[it.group], unit = unitOf(it), p = priceText(it);
     var styles = it.ref ? D.styles.filter(function (s) { return s.fabric === it.ref; }) : [];
     var good = (it.good || []).map(function (c) { var k = catOf(c); return k ? '<a class="gx-tagl" href="category.html?cat=' + c + '">' + esc(k.name) + "</a>" : ""; }).join("");
-    var rows =
+    var rows = it.spec ?
+      it.spec.map(function (r) { return row(esc(r[0]), r[1] ? esc(r[1]) : '<span class="gx-pend">Pending vendor confirmation</span>'); }).join("") + row("Price per " + unit, p ? "<b>" + esc(p) + "</b>" : '<span class="gx-pend">Pending vendor quote</span>') :
       row(it.thick ? "Thickness (typical)" : "Weight (typical)", "<b>" + weightOf(it) + "</b>") +
       (it.thick ? "" : row("Weights available", it.avail && it.avail.length ? it.avail.join(", ") + " gsm" : '<span class="gx-pend">Pending vendor confirmation</span>')) +
       row("Make-up (typical)", esc(it.comp)) +
       row("Width", it.width ? it.width + " cm" : '<span class="gx-pend">Pending vendor confirmation</span>') +
       row("Feel", esc(it.hand)) +
       row("Price per " + unit, p ? "<b>" + esc(p) + "</b>" : '<span class="gx-pend">Pending vendor quote</span>');
-    return '<div class="gx-dlg__art">' + swatch(it) + '<p class="gx-dlg__cap">Swatch drawing' + (it.photo ? "" : ". Real swatch photos are added from vendor samples.") + "</p></div>" +
+    return '<div class="gx-dlg__art">' + swatch(it) + '<p class="gx-dlg__cap" id="gx-cap">' + capText(it, it.colours && it.colours[0]) + "</p></div>" +
       '<div class="gx-dlg__body"><p class="gx-dlg__eyebrow">' + esc(g.name) + (it.sub ? " · " + esc(subById[it.sub].name) : "") + "</p>" +
       '<h2 id="gx-dlg-title">' + esc(it.name) + "</h2>" +
       (it.note ? '<p class="gx-dlg__note">' + esc(it.note) + "</p>" : "") +
-      "<dl>" + rows + "</dl>" +
-      '<h3>Good for</h3><div class="gx-dlg__tags">' + good + "</div>" +
-      "<h3>You can make</h3><ul class=\"gx-dlg__make\">" + (it.make || []).map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
-      (styles.length ? "<h3>Ready styles in this cloth</h3><div class=\"gx-dlg__tags\">" + styles.slice(0, 8).map(function (s) { return '<a class="gx-tagl" href="product.html?sku=' + s.sku + '">' + esc(s.name) + "</a>"; }).join("") + "</div>" : "") +
+      "<dl>" + rows + "</dl>" + colourBlock(it) +
+      '<h3>' + esc(TXT.good) + '</h3><div class="gx-dlg__tags">' + good + "</div>" +
+      "<h3>" + esc(TXT.make) + "</h3><ul class=\"gx-dlg__make\">" + (it.make || []).map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
+      (styles.length ? "<h3>" + esc(TXT.styles) + "</h3><div class=\"gx-dlg__tags\">" + styles.slice(0, 8).map(function (s) { return '<a class="gx-tagl" href="product.html?sku=' + s.sku + '">' + esc(s.name) + "</a>"; }).join("") + "</div>" : "") +
       '<div class="gx-dlg__cta"><a class="btn" href="design.html">Start your own style</a><button type="button" class="btn btn--paper" data-close>Close</button></div>' +
-      '<p class="gx-dlg__fine">Draft details. Weights, widths and prices are confirmed with the vendor before they are shown as available.</p></div>';
+      '<p class="gx-dlg__fine">' + esc(TXT.fine) + "</p></div>";
   }
+  var cur = null;
   function open(id, trigger) {
     var it = cfg.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    cur = it;
     last = trigger || null;
     $("gx-dlg-in").innerHTML = detail(it);
     if (!dlg.open) dlg.showModal();
@@ -189,6 +217,14 @@
   }
   grid.addEventListener("click", function (e) { var b = e.target.closest(".gx-card"); if (b) open(b.getAttribute("data-id"), b); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  dlg.addEventListener("click", function (e) {
+    var b = e.target.closest(".gx-col"); if (!b || !cur) return;
+    var c = (cur.colours || [])[+b.getAttribute("data-c")], art = dlg.querySelector(".gx-dlg__art svg"), cap = $("gx-cap");
+    if (!c) return;
+    Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    if (art) { var host = art.parentNode; host.removeChild(art); host.insertAdjacentHTML("afterbegin", swatch(cur, "", c.hex)); }
+    if (cap) cap.textContent = capText(cur, c);
+  });
   dlg.addEventListener("close", closed);
 
   buildFilters(); render();
