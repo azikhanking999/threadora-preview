@@ -12,8 +12,8 @@
 /* ---------- hero: dark billboard (pitch and garments in one espresso panel, what we are and do under it) ---------- */
 .hero { padding: 10px 0 clamp(36px, 4.5vw, 60px); position: relative; }
 /* --gx/--gy/--gw/--gh place the warm glow behind the photos; it moves with them when the layout stacks */
-.hero__panel { --gx: 79%; --gy: 50%; --gw: 56%; --gh: 68%; position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(22px, 2.4vw, 34px); padding: clamp(22px, 2.3vw, 34px) clamp(20px, 3.4vw, 48px) clamp(12px, 1.1vw, 14px); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 50px 90px -60px rgba(0,0,0,0.9);
-  background: radial-gradient(var(--gw) var(--gh) at var(--gx) var(--gy), rgba(229,50,45,0.44), rgba(229,50,45,0) 72%), repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px), #14161B; }
+.hero__panel { --gx: 79%; --gy: 50%; --gw: 56%; --gh: 68%; position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(22px, 2.4vw, 34px); padding: clamp(22px, 2.3vw, 34px) clamp(20px, 3.4vw, 48px) clamp(12px, 1.1vw, 14px); border: 1px solid rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(229,50,45,.16), 0 50px 90px -60px rgba(0,0,0,0.9), 0 30px 110px -50px rgba(229,50,45,.4);
+  background: radial-gradient(var(--gw) var(--gh) at var(--gx) var(--gy), rgba(255,74,67,0.6), rgba(229,50,45,0.48) 38%, rgba(229,50,45,0) 76%), radial-gradient(calc(var(--gw) * 1.55) calc(var(--gh) * 1.45) at var(--gx) var(--gy), rgba(229,50,45,0.2), rgba(229,50,45,0) 72%), repeating-linear-gradient(135deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px), #14161B; }
 .hero h1 { font-size: clamp(44px, 7.2vw, 104px); font-weight: 700; margin-top: 12px; line-height: .98; letter-spacing: -.04em; font-variation-settings: "wdth" 92; }
 .hero h1 .mark { background: none; color: var(--accent-hi); padding: 0; margin: 0; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: clamp(28px, 5vw, 76px); margin-top: clamp(18px, 1.9vw, 26px); }
