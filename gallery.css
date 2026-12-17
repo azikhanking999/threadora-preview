@@ -133,3 +133,6 @@
 }
 @media (min-width: 1700px) { .gx-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 22px; } }
 @media (prefers-reduced-motion: reduce) { .gx-card, .gx-card__art > svg, .gx-card__art > img { transition: none; } .gx-dlg[open] { animation: none; } }
+.gx-card__photo { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(10,11,14,.78); color: #fff; font: 500 10.5px/1.2 var(--mono); font-style: normal; letter-spacing: .02em; }
+.gx-dlg__cap a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gx-credits { margin: 18px 0 0; font: 400 12.5px/1.5 var(--mono); color: var(--mist); max-width: 70ch; }

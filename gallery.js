@@ -14,6 +14,14 @@
     colours: "Colours", fine: "Draft details. Weights, widths and prices are confirmed with the vendor before they are shown as available."
   }, cfg.ui || {});
   var $ = function (id) { return document.getElementById(id); };
+  /* real photos (gallery-photos.js, keyed "gallery:item"): merged onto the item, the drawing stays as the fallback */
+  var PH = window.THR_GPHOTOS || {};
+  cfg.items.forEach(function (it) { var p = PH[gid + ":" + it.id]; if (p) { it.photo = p.u; it.photoBig = p.b || p.u; it.credit = p; } });
+  function creditHtml(it) {
+    var c = it.credit; if (!c) return "";
+    var who = c.scan ? "Scan by " : "Photo by ";
+    return who + esc(c.by) + ", " + (c.licUrl ? '<a href="' + esc(c.licUrl) + '" target="_blank" rel="noopener">' + esc(c.lic) + "</a>" : esc(c.lic)) + ', via <a href="' + esc(c.page) + '" target="_blank" rel="noopener">' + esc(c.src) + "</a>.";
+  }
 
   /* ---------- swatch drawings (shared pattern definitions, tone-independent) ---------- */
   var INK = "#0A0B0E";
@@ -58,12 +66,12 @@
     var l = (0.2126 * parseInt(m[1], 16) + 0.7152 * parseInt(m[2], 16) + 0.0722 * parseInt(m[3], 16)) / 255;
     return l > .82 ? "#9A948A" : l > .68 ? "#C4BEB2" : "#E6E1D6";
   }
-  function swatch(it, cls, tone) {
+  function swatch(it, cls, tone, big) {
     if (drawer && !it.photo) {
       var tn = tone || (it.colours && it.colours[0] ? it.colours[0].hex : "#888");
       return '<svg class="' + (cls || "") + '" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(it.name) + ' drawing"><rect x="-300" y="-300" width="800" height="750" fill="' + groundFor(tn) + '"/>' + drawer(it, tn) + "</svg>";
     }
-    if (it.photo) return '<img class="' + (cls || "") + '" src="' + esc(it.photo) + '" alt="' + esc(it.name) + ' swatch" loading="lazy">';
+    if (it.photo) return '<img class="' + (cls || "") + '" data-ph="' + esc(it.id) + '" src="' + esc(big ? it.photoBig : it.photo) + '" alt="' + esc(it.name) + (drawer ? ", photo" : " swatch photo") + '" loading="lazy" referrerpolicy="no-referrer">';
     var L = (LAYERS[it.pat] || [it.pat]).map(function (p) { return '<rect width="200" height="150" fill="url(#fp-' + p + ')"/>'; }).join("");
     return '<svg class="' + (cls || "") + '" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(it.name) + ' swatch drawing"><rect width="200" height="150" fill="' + esc(tone || it.tone) + '"/>' + L + '<rect width="200" height="150" fill="url(#fp-shade)"/></svg>';
   }
@@ -132,7 +140,7 @@
     var more = (it.good || []).length > 3 ? "<span>+" + ((it.good || []).length - 3) + "</span>" : "";
     var cs = it.colours || [], dots = cs.length ? '<span class="gx-card__cols" role="img" aria-label="' + cs.length + ' sample colours: ' + esc(cs.map(function (c) { return c.name; }).join(", ")) + '">' + cs.slice(0, 6).map(function (c) { return '<i style="background:' + c.hex + '"></i>'; }).join("") + (cs.length > 6 ? "<em>+" + (cs.length - 6) + "</em>" : "") + "</span>" : "";
     return '<li><button type="button" class="gx-card" data-id="' + it.id + '" aria-haspopup="dialog">' +
-      '<span class="gx-card__art">' + swatch(it) + (it.sub ? '<em class="gx-card__tag">' + esc(subById[it.sub].name) + "</em>" : "") + "</span>" +
+      '<span class="gx-card__art">' + swatch(it) + (it.photo ? '<em class="gx-card__photo">' + (it.credit && it.credit.closest ? "Photo, closest match" : "Photo") + "</em>" : "") + (it.sub ? '<em class="gx-card__tag">' + esc(subById[it.sub].name) + "</em>" : "") + "</span>" +
       '<span class="gx-card__body"><small>' + esc(g.name) + "</small><b>" + esc(it.name) + "</b>" +
       '<span class="gx-card__comp">' + esc(it.comp) + "</span>" + dots +
       '<span class="gx-card__spec">' + (it.chips ? it.chips.slice(0, 2).map(function (c) { return "<i>" + esc(c) + "</i>"; }).join("") : "<i>" + w + "</i>") + '<i class="' + (p ? "" : "is-pending") + '">' + (p ? esc(p.split(" (")[0]) : "Price pending") + "</i></span>" +
@@ -172,7 +180,11 @@
     var cs = it.colours || []; if (!cs.length) return "";
     return '<h3>' + esc(it.colourLabel || TXT.colours) + '</h3><div class="gx-cols" role="group" aria-label="Colour options for ' + esc(it.name) + '">' +
       cs.map(function (c, i) { return '<button type="button" class="gx-col" data-c="' + i + '" aria-pressed="' + (i === 0) + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + "</button>"; }).join("") +
-      '</div><p class="gx-cols__fine">' + cs.length + ' sample ' + (cs.length === 1 ? 'colour' : 'colours') + '. Pick one to see the drawing in it. The real colour range, and any Pantone match, is confirmed with the vendor.</p>';
+      '</div><p class="gx-cols__fine">' + cs.length + ' sample ' + (cs.length === 1 ? 'colour' : 'colours') + (it.photo ? '. The photo shows one real colour. ' : '. Pick one to see the drawing in it. ') + 'The real colour range, and any Pantone match, is confirmed with the vendor.</p>';
+  }
+  function capHtml(it, c) {
+    if (it.photo) return creditHtml(it) + (it.credit && it.credit.closest ? " The closest real example we have found: your sample may look different." : "") + " A stand-in until we add our own photos.";
+    return capText(it, c);
   }
   function capText(it, c) { return TXT.drawing + (c && !it.photo ? " in " + esc(c.name) : "") + (it.photo ? "" : ". " + TXT.photos); }
   function detail(it) {
@@ -187,7 +199,7 @@
       row("Width", it.width ? it.width + " cm" : '<span class="gx-pend">Pending vendor confirmation</span>') +
       row("Feel", esc(it.hand)) +
       row("Price per " + unit, p ? "<b>" + esc(p) + "</b>" : '<span class="gx-pend">Pending vendor quote</span>');
-    return '<div class="gx-dlg__art">' + swatch(it) + '<p class="gx-dlg__cap" id="gx-cap">' + capText(it, it.colours && it.colours[0]) + "</p></div>" +
+    return '<div class="gx-dlg__art">' + swatch(it, "", null, true) + '<p class="gx-dlg__cap" id="gx-cap">' + capHtml(it, it.colours && it.colours[0]) + "</p></div>" +
       '<div class="gx-dlg__body"><p class="gx-dlg__eyebrow">' + esc(g.name) + (it.sub ? " · " + esc(subById[it.sub].name) : "") + "</p>" +
       '<h2 id="gx-dlg-title">' + esc(it.name) + "</h2>" +
       (it.note ? '<p class="gx-dlg__note">' + esc(it.note) + "</p>" : "") +
@@ -222,10 +234,22 @@
     var c = (cur.colours || [])[+b.getAttribute("data-c")], art = dlg.querySelector(".gx-dlg__art svg"), cap = $("gx-cap");
     if (!c) return;
     Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    if (cur.photo) return;   /* a photo shows one real colour: the chips stay as sample colours */
     if (art) { var host = art.parentNode; host.removeChild(art); host.insertAdjacentHTML("afterbegin", swatch(cur, "", c.hex)); }
     if (cap) cap.textContent = capText(cur, c);
   });
   dlg.addEventListener("close", closed);
+
+  /* a photo that does not load falls back to the drawing */
+  document.addEventListener("error", function (e) {
+    var im = e.target; if (!im || im.tagName !== "IMG" || !im.hasAttribute("data-ph")) return;
+    var it = cfg.items.filter(function (x) { return x.id === im.getAttribute("data-ph"); })[0]; if (!it) return;
+    it.photo = null; it.credit = null;
+    im.outerHTML = swatch(it, im.className);
+    var tg = dlg.querySelector(".gx-dlg__cap"); if (tg && cur === it) tg.textContent = capText(it, it.colours && it.colours[0]);
+  }, true);
+  var nPh = cfg.items.filter(function (it) { return it.photo; }).length;
+  if (nPh) grid.insertAdjacentHTML("afterend", '<p class="gx-credits">' + nPh + " of " + cfg.items.length + " items show a real photo from a free-licence library. The credit is in each detail view. The rest show our drawing until we add photos.</p>");
 
   buildFilters(); render();
   if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1)));
